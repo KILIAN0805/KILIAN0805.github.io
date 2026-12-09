@@ -38,11 +38,18 @@ a{color:inherit}
 .clock b{display:block;font-size:clamp(32px,5vw,52px);line-height:1;font-weight:700;letter-spacing:-.02em}
 .clock span{color:var(--mut);white-space:nowrap}
 @media(max-width:600px){.clock{text-align:left}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Inter Tight",sans-serif;cursor:pointer}
+.tools button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tools .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#reset{display:none}
+.editing #reset{display:inline-block}
 </style>
 <header class="top">
   <div>
     <h1 id="hi">Servus, Kilian</h1>
-    <p>Alle deine Seiten an einem Ort.</p>
+    <p id="sub">Alle deine Seiten an einem Ort.</p>
+    <div class="tools"><button type="button" id="arrange">Kacheln anordnen</button><button type="button" id="reset">Zurücksetzen</button></div>
   </div>
   <div class="clock" aria-live="off"><b id="time">--:--</b><span id="date"></span></div>
 </header>
@@ -58,6 +65,17 @@ a{color:inherit}
 .last{position:absolute;top:16px;right:16px;font:700 13px "Inter Tight",sans-serif;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;display:none;z-index:2}
 .tile.is-last .last{display:block}
 .url{font-size:13px;opacity:.7;overflow-wrap:anywhere}
+.mv{position:absolute;top:14px;left:14px;z-index:3;display:none;gap:6px}
+.mv span{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;background:rgba(0,0,0,.78);color:#fff;font:700 20px/1 "Inter Tight",sans-serif;cursor:pointer;user-select:none}
+.editing .mv{display:flex}
+.editing .tile{padding-top:72px}
+.editing .last{display:none!important}
+.editing .tile{cursor:grab;animation:wig .28s ease-in-out infinite alternate}
+.editing .tile:nth-child(even){animation-delay:-.14s}
+.editing .tile:hover{transform:none}
+.tile.sortable-ghost{opacity:.35}
+.tile.sortable-chosen{animation:none;cursor:grabbing}
+@keyframes wig{from{rotate:-.6deg}to{rotate:.6deg}}
 
 /* Chemie – Papier, Fraunces, Buttons mit hartem Schatten */
 .chem{background:#fbf7ef;color:#22303a;border:1.5px solid #22303a;box-shadow:4px 4px 0 #22303a;font-family:Nunito,system-ui,sans-serif}
@@ -201,19 +219,73 @@ a{color:inherit}
     const W=s.clientWidth,H=s.clientHeight;let o='',seed=7;
     const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
     for(let i=0;i<70;i++){o+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(r()*1.3+.3).toFixed(2)}" fill="#EEF1FF" opacity="${(r()*.7+.2).toFixed(2)}"/>`}
-    o+=`<circle cx="${W*.82}" cy="${H*.22}" r="26" fill="#F0B85A" opacity=".9"/><ellipse cx="${W*.82}" cy="${H*.22}" rx="44" ry="9" fill="none" stroke="#F0B85A" stroke-width="1.5" opacity=".7" transform="rotate(-18 ${W*.82} ${H*.22})"/>`;
+    o+=`<circle cx="${W*.88}" cy="${H*.13}" r="20" fill="#F0B85A" opacity=".9"/><ellipse cx="${W*.88}" cy="${H*.13}" rx="34" ry="7" fill="none" stroke="#F0B85A" stroke-width="1.5" opacity=".7" transform="rotate(-18 ${W*.88} ${H*.13})"/>`;
     s.innerHTML=o;
   };
   const ro=new ResizeObserver(drawStars);ro.observe(s);
 
+  const grid=document.getElementById('grid');
   let last=null;
   try{last=localStorage.getItem('start-last')}catch(e){}
-  if(last){const el=document.querySelector(`.tile[data-k="${last}"]`);if(el)el.classList.add('is-last')}
-  document.getElementById('grid').addEventListener('click',e=>{
+  if(last){const el=grid.querySelector(`.tile[data-k="${last}"]`);if(el)el.classList.add('is-last')}
+
+  /* Reihenfolge – nur in diesem Browser gespeichert */
+  const KEY='start-order';
+  const tiles=()=>[...grid.querySelectorAll('.tile')];
+  const defaultOrder=tiles().map(t=>t.dataset.k);
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tiles().map(t=>t.dataset.k)))}catch(e){}};
+  const apply=order=>{
+    const byK=Object.fromEntries(tiles().map(t=>[t.dataset.k,t]));
+    order.forEach(k=>{if(byK[k]){grid.appendChild(byK[k]);delete byK[k]}});
+    defaultOrder.forEach(k=>{if(byK[k])grid.appendChild(byK[k])}); // neue Kacheln hinten anhängen
+  };
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(o))apply(o)}catch(e){}
+
+  tiles().forEach(t=>{
+    const mv=document.createElement('span');mv.className='mv';
+    mv.innerHTML='<span role="button" tabindex="0" data-d="-1" aria-label="Nach vorne">←</span><span role="button" tabindex="0" data-d="1" aria-label="Nach hinten">→</span>';
+    t.prepend(mv);
+  });
+
+  const btn=document.getElementById('arrange'),sub=document.getElementById('sub');
+  let editing=false,sortable=null;
+  const setEdit=on=>{
+    editing=on;document.body.classList.toggle('editing',on);
+    btn.textContent=on?'Fertig':'Kacheln anordnen';btn.classList.toggle('on',on);
+    sub.textContent=on?'Ziehen oder Pfeile tippen. Wird nur auf diesem Gerät gespeichert.':'Alle deine Seiten an einem Ort.';
+    if(window.Sortable){
+      if(!sortable)sortable=Sortable.create(grid,{animation:180,delay:180,delayOnTouchOnly:true,draggable:'.tile',filter:'.mv',preventOnFilter:false,onEnd:save,disabled:true});
+      sortable.option('disabled',!on);
+    }
+  };
+  btn.addEventListener('click',()=>setEdit(!editing));
+  document.getElementById('reset').addEventListener('click',()=>{
+    try{localStorage.removeItem(KEY)}catch(e){}
+    apply(defaultOrder);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&editing)setEdit(false)});
+
+  const move=(el,d)=>{
+    const t=el.closest('.tile'),list=tiles(),i=list.indexOf(t),j=i+Number(el.dataset.d);
+    if(j<0||j>=list.length)return;
+    if(d>0)list[j].after(t);else list[j].before(t);
+    save();el.focus();
+  };
+  grid.addEventListener('click',e=>{
     const a=e.target.closest('.tile');if(!a)return;
+    if(editing){
+      e.preventDefault();
+      const m=e.target.closest('.mv [data-d]');if(m)move(m,Number(m.dataset.d));
+      return;
+    }
     try{localStorage.setItem('start-last',a.dataset.k)}catch(err){}
+  });
+  grid.addEventListener('keydown',e=>{
+    const m=e.target.closest('.mv [data-d]');
+    if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();move(m,Number(m.dataset.d))}
   });
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
 </html>
