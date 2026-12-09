@@ -1,50 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#26262b"/><stop offset="1" stop-color="#121214"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2b4a"/><stop offset="1" stop-color="#0b1220"/>
     </linearGradient>
-    <linearGradient id="sal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6d4fd6"/><stop offset=".6" stop-color="#b05cd8"/><stop offset="1" stop-color="#e8749a"/>
-    </linearGradient>
-    <radialGradient id="phy" cx=".85" cy="0" r="1.2">
-      <stop offset="0" stop-color="#1b2357"/><stop offset=".5" stop-color="#0b1030"/><stop offset="1" stop-color="#060818"/>
-    </radialGradient>
-    <linearGradient id="web" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff8a4a"/><stop offset="1" stop-color="#f0702a"/>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#ff6a1a"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-
-  <!-- Chemie: Papier, harter Schatten, Molekül -->
-  <rect x="78" y="78" width="168" height="168" rx="34" fill="#22303a"/>
-  <rect x="68" y="68" width="168" height="168" rx="34" fill="#fbf7ef" stroke="#22303a" stroke-width="7"/>
-  <g stroke="#22303a" stroke-width="7">
-    <line x1="152" y1="160" x2="110" y2="122"/><line x1="152" y1="160" x2="196" y2="124"/><line x1="152" y1="160" x2="152" y2="204"/>
-    <circle cx="152" cy="160" r="24" fill="#e2553f"/>
-    <circle cx="110" cy="122" r="14" fill="#dcebff"/><circle cx="196" cy="124" r="14" fill="#dcebff"/><circle cx="152" cy="204" r="13" fill="#fff0c9"/>
-  </g>
-
-  <!-- Sallust: Verlauf + Säulen -->
-  <rect x="276" y="68" width="168" height="168" rx="34" fill="url(#sal)"/>
-  <g fill="#fff">
-    <path d="M304 132 360 104l56 28z"/><rect x="306" y="136" width="108" height="9" rx="2"/>
-    <rect x="316" y="150" width="14" height="50" rx="2"/><rect x="346" y="150" width="14" height="50" rx="2"/><rect x="376" y="150" width="14" height="50" rx="2"/>
-    <rect x="300" y="204" width="120" height="10" rx="2"/>
-  </g>
-
-  <!-- Physik: Weltall, Messing-Planet, Sterne -->
-  <rect x="68" y="276" width="168" height="168" rx="34" fill="url(#phy)"/>
-  <g fill="#EEF1FF">
-    <circle cx="96" cy="306" r="3"/><circle cx="208" cy="318" r="2.5"/><circle cx="104" cy="408" r="2.5"/><circle cx="198" cy="414" r="3"/><circle cx="128" cy="296" r="2"/>
-  </g>
-  <circle cx="152" cy="360" r="30" fill="#F0B85A"/>
-  <ellipse cx="152" cy="360" rx="56" ry="13" fill="none" stroke="#F0B85A" stroke-width="6" transform="rotate(-18 152 360)"/>
-
-  <!-- Webshooter: Orange, Netz -->
-  <rect x="276" y="276" width="168" height="168" rx="34" fill="url(#web)"/>
-  <g fill="none" stroke="#1a0d05" stroke-width="6" stroke-linecap="round">
-    <path d="M360 304v112M304 360h112M320 320l80 80M400 320l-80 80"/>
-    <path d="M360 334 382 342 386 360 382 378 360 386 338 378 334 360 338 342z"/>
-    <path d="M360 312 397 324 408 360 397 396 360 408 323 396 312 360 323 324z"/>
-  </g>
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="4"/>
+  <rect x="142" y="120" width="64" height="272" rx="14" fill="#ffffff"/>
+  <path d="M200 214 314 126a20 20 0 0 1 12.2-4.2h54c9.3 0 13.6 11.5 6.6 17.6L200 300z" fill="#ffffff"/>
+  <path d="M246 262l50-42 100 155c4.3 6.7-.5 15.4-8.4 15.4h-55.4a20 20 0 0 1-16.9-9.3z" fill="url(#acc)"/>
 </svg>
