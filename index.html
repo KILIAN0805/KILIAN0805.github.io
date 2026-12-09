@@ -42,6 +42,9 @@ a{color:inherit}
 .tools button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Inter Tight",sans-serif;cursor:pointer}
 .tools button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tools .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{min-height:40px;width:min(240px,100%);padding:0 16px;border-radius:99px;border:1px solid var(--line);background:light-dark(#fff,#1c1c20);color:var(--ink);font:500 16px "Inter Tight",sans-serif}
+#q:focus{outline:3px solid var(--ink);outline-offset:2px}
+.editing #q{display:none}
 #reset{display:none}
 .editing #reset{display:inline-block}
 </style>
@@ -49,7 +52,7 @@ a{color:inherit}
   <div>
     <h1 id="hi">Servus, Kilian</h1>
     <p id="sub">Alle deine Seiten an einem Ort.</p>
-    <div class="tools"><button type="button" id="arrange">Kacheln anordnen</button><button type="button" id="reset">Zurücksetzen</button></div>
+    <div class="tools"><input id="q" type="search" placeholder="Seite suchen …" aria-label="Seiten durchsuchen" autocomplete="off" enterkeyhint="go"><button type="button" id="arrange">Kacheln anordnen</button><button type="button" id="reset">Zurücksetzen</button></div>
   </div>
   <div class="clock" aria-live="off"><b id="time">--:--</b><span id="date"></span></div>
 </header>
@@ -64,6 +67,16 @@ a{color:inherit}
 .tile p{margin:8px 0 0;max-width:42ch}
 .last{position:absolute;top:16px;right:16px;font:700 13px "Inter Tight",sans-serif;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;display:none;z-index:2}
 .tile.is-last .last{display:block}
+.badges{position:absolute;top:16px;right:16px;z-index:2;display:flex;gap:6px}
+.badges .last{position:static}
+.neu{display:none;font:800 13px "Inter Tight",sans-serif;padding:4px 10px;border-radius:99px;background:#ff3b30;color:#fff;box-shadow:0 0 0 3px rgba(255,59,48,.25)}
+.tile.is-new .neu{display:block}
+.editing .badges{display:none}
+.key{position:absolute;bottom:14px;right:16px;z-index:2;display:none;min-width:26px;height:26px;padding:0 6px;border-radius:7px;font:700 13px/26px "Inter Tight",sans-serif;text-align:center;background:rgba(0,0,0,.6);color:#fff}
+@media(hover:hover) and (pointer:fine){.show-keys .key{display:block}}
+.editing .key{display:none!important}
+.tile[hidden]{display:none}
+.empty{grid-column:1/-1;padding:40px 0;color:var(--mut);display:none}
 .url{font-size:13px;opacity:.7;overflow-wrap:anywhere}
 .mv{position:absolute;top:14px;left:14px;z-index:3;display:none;gap:6px}
 .mv span{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;background:rgba(0,0,0,.78);color:#fff;font:700 20px/1 "Inter Tight",sans-serif;cursor:pointer;user-select:none}
@@ -132,7 +145,8 @@ a{color:inherit}
 .blue{position:absolute;right:-20px;top:16px;width:230px;height:200px;z-index:-1;opacity:.9}
 </style>
 <main class="grid" id="grid">
-  <a class="tile web" data-k="webshooter" href="https://kilian0805.github.io/webshooter/">
+  <p class="empty" id="empty">Keine Seite gefunden. Enter öffnet nichts.</p>
+  <a class="tile web" data-k="webshooter" data-tags="spiderman spider-man 3d druck modell mk" data-repo="webshooter" href="https://kilian0805.github.io/webshooter/">
     <span class="last">zuletzt offen</span>
     <svg class="blue" viewBox="0 0 230 200" aria-hidden="true" fill="none" stroke="#f0702a" stroke-width="1.5" opacity=".55">
       <rect x="40" y="70" width="150" height="62" rx="28"/>
@@ -152,7 +166,7 @@ a{color:inherit}
   </a>
 
 
-  <a class="tile phy" data-k="physik" href="https://kilian0805.github.io/physik/">
+  <a class="tile phy" data-k="physik" data-tags="universum weltall kosmos quiz astronomie" data-repo="physik" href="https://kilian0805.github.io/physik/">
     <span class="last">zuletzt offen</span>
     <svg class="stars" id="stars" aria-hidden="true"></svg>
     <div>
@@ -168,7 +182,7 @@ a{color:inherit}
     </div>
   </a>
 
-  <a class="tile sal" data-k="sallust" href="https://kilian0805.github.io/sallust/">
+  <a class="tile sal" data-k="sallust" data-tags="latein catilina caesar rom übersetzung" data-repo="sallust" href="https://kilian0805.github.io/sallust/">
     <span class="last">zuletzt offen</span>
     <svg class="columns" viewBox="0 0 170 150" aria-hidden="true" fill="#fff">
       <path d="M8 30 85 4l77 26z"/><rect x="10" y="32" width="150" height="8"/>
@@ -185,7 +199,7 @@ a{color:inherit}
     </div>
   </a>
 
-  <a class="tile chem" data-k="chemie" href="https://kilian0805.github.io/Philipp-Chemie-schulaufgabe/">
+  <a class="tile chem" data-k="chemie" data-tags="chemie schulaufgabe stoffe karteikarten probetest" data-repo="Philipp-Chemie-schulaufgabe" href="https://kilian0805.github.io/Philipp-Chemie-schulaufgabe/">
     <span class="last">zuletzt offen</span>
     <svg class="molecule" viewBox="0 0 190 190" aria-hidden="true">
       <g stroke="#22303a" stroke-width="2.5">
@@ -210,9 +224,10 @@ a{color:inherit}
 <style>
 .foot{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--mut);font-size:14px}
 .foot a{text-underline-offset:3px}
+.hint{display:none}@media(hover:hover) and (pointer:fine){.hint{display:inline}}
 </style>
 <footer class="foot">
-  Neue Seite fertig? Einfach hier eine Kachel dazu. Code liegt auf <a href="https://github.com/KILIAN0805">github.com/KILIAN0805</a>.
+  <span class="hint">Am PC: Zahl drücken öffnet die Kachel, einfach lostippen sucht. </span>Neue Seite fertig? Einfach hier eine Kachel dazu. Code liegt auf <a href="https://github.com/KILIAN0805">github.com/KILIAN0805</a>.
 </footer>
 
 <script>
@@ -259,9 +274,78 @@ a{color:inherit}
     t.prepend(mv);
   });
 
+  /* Badges-Ecke: "zuletzt offen" + "neu" */
+  tiles().forEach(t=>{
+    const b=document.createElement('span');b.className='badges';
+    const n=document.createElement('span');n.className='neu';n.textContent='neu';
+    const l=t.querySelector('.last');
+    b.append(n);if(l)b.append(l);t.append(b);
+    const k=document.createElement('span');k.className='key';k.setAttribute('aria-hidden','true');t.append(k);
+  });
+  const visible=()=>tiles().filter(t=>!t.hidden);
+  const numberKeys=()=>visible().forEach((t,i)=>{t.querySelector('.key').textContent=i<9?String(i+1):''});
+  numberKeys();
+  new MutationObserver(numberKeys).observe(grid,{childList:true});
+  document.body.classList.add('show-keys');
+
+  /* "neu": letzte Änderung auf GitHub vs. letzter Besuch über diese Seite */
+  const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  const seen=ls.get('start-seen',{});
+  const markSeen=k=>{seen[k]=Date.now();ls.set('start-seen',seen);const t=grid.querySelector(`.tile[data-k="${k}"]`);if(t)t.classList.remove('is-new')};
+  const showNew=pushed=>{
+    let changed=false;
+    tiles().forEach(t=>{
+      const k=t.dataset.k,p=pushed[k];if(!p)return;
+      if(seen[k]==null){seen[k]=p;changed=true;return} // erster Besuch: nichts als neu markieren
+      t.classList.toggle('is-new',p>seen[k]+60000);
+    });
+    if(changed)ls.set('start-seen',seen);
+  };
+  (async()=>{
+    const cache=ls.get('start-pushed',null);
+    if(cache&&Date.now()-cache.at<10*60000){showNew(cache.data);return}
+    const data={};
+    await Promise.all(tiles().map(async t=>{
+      try{
+        const r=await fetch(`https://api.github.com/repos/KILIAN0805/${encodeURIComponent(t.dataset.repo)}`);
+        if(!r.ok)return;const j=await r.json();
+        const d=Date.parse(j.pushed_at);if(!isNaN(d))data[t.dataset.k]=d;
+      }catch(e){}
+    }));
+    if(Object.keys(data).length){ls.set('start-pushed',{at:Date.now(),data});showNew(data)}
+    else if(cache)showNew(cache.data);
+  })();
+
+  /* Suche */
+  const q=document.getElementById('q'),empty=document.getElementById('empty');
+  const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const filter=()=>{
+    const v=norm(q.value.trim());let n=0;
+    tiles().forEach(t=>{const hit=!v||norm(t.textContent+' '+t.dataset.k+' '+(t.dataset.tags||'')).includes(v);t.hidden=!hit;if(hit)n++});
+    empty.style.display=n?'none':'block';numberKeys();
+  };
+  q.addEventListener('input',filter);
+  q.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){const f=visible()[0];if(f){e.preventDefault();markSeen(f.dataset.k);try{localStorage.setItem('start-last',f.dataset.k)}catch(err){}location.href=f.href}}
+    if(e.key==='Escape'){q.value='';filter();q.blur()}
+  });
+
+  /* Tastenkürzel: 1–9 öffnet, Buchstaben starten die Suche */
+  document.addEventListener('keydown',e=>{
+    if(editing||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+    const tag=(e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='textarea'||e.target.isContentEditable)return;
+    if(/^[1-9]$/.test(e.key)){
+      const t=visible()[Number(e.key)-1];
+      if(t){e.preventDefault();markSeen(t.dataset.k);try{localStorage.setItem('start-last',t.dataset.k)}catch(err){}location.href=t.href}
+    }else if(e.key.length===1&&/\p{L}/u.test(e.key)){q.focus()}
+    else if(e.key==='/'){e.preventDefault();q.focus()}
+  });
+
   const btn=document.getElementById('arrange'),sub=document.getElementById('sub');
   let editing=false,sortable=null;
   const setEdit=on=>{
+    if(on&&q.value){q.value='';filter()}
     editing=on;document.body.classList.toggle('editing',on);
     tiles().forEach(t=>t.setAttribute('draggable',on?'false':'true'));
     btn.textContent=on?'Fertig':'Kacheln anordnen';btn.classList.toggle('on',on);
@@ -291,6 +375,7 @@ a{color:inherit}
       const m=e.target.closest('.mv [data-d]');if(m)move(m,Number(m.dataset.d));
       return;
     }
+    markSeen(a.dataset.k);
     try{localStorage.setItem('start-last',a.dataset.k)}catch(err){}
   });
   grid.addEventListener('keydown',e=>{
