@@ -290,18 +290,16 @@ a{color:inherit}
   new MutationObserver(numberKeys).observe(grid,{childList:true});
   document.body.classList.add('show-keys');
 
-  /* "neu": letzte Änderung auf GitHub vs. letzter Besuch über diese Seite */
+  /* "neu": Seite wurde in den letzten NEU_TAGE Tagen auf GitHub geändert.
+     Hängt nur vom Datum ab, nicht vom Anklicken – verschwindet von selbst. */
+  const NEU_TAGE=3;
   const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  const seen=ls.get('start-seen',{});
-  const markSeen=k=>{seen[k]=Date.now();ls.set('start-seen',seen);const t=grid.querySelector(`.tile[data-k="${k}"]`);if(t)t.classList.remove('is-new')};
+  try{localStorage.removeItem('start-seen')}catch(e){}
   const showNew=pushed=>{
-    let changed=false;
     tiles().forEach(t=>{
-      const k=t.dataset.k,p=pushed[k];if(!p)return;
-      if(seen[k]==null){seen[k]=p;changed=true;return} // erster Besuch: nichts als neu markieren
-      t.classList.toggle('is-new',p>seen[k]+60000);
+      const p=pushed[t.dataset.k];
+      t.classList.toggle('is-new',!!p&&Date.now()-p<NEU_TAGE*864e5);
     });
-    if(changed)ls.set('start-seen',seen);
   };
   (async()=>{
     const cache=ls.get('start-pushed',null);
@@ -328,7 +326,7 @@ a{color:inherit}
   };
   q.addEventListener('input',filter);
   q.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){const f=visible()[0];if(f){e.preventDefault();markSeen(f.dataset.k);try{localStorage.setItem('start-last',f.dataset.k)}catch(err){}location.href=f.href}}
+    if(e.key==='Enter'){const f=visible()[0];if(f){e.preventDefault();try{localStorage.setItem('start-last',f.dataset.k)}catch(err){}location.href=f.href}}
     if(e.key==='Escape'){q.value='';filter();q.blur()}
   });
 
@@ -339,7 +337,7 @@ a{color:inherit}
     if(tag==='input'||tag==='textarea'||e.target.isContentEditable)return;
     if(/^[1-9]$/.test(e.key)){
       const t=visible()[Number(e.key)-1];
-      if(t){e.preventDefault();markSeen(t.dataset.k);try{localStorage.setItem('start-last',t.dataset.k)}catch(err){}location.href=t.href}
+      if(t){e.preventDefault();try{localStorage.setItem('start-last',t.dataset.k)}catch(err){}location.href=t.href}
     }else if(e.key.length===1&&/\p{L}/u.test(e.key)){q.focus()}
     else if(e.key==='/'){e.preventDefault();q.focus()}
   });
@@ -377,7 +375,6 @@ a{color:inherit}
       const m=e.target.closest('.mv [data-d]');if(m)move(m,Number(m.dataset.d));
       return;
     }
-    markSeen(a.dataset.k);
     try{localStorage.setItem('start-last',a.dataset.k)}catch(err){}
   });
   grid.addEventListener('keydown',e=>{
