@@ -68,12 +68,23 @@ a{color:inherit}
 .mv{position:absolute;top:14px;left:14px;z-index:3;display:none;gap:6px}
 .mv span{display:grid;place-items:center;width:44px;height:44px;border-radius:99px;background:rgba(0,0,0,.78);color:#fff;font:700 20px/1 "Inter Tight",sans-serif;cursor:pointer;user-select:none}
 .editing .mv{display:flex}
+.mv [data-d="-1"]::before{content:"←"}.mv [data-d="1"]::before{content:"→"}
+@media(max-width:720px){.mv [data-d="-1"]::before{content:"↑"}.mv [data-d="1"]::before{content:"↓"}}
 .editing .tile{padding-top:72px}
 .editing .last{display:none!important}
 .editing .tile{cursor:grab;animation:wig .28s ease-in-out infinite alternate}
 .editing .tile:nth-child(even){animation-delay:-.14s}
 .editing .tile:hover{transform:none}
+.editing .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tile.sortable-ghost{opacity:.35}
+.tile.sortable-fallback{opacity:.95!important;rotate:2deg;box-shadow:0 18px 40px -10px rgba(0,0,0,.45)!important}
+@media(max-width:720px){
+  .editing .tile{min-height:0;padding:12px 14px 12px 128px;justify-content:center;gap:0}
+  .editing .tile > div > :not(h2),.editing .tile > div:last-child,.editing .tile svg:not(.mv svg),.editing .tile .row{display:none!important}
+  .editing .tile h2{font-size:22px!important}
+  .editing .tile h2 small{display:none}
+  .editing .mv{top:50%;translate:0 -50%;left:12px}
+}
 .tile.sortable-chosen{animation:none;cursor:grabbing}
 @keyframes wig{from{rotate:-.6deg}to{rotate:.6deg}}
 
@@ -243,7 +254,7 @@ a{color:inherit}
 
   tiles().forEach(t=>{
     const mv=document.createElement('span');mv.className='mv';
-    mv.innerHTML='<span role="button" tabindex="0" data-d="-1" aria-label="Nach vorne">←</span><span role="button" tabindex="0" data-d="1" aria-label="Nach hinten">→</span>';
+    mv.innerHTML='<span role="button" tabindex="0" data-d="-1" aria-label="Nach vorne"></span><span role="button" tabindex="0" data-d="1" aria-label="Nach hinten"></span>';
     t.prepend(mv);
   });
 
@@ -251,10 +262,11 @@ a{color:inherit}
   let editing=false,sortable=null;
   const setEdit=on=>{
     editing=on;document.body.classList.toggle('editing',on);
+    tiles().forEach(t=>t.setAttribute('draggable',on?'false':'true'));
     btn.textContent=on?'Fertig':'Kacheln anordnen';btn.classList.toggle('on',on);
     sub.textContent=on?'Ziehen oder Pfeile tippen. Wird nur auf diesem Gerät gespeichert.':'Alle deine Seiten an einem Ort.';
     if(window.Sortable){
-      if(!sortable)sortable=Sortable.create(grid,{animation:180,delay:180,delayOnTouchOnly:true,draggable:'.tile',filter:'.mv',preventOnFilter:false,onEnd:save,disabled:true});
+      if(!sortable)sortable=Sortable.create(grid,{animation:180,forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,delay:220,delayOnTouchOnly:true,touchStartThreshold:6,scroll:true,scrollSensitivity:90,scrollSpeed:14,draggable:'.tile',filter:'.mv',preventOnFilter:false,onEnd:save,disabled:true});
       sortable.option('disabled',!on);
     }
   };
@@ -286,6 +298,6 @@ a{color:inherit}
   });
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="sortable.min.js"></script>
 </body>
 </html>
