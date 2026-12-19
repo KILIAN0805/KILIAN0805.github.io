@@ -6,10 +6,10 @@
     "notes": "Installiert sich fest, automatische Updates, Update-Knopf in den Einstellungen"
   },
   "CloudSync": {
-    "version": "1.4.1",
+    "version": "1.4.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "e4ff029ba5071a5611fbff2fec5ea2e26b365adab1e543d34a82731872856da7",
-    "notes": "Ordnernamen mit Leerzeichen/_ am Rand, weniger rote X, Updates"
+    "sha256": "2abbc0ebbd475c8b9af0b5da30c8f2b6527bb7a3ebd88161abc302b7bf7f0e32",
+    "notes": "Dateien aus iCloud werden zuverlässiger kopiert, Fehler direkt sichtbar, Ordnernamen mit Leerzeichen/_ am Rand"
   },
   "Aufgaben": {
     "version": "2.1.1",
