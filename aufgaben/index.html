@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6246ea">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Aufgaben</title>
+<meta name="claude:search" content="Handy-Ansicht einer universellen Merk- und Aufgabenliste, die mit einer Windows-Desktop-App über Firebase synchron bleibt. Man trägt Einträge mit Kategorie, Farbe, optionalem Datum, Erinnerung, Wiederholung, Stern, Notiz und Unteraufgaben ein und hakt sie ab. Hat einen Demo-Modus ohne Konto. Ähnlich einer To-do-App.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f5,#121214);--card:light-dark(#fff,#1f1f23);--hov:light-dark(#f0f0f3,#29292e);--bd:light-dark(#e2e2e6,#34343a);--ink:light-dark(#1b1b1f,#f4f4f6);--sub:light-dark(#66666e,#a3a3ad);--acc:#6246ea;--acc2:light-dark(#6246ea,#9d8bff);--red:#e8505b;--amber:#e3a21a;--a0:#4c9be8;--a1:#a970ff;--a2:#e8505b;--a3:#3fb37f;--a4:#f08a24;--a5:#e3b505;--a6:#e86fb0;--a7:#8e8e99}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:640px;margin:auto;padding:0 16px 120px}
+header{display:flex;align-items:center;gap:10px;padding:22px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}
+h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
+.cnt{color:var(--sub);font-size:15px;margin-top:8px}
+.sp{flex:1}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--sub)}.dot.ok{background:#6ccb5f}.dot.err{background:var(--amber)}
+.ib{width:44px;height:44px;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;font-size:20px}
+.ib:hover{background:var(--hov)}.ib.on{color:var(--acc2)}
+</style>
+<div class="wrap">
+<header>
+  <h1>Aufgaben</h1><span class="cnt" id="cnt"></span><span class="sp"></span>
+  <span class="dot" id="dot" title="Sync"></span>
+  <button class="ib" id="bDone" aria-label="Erledigte anzeigen">✓</button>
+  <button class="ib" id="bMenu" aria-label="Menü">⋯</button>
+</header>
+
+<style>
+.grp{margin:18px 0 6px;font-size:13px;font-weight:600;color:var(--sub)}
+.grp.red{color:var(--red)}.grp.amb{color:var(--amber)}
+.list{display:grid;gap:6px}
+.t{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px 8px 10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;position:relative;cursor:pointer}
+.t:hover{background:var(--hov)}
+.t::before{content:"";position:absolute;left:4px;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--c)}
+.ck{flex:none;width:44px;height:44px;margin:-6px -4px -6px 0;border:0;background:transparent;display:grid;place-items:center}
+.ck i{width:22px;height:22px;border-radius:50%;border:2px solid var(--sub);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.t.done .ck i{background:var(--acc);border-color:var(--acc)}
+.tx{flex:1}
+.tx b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t.done .tx b{text-decoration:line-through;color:var(--sub)}
+.tx small{display:block;color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due{flex:none;font-size:13px;font-weight:600;color:var(--sub)}
+.due.red{color:var(--red)}.due.amb{color:var(--amber)}
+.empty{padding:60px 0;text-align:center;color:var(--sub)}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:var(--acc);color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 24px rgba(98,70,234,.4);z-index:3}
+.foot{margin-top:40px;text-align:center}
+.ver{font-size:11px;color:var(--sub);opacity:.4;text-decoration:none}
+.demo{font-size:12px;color:var(--sub);text-align:center;margin:4px 0 0}
+</style>
+<main id="main"></main>
+<div class="foot"><a class="ver" href="https://kilian0805.github.io">v2.0</a></div>
+</div>
+<button class="fab" id="fab" aria-label="Neue Aufgabe" hidden>+</button>
+
+<style>
+.scr{position:fixed;inset:0;background:var(--bg);z-index:5;display:grid;place-items:center;padding:20px;overflow:auto}
+.box{width:min(420px,100%);display:grid;gap:12px}
+.box h2{font-size:30px;line-height:1.05;margin:0 0 6px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.in{min-height:46px;border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;width:100%}
+.btn{min-height:46px;border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:0 16px;font-weight:600}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.lnk{border:0;background:none;color:var(--acc2);font-weight:500}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:var(--red);font-size:14px;min-height:20px}
+</style>
+<div class="scr" id="setup" hidden>
+  <form class="box" id="fSetup">
+    <h2>Aufgaben</h2>
+    <label class="f">Database-URL<input class="in" id="sUrl" type="url" placeholder="https://…firebasedatabase.app" autocomplete="off"></label>
+    <label class="f">API-Key<input class="in" id="sKey" autocomplete="off"></label>
+    <button class="btn p">Weiter</button>
+  </form>
+</div>
+<div class="scr" id="login" hidden>
+  <form class="box" id="fLogin">
+    <h2>Anmelden</h2>
+    <label class="f">E-Mail<input class="in" id="lMail" type="email" autocomplete="username"></label>
+    <label class="f">Passwort<input class="in" id="lPw" type="password" autocomplete="current-password"></label>
+    <div class="err" id="lErr"></div>
+    <div class="row2"><button class="btn p">Anmelden</button><button class="btn" type="button" id="bReg">Registrieren</button></div>
+    <button class="btn lnk" type="button" id="bForgot">Passwort vergessen</button>
+    <button class="btn lnk" type="button" id="bReset">Andere Datenbank</button>
+  </form>
+</div>
+
+<style>
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:6;display:none}
+.sheet-bg.show{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:10px 16px max(20px,env(safe-area-inset-bottom));z-index:7;transform:translateY(105%);transition:transform .22s ease}
+.sheet.show{transform:none}
+@media(min-width:700px){.sheet{left:50%;width:620px;margin-left:-310px}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--bd);margin:0 auto 12px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.sh h3{margin:0;font-size:20px;flex:1}
+.fg{display:grid;gap:12px}
+.seg{display:flex;padding:3px;border-radius:10px;background:light-dark(#e6e6ea,#26262b);gap:2px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:8px;background:transparent;color:var(--sub);font-size:14px;padding:0 4px}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:18px;background:var(--card);font-size:14px}
+.subs{display:grid;gap:6px}
+.sub{display:flex;align-items:center;gap:8px}
+.sub input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.sub .in{min-height:42px}
+.sub .x{flex:none;width:42px;height:42px;border:0;background:transparent;color:var(--sub);border-radius:8px}
+.acts{display:flex;gap:8px;margin-top:6px}.acts .sp{flex:1}
+.btn.del{color:var(--red)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;background:var(--c);background-clip:padding-box;outline-offset:2px}
+.dots button.on{border-color:var(--card);box-shadow:0 0 0 2px var(--ink)}
+.star{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.star input{width:22px;height:22px;accent-color:#f0b414}
+.ta{min-height:80px;padding:10px 12px;resize:vertical}
+.tx .st{color:#f0b414;margin-right:4px}
+.menu{position:fixed;top:64px;right:16px;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:8;padding:6px;display:none;min-width:200px}
+.menu.show{display:grid}
+.menu button{min-height:44px;border:0;background:transparent;text-align:left;padding:0 12px;border-radius:8px}
+.menu button:hover{background:var(--hov)}
+.menu small{color:var(--sub);padding:6px 12px;font-size:12px}
+</style>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Aufgabe">
+  <div class="grab"></div>
+  <div class="sh"><h3 id="shT">Neue Aufgabe</h3><button class="ib" id="shX" aria-label="Schließen">✕</button></div>
+  <form class="fg" id="fTask">
+    <label class="f">Was<input class="in" id="eText" autocomplete="off" placeholder="z. B. Mathe S. 24, Milch kaufen"></label>
+    <label class="f">Kategorie<input class="in" id="eFach" list="fachList" autocomplete="off" placeholder="Schule, Privat, Einkaufen …"></label>
+    <datalist id="fachList"></datalist>
+    <div class="dots" id="eCol"></div>
+    <label class="f">Fällig<input class="in" id="eDue" type="date"></label>
+    <div class="chips"><button type="button" class="chip" data-d="-1">Kein Datum</button><button type="button" class="chip" data-d="0">Heute</button><button type="button" class="chip" data-d="1">Morgen</button><button type="button" class="chip" data-d="7">+1 Woche</button></div>
+    <label class="f">Erinnerung<div class="seg" id="eRem"></div></label>
+    <label class="f">Wiederholen<select class="in" id="eRep"><option value="0">Nie</option><option value="1">Täglich</option><option value="2">Wöchentlich</option><option value="3">Monatlich</option><option value="4">Jährlich</option></select></label>
+    <label class="star"><input type="checkbox" id="eStar"> Wichtig ★</label>
+    <div class="subs" id="eSubs"></div>
+    <button type="button" class="chip" id="eAddSub" style="justify-self:start">+ Unteraufgabe</button>
+    <label class="f">Notiz<textarea class="in ta" id="eNote" rows="3"></textarea></label>
+    <div class="acts"><button type="button" class="btn del" id="eDel">Löschen</button><span class="sp"></span><button class="btn p" id="eSave">Speichern</button></div>
+  </form>
+</div>
+<div class="menu" id="menu">
+  <small id="mWho"></small>
+  <button id="mSync">Jetzt syncen</button>
+  <button id="mOut">Abmelden</button>
+  <button id="mReset">Datenbank ändern</button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NCOL=8, REP=['','Täglich','Wöchentlich','Monatlich','Jährlich'];
+const CATS=['Privat','Schule','Einkaufen','Ideen','Termine','Geburtstage','Projekte'];
+const colorFor=c=>{const m=ls.get('aufg-catcol',{});if(c&&m[c]!=null)return m[c];let h=0;for(const ch of (c||'').toLowerCase())h=(h*31+ch.charCodeAt(0))|0;return c?Math.abs(h)%7:0};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{const [y,m,d]=(s||'').split('-').map(Number);return y?new Date(y,m-1,d):today()};
+const days=s=>s?Math.round((parse(s)-today())/864e5):1e9;
+const newId=()=>Date.now().toString(16)+Math.random().toString(36).slice(2,8);
+function dueLabel(s){if(!s)return'';const n=days(s),d=parse(s);if(n<0)return n===-1?'gestern':`vor ${-n} Tagen`;if(n===0)return'heute';if(n===1)return'morgen';if(n<7)return d.toLocaleDateString('de-DE',{weekday:'long'});return d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})}
+function remindAt(due,mode){if(!mode||!due)return 0;const d=parse(due);if(mode===1){d.setDate(d.getDate()-1);d.setHours(18,0,0,0)}else d.setHours(7,0,0,0);return d.getTime()}
+
+let tasks={},mode=null,ref=null,user=null,showDone=ls.get('aufg-showdone',false);
+
+/* ---------- Anzeige ---------- */
+function render(){
+  const all=Object.entries(tasks).map(([id,t])=>({id,...t})).filter(t=>!t.del);
+  const open=all.filter(t=>!t.done);
+  $('cnt').textContent=open.length||'';
+  $('bDone').classList.toggle('on',showDone);
+  const list=all.filter(t=>showDone||!t.done).sort((a,b)=>(a.done-b.done)||(days(a.due)-days(b.due))||((b.star?1:0)-(a.star?1:0))||String(a.fach).localeCompare(b.fach));
+  if(!list.length){$('main').innerHTML='<div class="empty">Nichts zu tun</div>';return}
+  const grp=t=>{if(t.done)return['Erledigt',''];if(!t.due)return['Ohne Datum',''];const n=days(t.due);return n<0?['Überfällig','red']:n===0?['Heute','red']:n===1?['Morgen','amb']:n<7?['Diese Woche','']:['Später','']};
+  let html='',cur='';
+  for(const t of list){
+    const [g,c]=grp(t);if(g!==cur){if(cur)html+='</div>';html+=`<div class="grp ${c}">${g}</div><div class="list">`;cur=g}
+    const n=days(t.due),dc=t.done?'':n<=0?'red':n===1?'amb':'';
+    const subs=Array.isArray(t.subs)?t.subs:[];
+    const line=[t.text?t.fach:'',subs.length?`${subs.filter(s=>s.d).length}/${subs.length}`:'',t.rep?'↻ '+REP[t.rep]:'',t.note||''].filter(Boolean).join(' · ');
+    html+=`<div class="t ${t.done?'done':''}" data-id="${esc(t.id)}" style="--c:var(--a${Math.min(NCOL-1,t.art|0)})"><button class="ck" data-ck="${esc(t.id)}" aria-label="Erledigt"><i>${t.done?'✓':''}</i></button><div class="tx"><b>${t.star?'<span class="st">★</span>':''}${esc(t.text||t.fach)}</b>${line?`<small>${esc(line)}</small>`:''}</div><span class="due ${dc}">${esc(dueLabel(t.due))}</span></div>`;
+  }
+  $('main').innerHTML=html+'</div>';
+}
+function advance(t){const base=t.due?parse(t.due):today();let n=new Date(base);do{if(t.rep===1)n.setDate(n.getDate()+1);else if(t.rep===2)n.setDate(n.getDate()+7);else if(t.rep===3)n.setMonth(n.getMonth()+1);else n.setFullYear(n.getFullYear()+1)}while(n<today());const shift=n-base;return{...t,due:ymd(n),remind:t.remind?t.remind+shift:0,done:false,subs:(Array.isArray(t.subs)?t.subs:[]).map(s=>({...s,d:false}))}}
+$('main').onclick=e=>{const ck=e.target.closest('[data-ck]');if(ck){const t=tasks[ck.dataset.ck];write(ck.dataset.ck,!t.done&&t.rep?advance(t):{...t,done:!t.done});return}const r=e.target.closest('.t');if(r)openSheet(r.dataset.id)};
+$('bDone').onclick=()=>{showDone=!showDone;ls.set('aufg-showdone',showDone);render()};
+
+/* ---------- Speichern ---------- */
+function write(id,t){
+  t.upd=Date.now();tasks[id]=t;render();
+  if(mode==='demo')ls.set('aufg-demo',tasks);
+  else if(ref)ref.child(id).set(t).catch(e=>setDot('err'));
+}
+const setDot=s=>{$('dot').className='dot '+(s||'')};
+
+/* ---------- Editor ---------- */
+let edId=null,edSubs=[];
+function seg(el,items,sel){el.innerHTML=items.map((t,i)=>`<button type="button" class="${i===sel?'on':''}" data-i="${i}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)[...el.children].forEach(c=>c.classList.toggle('on',c===b))}}
+const segVal=el=>[...el.children].findIndex(c=>c.classList.contains('on'));
+function renderSubs(focus){$('eSubs').innerHTML=edSubs.map((s,i)=>`<div class="sub"><input type="checkbox" data-i="${i}" ${s.d?'checked':''} aria-label="Erledigt"><input class="in" data-t="${i}" value="${esc(s.t)}" aria-label="Unteraufgabe"><button type="button" class="x" data-x="${i}" aria-label="Entfernen">✕</button></div>`).join('');if(focus){const l=$('eSubs').querySelectorAll('[data-t]');l[l.length-1]?.focus()}}
+$('eSubs').oninput=e=>{if(e.target.dataset.t!=null)edSubs[+e.target.dataset.t].t=e.target.value};
+$('eSubs').onchange=e=>{if(e.target.dataset.i!=null)edSubs[+e.target.dataset.i].d=e.target.checked};
+$('eSubs').onclick=e=>{const x=e.target.closest('[data-x]');if(x){edSubs.splice(+x.dataset.x,1);renderSubs()}};
+$('eAddSub').onclick=()=>{edSubs.push({t:'',d:false});renderSubs(true)};
+document.querySelectorAll('.chip[data-d]').forEach(c=>c.onclick=()=>{if(c.dataset.d==='-1'){$('eDue').value='';return}const d=today();d.setDate(d.getDate()+ +c.dataset.d);$('eDue').value=ymd(d)});
+let edCol=0;
+function dots(sel){edCol=sel;$('eCol').innerHTML=Array.from({length:NCOL},(_,i)=>`<button type="button" class="${i===sel?'on':''}" style="--c:var(--a${i})" data-c="${i}" aria-label="Farbe ${i+1}"></button>`).join('')}
+let colTouched=false;
+$('eCol').onclick=e=>{const b=e.target.closest('[data-c]');if(b){colTouched=true;dots(+b.dataset.c)}};
+$('eFach').oninput=()=>{if(!colTouched)dots(colorFor($('eFach').value.trim()))};
+function openSheet(id){
+  edId=id;fillCats();const t=id?tasks[id]:null;
+  $('shT').textContent=t?(t.fach||'Bearbeiten'):'Neu';
+  $('eFach').value=t?.fach||'';$('eText').value=t?.text||'';
+  $('eDue').value=t?(t.due||''):'';
+  colTouched=!!t;dots(t?Math.min(NCOL-1,t.art|0):0);
+  $('eRep').value=String(t?.rep|0);$('eStar').checked=!!t?.star;$('eNote').value=t?.note||'';
+  let rm=t?(t.remind?(t.remind===remindAt(t.due,1)?1:t.remind===remindAt(t.due,2)?2:3):0):1;
+  seg($('eRem'),['Keine','Vorabend','Morgens',...(rm===3?['Eigene']:[])],rm);
+  edSubs=(Array.isArray(t?.subs)?t.subs:[]).map(s=>({t:s.t||'',d:!!s.d}));renderSubs();
+  $('eDel').hidden=!t;
+  $('bg').classList.add('show');$('sheet').classList.add('show');
+  setTimeout(()=>$('eText').focus(),230);
+}
+function closeSheet(){$('bg').classList.remove('show');$('sheet').classList.remove('show')}
+$('fab').onclick=()=>openSheet(null);$('bg').onclick=closeSheet;$('shX').onclick=closeSheet;
+$('fTask').onsubmit=e=>{
+  e.preventDefault();
+  const fach=$('eFach').value.trim(),text=$('eText').value.trim();
+  if(!fach&&!text){$('eText').focus();return}
+  const old=edId?tasks[edId]:null,due=$('eDue').value||'',rm=segVal($('eRem'));
+  const t={fach,text,due,art:edCol,remind:rm===3?old.remind:remindAt(due,rm),done:old?.done||false,subs:edSubs.filter(s=>s.t.trim()),upd:0,del:false,star:$('eStar').checked,rep:+$('eRep').value,note:$('eNote').value.trim()};
+  if(fach){const m=ls.get('aufg-catcol',{});m[fach]=edCol;ls.set('aufg-catcol',m)}
+  write(edId||newId(),t);closeSheet();
+};
+$('eDel').onclick=()=>{if(edId){write(edId,{...tasks[edId],del:true});closeSheet()}};
+
+/* ---------- Menü ---------- */
+$('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('show')};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').classList.remove('show')});
+$('mSync').onclick=()=>{$('menu').classList.remove('show');if(ref)ref.once('value').then(s=>{tasks=s.val()||{};render();setDot('ok')})};
+$('mOut').onclick=()=>{$('menu').classList.remove('show');if(mode==='demo'){ls.set('aufg-mode',null);location.reload();return}firebase.auth().signOut()};
+$('mReset').onclick=()=>{ls.set('aufg-config',null);ls.set('aufg-mode',null);location.reload()};
+
+/* ---------- Start: Demo oder Firebase ---------- */
+function fillCats(){const used=Object.values(tasks).map(t=>t.fach).filter(Boolean);$('fachList').innerHTML=[...new Set([...CATS,...used])].map(f=>`<option value="${esc(f)}">`).join('')}
+fillCats();
+function show(screen){['setup','login'].forEach(s=>$(s).hidden=s!==screen);$('fab').hidden=!!screen}
+
+function startDemo(){
+  mode='demo';ls.set('aufg-mode','demo');
+  tasks=ls.get('aufg-demo',null);
+  if(!tasks){const d=n=>{const x=today();x.setDate(x.getDate()+n);return ymd(x)};tasks={};
+    [['Schule','Mathe S. 24/1 und S. 25/4',0,0],['Schule','Physik-Präsentation',4,0,[{t:'Folien',d:true},{t:'Quiz bauen',d:false},{t:'Probe',d:false}],true],['Einkaufen','Milch, Brot, Kaffee',null,3],['Privat','Oma anrufen',1,1],['Geburtstage','Geburtstag Max',12,6,null,false,4],['Ideen','App-Idee aufschreiben',null,4],['Privat','Müll rausbringen',-1,7,null,false,2]]
+      .forEach(([fach,text,n,art,subs,star,rep])=>tasks[newId()]={fach,text,due:n==null?'':d(n),art,remind:0,done:false,subs:subs||[],upd:Date.now(),del:false,star:!!star,rep:rep|0,note:''})}
+  $('mWho').textContent='Demo';setDot('');show(null);render();
+}
+let fbLoaded=null;
+function loadFirebase(){
+  if(fbLoaded)return fbLoaded;
+  const v='10.14.1',src=['app','auth','database'].map(m=>`https://cdn.jsdelivr.net/npm/firebase@${v}/firebase-${m}-compat.js`);
+  fbLoaded=src.reduce((p,s)=>p.then(()=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=()=>no(new Error('Firebase lädt nicht'));document.head.appendChild(e)})),Promise.resolve());
+  return fbLoaded;
+}
+async function startFirebase(cfg){
+  mode='fb';show('login');$('lErr').textContent='…';
+  try{await loadFirebase()}catch(e){$('lErr').textContent=e.message;return}
+  $('lErr').textContent='';
+  if(!firebase.apps.length)firebase.initializeApp({apiKey:cfg.key,databaseURL:cfg.url});
+  firebase.auth().onAuthStateChanged(u=>{
+    if(ref){ref.off();ref=null}
+    user=u;
+    if(!u){show('login');return}
+    $('mWho').textContent=u.email;show(null);
+    ref=firebase.database().ref(`aufgaben/${u.uid}/tasks`);
+    ref.on('value',s=>{tasks=s.val()||{};render();setDot('ok')},e=>{setDot('err');$('main').innerHTML=`<div class="empty">${esc(e.code==='PERMISSION_DENIED'?'Keine Berechtigung – Regeln prüfen':e.message)}</div>`});
+    firebase.database().ref('.info/connected').on('value',s=>setDot(s.val()?'ok':'err'));
+  });
+}
+const authErr=c=>({'auth/invalid-credential':'E-Mail oder Passwort falsch','auth/wrong-password':'E-Mail oder Passwort falsch','auth/user-not-found':'E-Mail oder Passwort falsch','auth/email-already-in-use':'E-Mail ist schon registriert','auth/weak-password':'Passwort zu kurz (min. 6 Zeichen)','auth/invalid-email':'E-Mail ungültig','auth/operation-not-allowed':'E-Mail/Passwort-Anmeldung in Firebase nicht aktiviert','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'API-Key ungültig'})[c]||c;
+$('fLogin').onsubmit=e=>{e.preventDefault();$('lErr').textContent='';firebase.auth().signInWithEmailAndPassword($('lMail').value.trim(),$('lPw').value).catch(x=>$('lErr').textContent=authErr(x.code))};
+$('bReg').onclick=()=>{$('lErr').textContent='';firebase.auth().createUserWithEmailAndPassword($('lMail').value.trim(),$('lPw').value).catch(x=>$('lErr').textContent=authErr(x.code))};
+$('bReset').onclick=$('mReset').onclick;
+$('fSetup').onsubmit=e=>{e.preventDefault();const cfg={url:$('sUrl').value.trim().replace(/\/+$/,''),key:$('sKey').value.trim()};if(!cfg.url||!cfg.key)return;ls.set('aufg-config',cfg);startFirebase(cfg)};
+$('bForgot').onclick=()=>{const m=$('lMail').value.trim();if(!m){$('lErr').textContent='Erst E-Mail eintragen';return}firebase.auth().sendPasswordResetEmail(m).then(()=>$('lErr').textContent='Mail zum Zurücksetzen ist unterwegs').catch(x=>$('lErr').textContent=authErr(x.code))};
+
+const cfg=ls.get('aufg-config',null);
+if(cfg)startFirebase(cfg);
+else show('setup');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

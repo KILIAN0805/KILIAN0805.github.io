@@ -1,0 +1,20 @@
+{
+  "AudioPrio": {
+    "version": "1.5.1",
+    "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
+    "sha256": "01d21926f16135a71b54b80813a6dccf816845ca92a6945b3384092833dceec7",
+    "notes": "Installiert sich fest, automatische Updates, Update-Knopf in den Einstellungen"
+  },
+  "CloudSync": {
+    "version": "1.4.1",
+    "url": "https://kilian0805.github.io/apps/CloudSync.exe",
+    "sha256": "e4ff029ba5071a5611fbff2fec5ea2e26b365adab1e543d34a82731872856da7",
+    "notes": "Ordnernamen mit Leerzeichen/_ am Rand, weniger rote X, Updates"
+  },
+  "Aufgaben": {
+    "version": "2.1.1",
+    "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
+    "sha256": "512a845697b90ef7382b3a2e69fd979b91af23c18c7fb61963ee08207caba738",
+    "notes": "Liste per Tray-Icon ein-/ausblenden, Updates"
+  }
+}
