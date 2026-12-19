@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Windows-Apps</title>
-<meta name="claude:search" content="Download-Seite für drei kleine Windows-Tray-Apps: AudioPrio für Audio-Prioritäten, CloudSync für den Abgleich zwischen iCloud Drive und OneDrive und Aufgaben als Merkliste auf dem Desktop. Jede App hat Version, Neuerungen und einen Download-Knopf; die Apps aktualisieren sich selbst. Gestaltet im Windows-11-Stil.">
+<meta name="claude:search" content="Download-Seite für vier kleine Windows-Apps: AudioPrio für Audio-Prioritäten, CloudSync für den Abgleich zwischen iCloud Drive und OneDrive, Aufgaben als Merkliste auf dem Desktop und Startseite als Taskleisten-Knopf. Jede App hat Version, Neuerungen und einen Download-Knopf; die Apps aktualisieren sich selbst. Gestaltet im Windows-11-Stil.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0f1115);--card:light-dark(#ffffff,#1b1d22);--bd:light-dark(#dde2ea,#2b2e35);--ink:light-dark(#15171b,#f2f3f5);--sub:light-dark(#5d6470,#a2a8b3);--acc:light-dark(#005fb8,#60cdff);--acc-ink:light-dark(#fff,#001a2b)}
@@ -36,7 +36,7 @@ h1{font:700 clamp(36px,6vw,52px)/1.05 "Segoe UI Variable Display","Segoe UI",sys
 <header class="hero"><div>
   <section>
     <h1>Windows-Apps</h1>
-    <p>Drei kleine Helfer fürs Tray: Audio-Prioritäten, iCloud ↔ OneDrive und eine Merkliste auf dem Desktop. Einmal starten – sie installieren und aktualisieren sich selbst.</p>
+    <p>Kleine Helfer fürs Tray: Audio-Prioritäten, iCloud ↔ OneDrive, eine Merkliste auf dem Desktop und ein Startseiten-Knopf für die Taskleiste. Einmal starten – sie installieren und aktualisieren sich selbst.</p>
   </section>
   <div class="tray" aria-hidden="true">
     <div class="pop">
@@ -54,7 +54,7 @@ h1{font:700 clamp(36px,6vw,52px)/1.05 "Segoe UI Variable Display","Segoe UI",sys
 
 <style>
 main{max-width:1100px;margin:auto;padding:28px max(5vw,16px) 24px}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .app{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .app header{display:flex;align-items:center;gap:14px}
 .ico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
@@ -99,6 +99,8 @@ footer .v{opacity:.35;text-decoration:none;font-size:12px}
      i:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 5.5h2.5L7 2.5v11l-3.5-3H1z"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9.5 4.5H15M9.5 8h4M9.5 11.5H12"/></g></svg>'},
     {k:'CloudSync',c:'#0a84c6',d:'Hält Ordner zwischen iCloud Drive und OneDrive (oder beliebigen Ordnern) gleich. Papierkorb, Versionen, Konfliktfenster und Downloads-Aufräumer.',
      i:'<svg viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a2.5 2.5 0 0 1 0-5 3.6 3.6 0 0 1 7-.8A2.7 2.7 0 0 1 12.5 11z"/><path d="M5 13.2h6l-1.5-1.2M11 15.2H5l1.5 1.2"/></svg>'},
+    {k:'Startseite',c:'#121214',d:'Ein Symbol für die Taskleiste: ein Klick, und kilian0805.github.io geht auf. Nach dem ersten Start einfach anheften.',
+     i:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.2 8 2.5l5.5 4.7V13a.8.8 0 0 1-.8.8H10V10H6v3.8H3.3a.8.8 0 0 1-.8-.8z"/></svg>'},
     {k:'Aufgaben',c:'#6246ea',d:'Merkliste direkt auf dem Desktop – als Karte, Notizzettel oder nur Text. Kategorien, Erinnerungen, Wiederholen und Sync mit dem Handy.',
      i:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 4.2 3 5.4 5 3M7.5 4.2H14M1.8 8.4 3 9.6 5 7.2M7.5 8.4H14M7.5 12.7H12"/><circle cx="3.3" cy="12.7" r="1.3"/></svg>'},
   ];

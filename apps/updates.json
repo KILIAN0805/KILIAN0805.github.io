@@ -1,20 +1,26 @@
 {
   "AudioPrio": {
-    "version": "2.2.0",
+    "version": "2.3.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "e177527a48c77e28a1057197e83c28c41f56afe4f7ba6c36909555b4474d8fe1",
-    "notes": "Alle Apps jetzt Version 2.2, installiert sich fest, Updates"
+    "sha256": "13c247a3fb5fc209c413395f5d3896f747833adf6a73434eb6eeb2ac817a5d63",
+    "notes": "Alle Apps jetzt Version 2.3, schlichteres Menü"
   },
   "CloudSync": {
-    "version": "2.2.0",
+    "version": "2.3.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "e7d526772de140bbdc9b00eb2f7146995bf648a5be130f39d503eea5ad88a031",
-    "notes": "Dateien aus iCloud werden zuverlässiger kopiert, Fehler direkt sichtbar, Ordnernamen mit Leerzeichen/_ am Rand"
+    "sha256": "8c7104f31decc020548dca28d393c3626fe7d29cef91e34406d2744499aac458",
+    "notes": "Dateien aus iCloud werden zuverlässiger kopiert, Fehler direkt sichtbar"
   },
   "Aufgaben": {
-    "version": "2.2.0",
+    "version": "2.3.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "fb743448e9cdc803ad9b46c79eb32dbf4ffd39ee1216639f92835cc7f38d74f8",
-    "notes": "Alle Apps jetzt Version 2.2, Liste per Tray-Icon ein-/ausblenden"
+    "sha256": "5647bbbcddcfb60c4cff10c23d18a736b94fe5d50c94f594bc29c29e57051c48",
+    "notes": "Alle Apps jetzt Version 2.3"
+  },
+  "Startseite": {
+    "url": "https://kilian0805.github.io/apps/Startseite.exe",
+    "version": "2.3.0",
+    "sha256": "f848a81ba33c8e106238c6bda7fb3b7eb1cf5bf0539cea5a4fc0b7570612cf1b",
+    "notes": "Neu: ein Klick in der Taskleiste öffnet die Startseite"
   }
 }
