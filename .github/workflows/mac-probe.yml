@@ -1,0 +1,16 @@
+name: mac-probe
+on:
+  push:
+    branches: [mac-ci-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe
+          { sw_vers; swift --version; xcodebuild -version; uname -m; } > probe/result.txt 2>&1
+          git config user.name "mac-ci"; git config user.email "noreply@github.com"
+          git add probe/result.txt && git commit -m "probe result" && git push
