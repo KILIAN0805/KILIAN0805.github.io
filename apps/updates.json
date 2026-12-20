@@ -1,26 +1,26 @@
 {
   "AudioPrio": {
-    "version": "2.3.0",
+    "version": "2.4.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "13c247a3fb5fc209c413395f5d3896f747833adf6a73434eb6eeb2ac817a5d63",
-    "notes": "Alle Apps jetzt Version 2.3, schlichteres Menü"
+    "sha256": "6ba7f4cfef41889ae583b43b89d696cdf1810fa9dd2e835783efd388244b2a6f",
+    "notes": "Alle Apps jetzt Version 2.4"
   },
   "CloudSync": {
-    "version": "2.3.0",
+    "version": "2.4.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "8c7104f31decc020548dca28d393c3626fe7d29cef91e34406d2744499aac458",
-    "notes": "Dateien aus iCloud werden zuverlässiger kopiert, Fehler direkt sichtbar"
+    "sha256": "6a8cdbf3d6bb570df83bec504ea544310b85a5956effdb8e2bbed759d07ab521",
+    "notes": "Alle Apps jetzt Version 2.4"
   },
   "Aufgaben": {
-    "version": "2.3.0",
+    "version": "2.4.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "5647bbbcddcfb60c4cff10c23d18a736b94fe5d50c94f594bc29c29e57051c48",
-    "notes": "Alle Apps jetzt Version 2.3"
+    "sha256": "43981d9d011ab623273d11898d531af4b74a81b2e50697a3e820e7860a683b82",
+    "notes": "Alle Apps jetzt Version 2.4"
   },
   "Startseite": {
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "version": "2.3.0",
-    "sha256": "f848a81ba33c8e106238c6bda7fb3b7eb1cf5bf0539cea5a4fc0b7570612cf1b",
-    "notes": "Neu: ein Klick in der Taskleiste öffnet die Startseite"
+    "version": "2.4.0",
+    "sha256": "4f677ddab49639119e625c6781592104cac35dab57c07ed6bc89315af2573d6b",
+    "notes": "Bleibt jetzt immer in der Taskleiste und startet mit Windows"
   }
 }
