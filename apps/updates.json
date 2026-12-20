@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.10.2",
+    "version": "3.0.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "e9284a6f1b5f058a1f2c6491220347d06880127fea0853c54a5452a1fd110f5c",
-    "notes": "Glas-Effekt auch im Windows-Design"
+    "sha256": "3be94b2cdeba5fff156dfb46ec537ee82da8071a5d6e14b04135bed66b2919a7",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   },
   "Startseite": {
-    "version": "2.10.2",
+    "version": "3.0.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "12cadaf88622ef1616fca6784fdf123576d64faeb04bf2facb69fc30b3979300",
-    "notes": "Gesperrte Schalter sind ausgegraut"
+    "sha256": "7a079fcddc302f1936fa2011d71142668c4c725231fbbbe3c63514b54cf0251b",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   },
   "CloudSync": {
-    "version": "2.10.2",
+    "version": "3.0.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "16c873433e7234983365769f4f2e358887399bc0a06045ba9d8e14b8b4ef27e2",
-    "notes": "Gesperrte Schalter sind ausgegraut"
+    "sha256": "ff00152af11623e9009a8e2cf2c4326f7fc48ba7705457081258b32c81aa7bce",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   },
   "AudioPrio": {
-    "version": "2.10.2",
+    "version": "3.0.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "087d16c29bdc3537fd3b9641bab08f1afe04174a4bae4f6ab0be78b8ab5d309c",
-    "notes": "Gesperrte Schalter sind ausgegraut"
+    "sha256": "38c2fe586f017e19367efb7c7be6264b2204426bc0ff21f9025617cc6f07ccda",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   },
   "Aufgaben": {
-    "version": "2.10.2",
+    "version": "3.0.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "b8ed52678934d299d6bb56256e71e9444c3b4e920b06e531aa783cf21c76f78f",
-    "notes": "Gesperrte Schalter sind ausgegraut"
+    "sha256": "ed1e39f1e4ec5c5a605357a1cc87eab7eabf7cfd328873bb0c9cf695a605cc58",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   },
   "LagMonitor": {
-    "version": "2.10.2",
+    "version": "3.0.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "510348759087196949635024aa64027cce1f3e790672cbb996562084bb6a240e",
-    "notes": "Gesperrte Schalter sind ausgegraut"
+    "sha256": "5e2d54114de8ba78d57fb3c29fa9b67c3704d300e5aa57ccda67d90d14e854c9",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.10.2",
-    "sha256": "69d6c1a736927033d4089d7d32fe9deb16c1cdb687cbea84aadcceafe1642fac",
-    "notes": "Gesperrte Schalter sind ausgegraut"
+    "version": "3.0.0",
+    "sha256": "63adfc50100f7af7799f0a02920339757216ad4e8ebcacd7f2927e56f2ebec82",
+    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
   }
 }
