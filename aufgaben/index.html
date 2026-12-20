@@ -57,6 +57,11 @@ h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
 .due{flex:none;font-size:13px;font-weight:600;color:var(--sub)}
 .due.red{color:var(--red)}.due.amb{color:var(--amber)}
 .empty{padding:60px 0;text-align:center;color:var(--sub)}
+.t.ev::before{display:none}
+.evbar{flex:none;width:4px;align-self:stretch;margin:4px 10px 4px 9px;border-radius:2px;background:var(--c)}
+.evm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 32px));background:var(--card);border-radius:16px;padding:16px;z-index:9;display:none;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.evm.show{display:grid}
+.evm b{font-size:18px}.evm small{color:var(--sub);margin-bottom:6px}
 .fab{position:fixed;right:max(20px,env(safe-area-inset-right),calc((100vw - 640px) / 2 + 16px));bottom:max(24px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:var(--acc);color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 24px rgba(98,70,234,.4);z-index:3}
 .foot{margin-top:24px;text-align:center}
 .qadd{margin:0 0 14px}
@@ -159,6 +164,8 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
     <div class="acts"><button type="button" class="btn del" id="eDel">Löschen</button><span class="sp"></span><button class="btn p" id="eSave">Speichern</button></div>
   </form>
 </div>
+<div class="evm" id="evmenu" role="dialog" aria-label="Termin"><b></b><small></small>
+  <button class="btn" id="evOne">Ausblenden</button><button class="btn" id="evSeries">Alle Termine dieser Serie ausblenden</button><button class="btn lnk" id="evX">Schließen</button></div>
 <div class="menu" id="menu">
   <small id="mWho"></small>
   <button id="mSync">Jetzt syncen</button>
@@ -182,6 +189,7 @@ const newId=()=>Date.now().toString(16)+Math.random().toString(36).slice(2,8);
 function dueLabel(s){if(!s)return'';const n=days(s),d=parse(s);if(n<0)return n===-1?'gestern':`vor ${-n} Tagen`;if(n===0)return'heute';if(n===1)return'morgen';if(n<7)return d.toLocaleDateString('de-DE',{weekday:'long'});return d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})}
 function remindAt(due,mode){if(!mode||!due)return 0;const d=parse(due);if(mode===1){d.setDate(d.getDate()-1);d.setHours(18,0,0,0)}else d.setHours(7,0,0,0);return d.getTime()}
 
+let evs=[],calset={upd:0,hidden:[],cals:[]},evRefs=[];
 let tasks={},mode=null,ref=null,user=null,showDone=ls.get('aufg-showdone',false);
 
 /* ---------- Anzeige ---------- */
@@ -190,6 +198,13 @@ function render(){
   const open=all.filter(t=>!t.done);
   $('cnt').textContent=open.length||'';
   $('bDone').classList.toggle('on',showDone);
+  const now=Date.now();
+  for(const e of evs){
+    const key=e.uid+'|'+(e.start||'').replace(/[-T:]/g,'').slice(0,12);
+    if(calset.hidden.includes(e.uid)||calset.hidden.includes(key))continue;
+    if(!e.allday&&new Date(e.end).getTime()<now)continue;
+    all.push({id:'ev:'+key,ev:e,evkey:key,text:e.title,fach:'',due:(e.start||'').slice(0,10),done:false,art:0});
+  }
   const list=all.filter(t=>showDone||!t.done).sort((a,b)=>(a.done-b.done)||(days(a.due)-days(b.due))||((b.star?1:0)-(a.star?1:0))||String(a.fach).localeCompare(b.fach));
   if(!list.length){$('main').innerHTML='<div class="empty">Nichts zu tun</div>';return}
   const grp=t=>{if(t.done)return['Erledigt',''];if(!t.due)return['Ohne Datum',''];const n=days(t.due);return n<0?['Überfällig','red']:n===0?['Heute','red']:n===1?['Morgen','amb']:n<7?['Diese Woche','']:['Später','']};
@@ -199,12 +214,26 @@ function render(){
     const n=days(t.due),dc=t.done?'':n<=0?'red':n===1?'amb':'';
     const subs=Array.isArray(t.subs)?t.subs:[];
     const line=[t.text?t.fach:'',subs.length?`${subs.filter(s=>s.d).length}/${subs.length}`:'',t.rep?'↻ '+REP[t.rep]:'',t.note||''].filter(Boolean).join(' · ');
+    if(t.ev){const tm=t.ev.allday?'ganztägig':t.ev.start.slice(11,16);html+=`<div class="t ev" data-ev="${esc(t.evkey)}" style="--c:${esc(t.ev.color||'#007aff')}"><span class="evbar"></span><div class="tx"><b>${esc(t.text)}</b><small>${esc(t.ev.cal)}${t.ev.rec?' · ↻':''}</small></div><span class="due">${esc(tm)}</span></div>`;continue}
     html+=`<div class="t ${t.done?'done':''}" data-id="${esc(t.id)}" style="--c:var(--a${Math.min(NCOL-1,t.art|0)})"><button class="ck" data-ck="${esc(t.id)}" aria-label="Erledigt"><i>${t.done?'✓':''}</i></button><div class="tx"><b>${t.star?'<span class="st">★</span>':''}${esc(t.text||t.fach)}</b>${line?`<small>${esc(line)}</small>`:''}</div><span class="due ${dc}">${esc(dueLabel(t.due))}</span></div>`;
   }
   $('main').innerHTML=html+'</div>';
 }
 function advance(t){const base=t.due?parse(t.due):today();let n=new Date(base);do{if(t.rep===1)n.setDate(n.getDate()+1);else if(t.rep===2)n.setDate(n.getDate()+7);else if(t.rep===3)n.setMonth(n.getMonth()+1);else n.setFullYear(n.getFullYear()+1)}while(n<today());const shift=n-base;return{...t,due:ymd(n),remind:t.remind?t.remind+shift:0,done:false,subs:(Array.isArray(t.subs)?t.subs:[]).map(s=>({...s,d:false}))}}
-$('main').onclick=e=>{const ck=e.target.closest('[data-ck]');if(ck){const t=tasks[ck.dataset.ck];write(ck.dataset.ck,!t.done&&t.rep?advance(t):{...t,done:!t.done});return}const r=e.target.closest('.t');if(r)openSheet(r.dataset.id)};
+function evMenu(key){
+  const t=evs.find(e=>e.uid+'|'+(e.start||'').replace(/[-T:]/g,'').slice(0,12)===key);if(!t)return;
+  const m=$('evmenu');m.querySelector('b').textContent=t.title;
+  m.querySelector('small').textContent=(t.allday?'ganztägig':new Date(t.start).toLocaleString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+' · '+t.cal;
+  $('evSeries').hidden=!t.rec;$('evOne').textContent=t.rec?'Nur diesen Termin ausblenden':'Ausblenden';
+  $('evOne').onclick=()=>{hideEv(key)};$('evSeries').onclick=()=>{hideEv(t.uid)};
+  $('bg').classList.add('show');m.classList.add('show');
+}
+function hideEv(k){
+  const h=[...new Set([...calset.hidden,k])];calset={...calset,hidden:h,upd:Date.now()};render();closeEv();
+  if(user)firebase.database().ref(`aufgaben/${user.uid}/calsettings`).set(calset).catch(()=>setDot('err'));
+}
+function closeEv(){$('evmenu').classList.remove('show');$('bg').classList.remove('show')}
+$('main').onclick=e=>{const ev=e.target.closest('[data-ev]');if(ev){evMenu(ev.dataset.ev);return}const ck=e.target.closest('[data-ck]');if(ck){const t=tasks[ck.dataset.ck];write(ck.dataset.ck,!t.done&&t.rep?advance(t):{...t,done:!t.done});return}const r=e.target.closest('.t');if(r)openSheet(r.dataset.id)};
 $('bDone').onclick=()=>{showDone=!showDone;ls.set('aufg-showdone',showDone);render()};
 
 /* ---------- Speichern ---------- */
@@ -245,7 +274,7 @@ function openSheet(id){
   setTimeout(()=>$('eText').focus(),230);
 }
 function closeSheet(){$('bg').classList.remove('show');$('sheet').classList.remove('show')}
-$('fab').onclick=()=>openSheet(null);$('bg').onclick=closeSheet;$('shX').onclick=closeSheet;
+$('fab').onclick=()=>openSheet(null);$('bg').onclick=()=>{closeSheet();closeEv()};$('evX').onclick=closeEv;$('shX').onclick=closeSheet;
 $('fTask').onsubmit=e=>{
   e.preventDefault();
   const fach=$('eFach').value.trim(),text=$('eText').value.trim();
@@ -333,11 +362,16 @@ async function startFirebase(cfg){
   if(!firebase.apps.length)firebase.initializeApp({apiKey:cfg.key,databaseURL:cfg.url});
   firebase.auth().onAuthStateChanged(u=>{
     if(ref){ref.off();ref=null}
+    evRefs.forEach(r=>r.off());evRefs=[];evs=[];
     user=u;
     if(!u){show('login');return}
     $('mWho').textContent=u.email;show(null);
     ref=firebase.database().ref(`aufgaben/${u.uid}/tasks`);
     ref.on('value',s=>{tasks=s.val()||{};render();setDot('ok')},e=>{setDot('err');$('main').innerHTML=`<div class="empty">${esc(e.code==='PERMISSION_DENIED'?'Keine Berechtigung – Regeln prüfen':e.message)}</div>`});
+    const er=firebase.database().ref(`aufgaben/${u.uid}/events`),cr=firebase.database().ref(`aufgaben/${u.uid}/calsettings`);
+    er.on('value',s=>{const v=s.val();evs=(v&&v.list)?Object.values(v.list):[];render()});
+    cr.on('value',s=>{const v=s.val()||{};calset={upd:v.upd||0,hidden:Object.values(v.hidden||{}),cals:Object.values(v.cals||{})};render()});
+    evRefs=[er,cr];
     firebase.database().ref('.info/connected').on('value',s=>setDot(s.val()?'ok':'err'));
   });
 }

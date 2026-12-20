@@ -126,12 +126,39 @@ enum QuickParse {
     }
 }
 
+/// Termin aus iCloud – die Windows-App legt sie im Konto ab.
+struct CalEvent: Identifiable {
+    var id: String { key }
+    let uid, title, cal, color, start, end: String
+    let allDay, rec: Bool
+    var key: String { uid + "|" + String(start.replacingOccurrences(of: "-", with: "").replacingOccurrences(of: "T", with: "").replacingOccurrences(of: ":", with: "").prefix(12)) }
+    var startDate: Date? { Self.fmt.date(from: start) }
+    var endDate: Date? { Self.fmt.date(from: end) }
+    var timeText: String {
+        guard let d = startDate else { return "" }
+        let day: String
+        if Calendar.current.isDateInToday(d) { day = "heute" } else if Calendar.current.isDateInTomorrow(d) { day = "morgen" }
+        else { day = d.formatted(.dateTime.weekday(.abbreviated).day().month(.twoDigits).locale(Locale(identifier: "de_DE"))) }
+        return allDay ? day : day + " " + d.formatted(.dateTime.hour().minute().locale(Locale(identifier: "de_DE")))
+    }
+    var swiftColor: Color {
+        let h = color.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        guard h.count >= 6, let v = UInt32(h.prefix(6), radix: 16) else { return .blue }
+        return Color(red: Double((v >> 16) & 255) / 255, green: Double((v >> 8) & 255) / 255, blue: Double(v & 255) / 255)
+    }
+    static let fmt: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd'T'HH:mm"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
+}
+
 /// Firebase-Konto (dasselbe wie auf Windows und der Handy-Seite).
 final class TasksModel: ObservableObject {
     static let shared = TasksModel()
     @Published var tasks: [String: TaskItem] = [:]
     @Published var status = ""
     @Published var signedIn = false
+    @Published var events: [CalEvent] = []
+    @Published var hidden: [String] = []
+    private var calUpd: Double = 0
+    @AppStorage("showEvents") var showEvents = true
     @AppStorage("fbApiKey") var apiKey = ""
     @AppStorage("fbDbUrl") var dbUrl = ""
     @AppStorage("fbEmail") var email = ""
@@ -192,7 +219,43 @@ final class TasksModel: ObservableObject {
         return t
     }
 
-    private var base: String { dbUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/ ")) + "/aufgaben/\(uid)/tasks" }
+    private var root: String { dbUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/ ")) + "/aufgaben/\(uid)" }
+    private var base: String { root + "/tasks" }
+
+    var visibleEvents: [CalEvent] {
+        guard showEvents else { return [] }
+        return events.filter { e in
+            !hidden.contains(e.uid) && !hidden.contains(e.key) && (e.allDay || (e.endDate ?? .distantFuture) > Date())
+        }.sorted { $0.start < $1.start }
+    }
+
+    func hide(_ key: String) {
+        hidden.append(key); calUpd = Date().timeIntervalSince1970 * 1000
+        let body: [String: Any] = ["upd": calUpd, "hidden": hidden, "cals": cals2]
+        Task {
+            guard let t = await token(), let url = URL(string: "\(root)/calsettings.json?auth=\(t)") else { return }
+            var req = URLRequest(url: url); req.httpMethod = "PUT"; req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+            _ = try? await URLSession.shared.data(for: req)
+        }
+    }
+    private var cals2: [String] = []
+
+    private func pullEvents(_ t: String) async {
+        if let url = URL(string: "\(root)/events.json?auth=\(t)"), let (data, _) = try? await URLSession.shared.data(from: url),
+           let d = (try? JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])) as? [String: Any] {
+            let raw: [Any] = (d["list"] as? [Any]) ?? ((d["list"] as? [String: Any]).map { Array($0.values) } ?? [])
+            events = raw.compactMap { $0 as? [String: Any] }.map {
+                CalEvent(uid: $0["uid"] as? String ?? "", title: $0["title"] as? String ?? "", cal: $0["cal"] as? String ?? "", color: $0["color"] as? String ?? "#007AFF",
+                         start: $0["start"] as? String ?? "", end: $0["end"] as? String ?? "", allDay: $0["allday"] as? Bool ?? false, rec: $0["rec"] as? Bool ?? false)
+            }
+        }
+        if let url = URL(string: "\(root)/calsettings.json?auth=\(t)"), let (data, _) = try? await URLSession.shared.data(from: url),
+           let d = (try? JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])) as? [String: Any] {
+            hidden = (d["hidden"] as? [String]) ?? ((d["hidden"] as? [String: Any]).map { $0.values.compactMap { $0 as? String } } ?? [])
+            cals2 = (d["cals"] as? [String]) ?? []
+            calUpd = (d["upd"] as? NSNumber)?.doubleValue ?? 0
+        }
+    }
 
     func pull() {
         guard signedIn else { return }
@@ -204,6 +267,7 @@ final class TasksModel: ObservableObject {
                 var out: [String: TaskItem] = [:]
                 if let d = obj as? [String: Any] { for (k, v) in d { if let vd = v as? [String: Any] { out[k] = TaskItem(id: k, dict: vd) } } }
                 tasks = out; status = ""
+                await pullEvents(t)
             } catch { status = "Offline" }
         }
     }
@@ -326,7 +390,29 @@ struct TasksView: View {
                     }
                 }
             }
+            let evs = Array(m.visibleEvents.prefix(6))
+            if !evs.isEmpty {
+                Section2(title: "Termine") {
+                    ForEach(Array(evs.enumerated()), id: \.element.id) { i, e in
+                        Row(last: i == evs.count - 1) {
+                            RoundedRectangle(cornerRadius: 2).fill(e.swiftColor).frame(width: 4, height: 30)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(e.title).lineLimit(1)
+                                Text(e.cal + (e.rec ? " · ↻" : "")).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            Text(e.timeText).font(.caption).foregroundStyle(.secondary)
+                            Menu {
+                                Button(e.rec ? "Nur diesen Termin ausblenden" : "Ausblenden") { m.hide(e.key) }
+                                if e.rec { Button("Alle Termine dieser Serie ausblenden") { m.hide(e.uid) } }
+                            } label: { Image(systemName: "ellipsis.circle") }
+                                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+                        }
+                    }
+                }
+            }
             HStack {
+                Toggle("Termine", isOn: $m.showEvents).toggleStyle(.switch).controlSize(.small)
                 Toggle("Auf dem Schreibtisch", isOn: $m.widget).toggleStyle(.switch).controlSize(.small)
                 Spacer()
                 Menu {
