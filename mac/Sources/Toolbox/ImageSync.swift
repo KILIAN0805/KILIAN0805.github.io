@@ -36,7 +36,7 @@ enum ImageSync {
             guard let jpg = shrink(p, isPhoto ? 1400 : 2560) else { continue }
             let n = max(1, (jpg.count + chunk - 1) / chunk)
             for i in 0..<n { await t.put("deskimg/\(k)/p/\(i)", jpg.subdata(in: (i * chunk)..<min(jpg.count, (i + 1) * chunk)).base64EncodedString()) }
-            await t.put("deskimg/\(k)/meta", ["name": URL(fileURLWithPath: p).lastPathComponent, "n": n])
+            await t.put("deskimg/\(k)/meta", ["name": URL(fileURLWithPath: p).lastPathComponent, "n": n, "t": Date().timeIntervalSince1970 * 1000])
             done.insert(k); UserDefaults.standard.set(Array(done), forKey: "deskImgUploaded")
         }
     }
@@ -59,6 +59,36 @@ enum ImageSync {
         if let v = map[cfg.wallImage] { cfg.wallImage = v }
         cfg.timeImages = cfg.timeImages.map { map[$0] ?? $0 }
         for i in cfg.widgets.indices where cfg.widgets[i].type == "photo" { if let v = map[cfg.widgets[i].text2] { cfg.widgets[i].text2 = v } }
+    }
+
+    static var lastCleanup = Date.distantPast
+
+    /// Bilder im Konto löschen, die in keinem Look (Mac oder Windows) mehr vorkommen; frische (< 1 Tag) bleiben.
+    @MainActor static func cleanup(_ snapshots: [String]) async {
+        guard Date().timeIntervalSince(lastCleanup) > 3600 else { return }
+        lastCleanup = Date()
+        let t = TasksModel.shared
+        guard t.signedIn, let tok = await t.token(), let url = URL(string: "\(t.root)/deskimg.json?shallow=true&auth=\(tok)"),
+              let (d, _) = try? await URLSession.shared.data(from: url),
+              let remote = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else { return }
+        var used = Set<String>()
+        let block = try! NSRegularExpression(pattern: "\"[Ii]mageKeys\"\\s*:\\s*\\{([^}]*)\\}")
+        let key = try! NSRegularExpression(pattern: "\"([0-9a-f]{16})\"")
+        for s in snapshots {
+            for b in block.matches(in: s, range: NSRange(s.startIndex..., in: s)) {
+                guard let r = Range(b.range(at: 1), in: s) else { continue }
+                let inner = String(s[r])
+                for k in key.matches(in: inner, range: NSRange(inner.startIndex..., in: inner)) { if let kr = Range(k.range(at: 1), in: inner) { used.insert(String(inner[kr])) } }
+            }
+        }
+        let dayAgo = (Date().timeIntervalSince1970 - 86400) * 1000
+        var uploaded = Set(UserDefaults.standard.stringArray(forKey: "deskImgUploaded") ?? [])
+        for k in remote.keys where !used.contains(k) {
+            let meta = await t.getJSON("deskimg/\(k)/meta") as? [String: Any]
+            if let ts = (meta?["t"] as? NSNumber)?.doubleValue, ts > dayAgo { continue }
+            await t.put("deskimg/\(k)", NSNull()); uploaded.remove(k)
+        }
+        UserDefaults.standard.set(Array(uploaded), forKey: "deskImgUploaded")
     }
 
     static func shrink(_ path: String, _ maxSide: CGFloat) -> Data? {

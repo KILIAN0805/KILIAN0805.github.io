@@ -177,6 +177,7 @@ final class DesktopModel: ObservableObject {
         await pullLooks()
         looks[Self.currentLook] = s; UserDefaults.standard.set(looks, forKey: "deskLooks")
         await pushLooks(); pushedSnap = s
+        await ImageSync.cleanup(Array(looks.values) + [s])
     }
 
     func start() {

@@ -454,7 +454,10 @@ struct TasksView: View {
                 ForEach(Array(items.enumerated()), id: \.element.id) { i, t in
                     VStack(spacing: 0) {
                         ReminderRow(t: t) { m.toggle(t) }.padding(.horizontal, 12)
+                            .onTapGesture(count: 2) { TaskEditWindow.open(t) }
                             .contextMenu {
+                                Button("Bearbeiten…") { TaskEditWindow.open(t) }
+                                Divider()
                                 ForEach(Array(t.files.enumerated()), id: \.offset) { _, f in
                                     Button(((f["mode"] as? String ?? "cloud") == "cloud" ? "Öffnen: " : "Nur auf PC: ") + (f["name"] as? String ?? "Datei")) { Task { @MainActor in if let e = await m.openFile(f) { m.status = e } } }
                                 }
