@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.10.0",
+    "version": "2.10.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "52e5497ea7c982804765bc1bae64df537471c8d2d576f9bcbc9d60ef7f7ed128",
-    "notes": "Glas-Effekt im Apple-Design (Test, in den Einstellungen abschaltbar)"
+    "sha256": "6b5ebd0d6196b9be1fbd3ee6dbef649b1ccd6dec4de611fc53a900db847c0e38",
+    "notes": "Glas-Effekt funktioniert jetzt wirklich"
   },
   "Startseite": {
-    "version": "2.10.0",
+    "version": "2.10.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "debc035edab45edf1b4295a5b9422f1af42e88aeb0cde206b7c73d3a39df9e4d",
+    "sha256": "61e5c141a89561e490682c81c55a1cea243ed6ccc1ea032165603f5d8e0650d3",
     "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "2.10.0",
+    "version": "2.10.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "9b63ca303854a32da9c8e991c88e15f967315c69cff4865a7a3588888292e901",
+    "sha256": "0c45ddb476ceca0dfcd6894fc1e796e64e74506332580dff90473f5263176f23",
     "notes": "Kleine Verbesserungen"
   },
   "AudioPrio": {
-    "version": "2.10.0",
+    "version": "2.10.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "52c57cda0a83288102f5c5391442fd70632bf2a9490e6d38ee1be0d43ff5a1c7",
+    "sha256": "74011798b9810e553e22925827542216c7cb6ef0c7a8af28858866a653eaefa4",
     "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "2.10.0",
+    "version": "2.10.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "4f44411eff687ff56ac9f4e076cf73807cf3f84b78fa5a9051fba18f62dac83c",
+    "sha256": "63f221affccbf416b9e8781a313d6d0ab681db786930d4f51d48b017707d515f",
     "notes": "Kleine Verbesserungen"
   },
   "LagMonitor": {
-    "version": "2.10.0",
+    "version": "2.10.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "c6e7839c3577d3dfc42533e0100341be460d4a116d0d908ff46527be65ed6b75",
+    "sha256": "a000445c741165c91d6c8636b890bf3ee31cdfc70b868a20f00b8c54d20835b9",
     "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.10.0",
-    "sha256": "b279143a929b1fd0217a0ccfabccc224f2ec7dd94aafd4400dc2b6a2c6de7e24",
+    "version": "2.10.1",
+    "sha256": "dcf757eafe297170ec699cf5fb06bc8c50b5671570f752b65aa09e2fe452e8de",
     "notes": "Kleine Verbesserungen"
   }
 }
