@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.1",
+    "version": "3.1.0.3",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "848362b23cdd04786da8ba2befaeee233a1fa23ba59dc11514afde09cded89e1",
-    "notes": "Version 3.1: dein Desktop-Design hängt jetzt am Konto – auf neuen PCs automatisch da"
+    "sha256": "213df1c657fe6073db58d927befdb87375d7fc6957966eafced4bae05a054204",
+    "notes": "Toolbox schließt beim Klick daneben, Lags nach Ort, Bilder im Konto"
   },
   "Startseite": {
-    "version": "3.1.0.1",
+    "version": "3.1.0.3",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "8ddc605b90ac1ebfc5d17e9f628d66724c79a1d84e45f386a791cdfff162e794",
-    "notes": "Version 3.1"
+    "sha256": "9c950cc73e53b903d95f2403960d49ce483b9aeafdc435154a32566591696755",
+    "notes": "Schließt jetzt beim Klick daneben"
   },
   "CloudSync": {
-    "version": "3.1.0.1",
+    "version": "3.1.0.3",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "fa3cfd74cfaf1398939f7126c91065708d0748c0687d820d0fab072616406f16",
-    "notes": "Version 3.1"
+    "sha256": "0c33056365b0423620da6da7b1d9947a9ef2a7af39a8a22b1921d5a4f6fefd11",
+    "notes": "Schließt jetzt beim Klick daneben"
   },
   "AudioPrio": {
-    "version": "3.1.0.1",
+    "version": "3.1.0.3",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "7744cd2f7c59c212f8632821c15f9a74f8dd50cbbd29bbf9b74b8b65ea0ba3fd",
-    "notes": "Version 3.1"
+    "sha256": "da603dfdf76207564286097c62ebd41c65a9e8fe4495980431d0a984c7fb6559",
+    "notes": "Schließt jetzt beim Klick daneben"
   },
   "Aufgaben": {
-    "version": "3.1.0.1",
+    "version": "3.1.0.3",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "6ec87249cf647acbcce4917420c5f846ea7d3f8419a203e952816b7611a11212",
-    "notes": "Version 3.1: Ausblende-Knopf blendet auch die Listen aus"
+    "sha256": "eca9887eefd0251096416e1165663516b0375a95d755366dab7b45822002d1c4",
+    "notes": "Ausblende-Knopf der Desktop-App blendet die Listen aus"
   },
   "LagMonitor": {
-    "version": "3.1.0.1",
+    "version": "3.1.0.3",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "a5e8dd204cd0268ca1fa123ce454a9018c442647c8a90d0618515d392ac9e0b2",
-    "notes": "Version 3.1"
+    "sha256": "e8a33edc66e76cd0854f70bfdcf415583161d9114f02876909df14c50f945c20",
+    "notes": "Lags nach Ort: erkennt den WLAN-Sender und zeigt, wo es laggt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.1",
-    "sha256": "0c043b0b933a6d091d0ef4400bb045ff32a590a6c99c4141bf4b9122e28e2010",
-    "notes": "Version 3.1: dein Desktop-Design hängt jetzt am Konto – auf neuen PCs automatisch da"
+    "version": "3.1.0.3",
+    "sha256": "8af990f90026795d8b5b2d2b17b203db749e941bebf0e7784a9d45f367902528",
+    "notes": "App-Widgets auch ohne Toolbox, Bilder wandern mit dem Look aufs Konto"
   }
 }

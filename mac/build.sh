@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-3.1.0}"
-BUILD="${BUILD:-3.1.0.2}"   # interne Nummer für Updates (angezeigt wird VERSION)
+BUILD="${BUILD:-3.1.0.3}"   # interne Nummer für Updates (angezeigt wird VERSION)
 # Neuestes Xcode nehmen (für das macOS-27-SDK)
 echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
 NEWEST="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode-beta.app 2>/dev/null | sort -V | tail -1 || true)"
@@ -37,8 +37,8 @@ make_app () {
 <key>K0805Modules</key><string>$MODULES</string>
 <key>NSRemindersUsageDescription</key><string>Damit deine iCloud-Erinnerungen in Aufgaben auftauchen.</string>
 <key>NSRemindersFullAccessUsageDescription</key><string>Damit deine iCloud-Erinnerungen in Aufgaben auftauchen und abgehakt werden können.</string>
-<key>NSLocationUsageDescription</key><string>Nur um den WLAN-Namen zu lesen (Sync nur im Heim-WLAN).</string>
-<key>NSLocationWhenInUseUsageDescription</key><string>Nur um den WLAN-Namen zu lesen (Sync nur im Heim-WLAN).</string>
+<key>NSLocationUsageDescription</key><string>Nur um WLAN-Name und WLAN-Sender zu lesen (Sync nur im Heim-WLAN, Lag-Monitor nach Ort).</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Nur um WLAN-Name und WLAN-Sender zu lesen (Sync nur im Heim-WLAN, Lag-Monitor nach Ort).</string>
 </dict></plist>
 PLIST
   codesign --force --deep --sign - "$APP"
