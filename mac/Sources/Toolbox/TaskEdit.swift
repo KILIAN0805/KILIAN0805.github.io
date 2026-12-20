@@ -5,8 +5,13 @@ import AppKit
 struct TaskEditView: View {
     let original: TaskItem
     @ObservedObject var m = TasksModel.shared
-    @State private var text = "", fach = "", note = ""
-    @State private var hasDue = false, due = Date(), star = false, cal = true
+    @State private var text = ""
+    @State private var fach = ""
+    @State private var note = ""
+    @State private var hasDue = false
+    @State private var due = Date()
+    @State private var star = false
+    @State private var cal = true
     @State private var rep = 0
     @State private var subs: [Sub] = []
     @State private var files: [[String: Any]] = []
