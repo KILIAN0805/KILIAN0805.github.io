@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-3.0.0}"
+BUILD="${BUILD:-3.0.0.1}"   # interne Nummer für Updates (angezeigt wird VERSION)
 # Neuestes Xcode nehmen (für das macOS-27-SDK)
 echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
 NEWEST="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode-beta.app 2>/dev/null | sort -V | tail -1 || true)"
@@ -29,7 +30,7 @@ make_app () {
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
-<key>CFBundleVersion</key><string>$VERSION</string>
+<key>CFBundleVersion</key><string>$BUILD</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
@@ -52,7 +53,7 @@ make_app LagMonitor "lag" lagmonitor
 make_app Desktop    "desktop" desktop
 # Update-Liste für die Mac-Apps (die Apps prüfen sie selbst)
 {
-  echo "{\"version\": \"$VERSION\", \"apps\": {"
+  echo "{\"version\": \"$BUILD\", \"apps\": {"
   first=1
   for z in "$OUT"/*-Mac.zip; do
     n="$(basename "$z" -Mac.zip)"; h="$(shasum -a 256 "$z" | cut -d' ' -f1)"

@@ -134,7 +134,7 @@ struct RootView: View {
                 Menu {
                     Text("Version \(upd.current)")
                     if !upd.status.isEmpty { Text(upd.status) }
-                    Button(upd.available.map { "Update \($0) installieren" } ?? "Nach Updates suchen") { Task { await upd.check(install: true) } }
+                    Button(upd.available != nil ? "Update installieren" : "Nach Updates suchen") { Task { await upd.check(install: true) } }
                 } label: { Text(upd.available != nil ? "Update" : "v\(upd.current)").foregroundStyle(upd.available != nil ? Color.accentColor : .secondary) }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 Button("Beenden") { NSApp.terminate(nil) }

@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.0.0",
+    "version": "3.0.0.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "3be94b2cdeba5fff156dfb46ec537ee82da8071a5d6e14b04135bed66b2919a7",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "sha256": "fd002ff48901c495b99deba197743063e8c76f4569c612c2735c3e773acb99e5",
+    "notes": "Dateien an Aufgaben anhängen"
   },
   "Startseite": {
-    "version": "3.0.0",
+    "version": "3.0.0.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "7a079fcddc302f1936fa2011d71142668c4c725231fbbbe3c63514b54cf0251b",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "sha256": "dd5b323ef17d59ea2e1c35e6fec865e93ad90de6f2d444dfee05cdd6b70accb9",
+    "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "3.0.0",
+    "version": "3.0.0.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "ff00152af11623e9009a8e2cf2c4326f7fc48ba7705457081258b32c81aa7bce",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "sha256": "feebfb2f06d064edc0b5b1624b6b7b5227ff9d7617f79b888b716d9d84cd58b4",
+    "notes": "Kleine Verbesserungen"
   },
   "AudioPrio": {
-    "version": "3.0.0",
+    "version": "3.0.0.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "38c2fe586f017e19367efb7c7be6264b2204426bc0ff21f9025617cc6f07ccda",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "sha256": "1dd2341acd63cc54de5cfbe701bf8889f7ea4cda84bf5c705a4f46eedcfbb6e7",
+    "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "3.0.0",
+    "version": "3.0.0.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "ed1e39f1e4ec5c5a605357a1cc87eab7eabf7cfd328873bb0c9cf695a605cc58",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "sha256": "9c8a8fdb8dbfdee8ac5814739bea96a508b4ecf1592a96af7b1428c2716025a8",
+    "notes": "Dateien an Aufgaben anhängen"
   },
   "LagMonitor": {
-    "version": "3.0.0",
+    "version": "3.0.0.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "5e2d54114de8ba78d57fb3c29fa9b67c3704d300e5aa57ccda67d90d14e854c9",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "sha256": "f036f5ef4723e96c1ab439fabcec0631e2aae8e26ad4e494f8858c247568019f",
+    "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.0.0",
-    "sha256": "63adfc50100f7af7799f0a02920339757216ad4e8ebcacd7f2927e56f2ebec82",
-    "notes": "Version 3: Glas-Effekt fest drin, Aufräumarbeiten und Fehlerschutz"
+    "version": "3.0.0.1",
+    "sha256": "f6a59e02ba0272b0298092bb3dfe92f9aba4bc8a0e417474cf22abf3b8adf412",
+    "notes": "Kleine Verbesserungen"
   }
 }

@@ -11,6 +11,8 @@ final class MacUpdater: ObservableObject {
     private var timer: Timer?
 
     let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    /// interne Nummer (z. B. 3.0.0.1) – damit Korrekturen ohne neue sichtbare Version ankommen
+    let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
     var appName: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Toolbox" }
     var bundleURL: URL { Bundle.main.bundleURL }
     var translocated: Bool { bundleURL.path.contains("/AppTranslocation/") }
@@ -36,8 +38,8 @@ final class MacUpdater: ObservableObject {
               let ver = o["version"] as? String,
               let apps = o["apps"] as? [String: Any], let me = apps[appName] as? [String: Any],
               let zip = me["url"] as? String, let sha = me["sha256"] as? String else { status = "Update-Check fehlgeschlagen"; return }
-        guard Self.newer(ver, than: current) else { status = "Aktuell (\(current))"; available = nil; return }
-        available = ver
+        guard Self.newer(ver, than: Self.newer(build, than: current) ? build : current) else { status = "Aktuell (\(current))"; available = nil; return }
+        available = current
         if translocated { status = "Update \(ver) da – zieh die App erst in den Programme-Ordner"; return }
         guard install else { status = "Update \(ver) verfügbar"; return }
         status = "Lade \(ver)…"

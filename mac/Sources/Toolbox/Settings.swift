@@ -52,7 +52,7 @@ struct SettingsView: View {
                         if !upd.status.isEmpty { Text(upd.status).font(.caption).foregroundStyle(.secondary) }
                     }
                     Spacer()
-                    GlassButton(title: upd.available.map { "Update \($0) installieren" } ?? "Nach Updates suchen") { Task { await upd.check(install: true) } }
+                    GlassButton(title: upd.available != nil ? "Update installieren" : "Nach Updates suchen") { Task { await upd.check(install: true) } }
                 }
             }
             HStack { Spacer(); GlassButton(title: "Fertig", prominent: true) { SettingsWindow.win?.close() } }

@@ -8,6 +8,7 @@ struct TaskItem: Identifiable, Equatable {
     var remind: Double = 0, upd: Double = 0
     var done = false, del = false, star = false, cal = true
     var subs: [[String: Any]] = []
+    var files: [[String: Any]] = []
 
     static func == (a: TaskItem, b: TaskItem) -> Bool { a.id == b.id && a.upd == b.upd && a.done == b.done && a.text == b.text && a.due == b.due }
 
@@ -20,11 +21,13 @@ struct TaskItem: Identifiable, Equatable {
         remind = (d["remind"] as? NSNumber)?.doubleValue ?? 0; upd = (d["upd"] as? NSNumber)?.doubleValue ?? 0
         done = d["done"] as? Bool ?? false; del = d["del"] as? Bool ?? false; star = d["star"] as? Bool ?? false; cal = d["cal"] as? Bool ?? true
         subs = d["subs"] as? [[String: Any]] ?? []
+        if let a = d["files"] as? [[String: Any]] { files = a }
+        else if let o = d["files"] as? [String: Any] { files = o.values.compactMap { $0 as? [String: Any] } }
     }
 
     var dict: [String: Any] {
         ["fach": fach, "text": text, "due": due, "art": art, "remind": remind, "done": done, "subs": subs,
-         "upd": upd, "del": del, "star": star, "cal": cal, "rep": rep, "note": note]
+         "upd": upd, "del": del, "star": star, "cal": cal, "rep": rep, "note": note, "files": files]
     }
 
     var title: String { text.isEmpty ? fach : text }
@@ -374,7 +377,7 @@ struct ReminderRow: View {
                     if t.star { Image(systemName: "flag.fill").font(.caption).foregroundStyle(AppleColor.orange) }
                     Text(t.title).foregroundStyle(t.done ? .secondary : .primary).lineLimit(compact ? 1 : 2)
                 }
-                let sub = [t.dueText, t.text.isEmpty ? "" : t.fach].filter { !$0.isEmpty }
+                let sub = [t.dueText, t.text.isEmpty ? "" : t.fach, t.files.isEmpty ? "" : "📎 \(t.files.count)"].filter { !$0.isEmpty }
                 if !sub.isEmpty {
                     Text(sub.joined(separator: " · "))
                         .font(.caption)
@@ -451,6 +454,13 @@ struct TasksView: View {
                 ForEach(Array(items.enumerated()), id: \.element.id) { i, t in
                     VStack(spacing: 0) {
                         ReminderRow(t: t) { m.toggle(t) }.padding(.horizontal, 12)
+                            .contextMenu {
+                                ForEach(Array(t.files.enumerated()), id: \.offset) { _, f in
+                                    Button("Öffnen: \(f["name"] as? String ?? "Datei")") { Task { @MainActor in if let e = await m.openFile(f) { m.status = e } } }
+                                }
+                                if !t.files.isEmpty { Divider() }
+                                Button("Datei anhängen…") { Task { @MainActor in await m.attachFiles(t) } }
+                            }
                         if i < items.count - 1 { Divider().padding(.leading, 42) }
                     }
                 }

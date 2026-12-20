@@ -125,6 +125,11 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{min-height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:18px;background:var(--card);font-size:14px}
 .subs{display:grid;gap:6px}
+.files{display:grid;gap:4px}.files:empty{display:none}
+.file{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 4px 0 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.file a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--acc);text-decoration:none;cursor:pointer}
+.file small{color:var(--sub);flex:none}.file .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--sub)}
+.filebtn{display:inline-flex;align-items:center;cursor:pointer}
 .sub{display:flex;align-items:center;gap:8px}
 .sub input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
 .sub .in{min-height:42px}
@@ -162,6 +167,8 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
     <div class="subs" id="eSubs"></div>
     <button type="button" class="chip" id="eAddSub" style="justify-self:start">+ Unteraufgabe</button>
     <label class="f">Notiz<textarea class="in ta" id="eNote" rows="3"></textarea></label>
+    <div class="files" id="eFiles"></div>
+    <label class="chip filebtn" id="eFileBtn" style="justify-self:start">📎 Datei anhängen<input type="file" id="eFile" multiple hidden></label>
     <div class="acts"><button type="button" class="btn del" id="eDel">Löschen</button><span class="sp"></span><button class="btn p" id="eSave">Speichern</button></div>
   </form>
 </div>
@@ -219,7 +226,7 @@ function render(){
     const [g,c]=grp(t);if(g!==cur){if(cur)html+='</div>';html+=`<div class="grp ${c}">${g}</div><div class="list">`;cur=g}
     const n=days(t.due),dc=t.done?'':n<=0?'red':n===1?'amb':'';
     const subs=Array.isArray(t.subs)?t.subs:[];
-    const line=[t.text?t.fach:'',subs.length?`${subs.filter(s=>s.d).length}/${subs.length}`:'',t.rep?'↻ '+REP[t.rep]:'',t.note||''].filter(Boolean).join(' · ');
+    const line=[t.text?t.fach:'',subs.length?`${subs.filter(s=>s.d).length}/${subs.length}`:'',t.rep?'↻ '+REP[t.rep]:'',t.files&&Object.keys(t.files).length?'📎 '+Object.keys(t.files).length:'',t.note||''].filter(Boolean).join(' · ');
     if(t.rem){const tm=t.rem.time&&n<=1?(n===1?'morgen ':'')+t.rem.due.slice(11,16):dueLabel(t.due);html+=`<div class="t rem" data-rem="${esc(t.rem.id)}" style="--c:${esc(t.rem.color||'#ff9500')}"><button class="ck" data-rck="${esc(t.rem.id)}" aria-label="Erledigt"><i></i></button><div class="tx"><b>${t.star?'<span class="st">!!!</span>':''}${esc(t.text)}</b><small>${esc([t.rem.list,t.note].filter(Boolean).join(' · '))}</small></div><span class="due ${dc}">${esc(tm)}</span></div>`;continue}
     if(t.ev){const tm=t.ev.allday?'ganztägig':t.ev.start.slice(11,16);html+=`<div class="t ev" data-ev="${esc(t.evkey)}" style="--c:${esc(t.ev.color||'#007aff')}"><span class="evbar"></span><div class="tx"><b>${esc(t.text)}</b><small>${esc(t.ev.cal)}${t.ev.rec?' · ↻':''}</small></div><span class="due">${esc(tm)}</span></div>`;continue}
     html+=`<div class="t ${t.done?'done':''}" data-id="${esc(t.id)}" style="--c:var(--a${Math.min(NCOL-1,t.art|0)})"><button class="ck" data-ck="${esc(t.id)}" aria-label="Erledigt"><i>${t.done?'✓':''}</i></button><div class="tx"><b>${t.star?'<span class="st">★</span>':''}${esc(t.text||t.fach)}</b>${line?`<small>${esc(line)}</small>`:''}</div><span class="due ${dc}">${esc(dueLabel(t.due))}</span></div>`;
@@ -261,7 +268,49 @@ function write(id,t){
 const setDot=s=>{$('dot').className='dot '+(s||'')};
 
 /* ---------- Editor ---------- */
-let edId=null,edSubs=[];
+let edId=null,edSubs=[],edFiles=[],edNew=[],edGone=[];
+/* ---------- Dateien an Aufgaben: im Konto unter files/{id}/meta + files/{id}/p/{i} (Base64-Teile) ---------- */
+const MAXF=20*1024*1024,CHUNK=3*1024*1024,fileCache={};
+const fsize=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
+const fref=id=>firebase.database().ref(`aufgaben/${user.uid}/files/${id}`);
+function b64(buf){let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
+async function uploadFile(meta,file){
+  const buf=await file.arrayBuffer(),n=Math.max(1,Math.ceil(buf.byteLength/CHUNK));
+  for(let i=0;i<n;i++)await fref(meta.id).child('p/'+i).set(b64(buf.slice(i*CHUNK,(i+1)*CHUNK)));
+  await fref(meta.id).child('meta').set({name:meta.name,type:meta.type,size:meta.size,n});
+  fileCache[meta.id]=new Blob([buf],{type:meta.type});
+}
+async function loadFile(meta){
+  if(fileCache[meta.id])return fileCache[meta.id];
+  const v=(await fref(meta.id).once('value')).val();if(!v||!v.p)throw new Error('Datei noch nicht im Konto');
+  const parts=Array.isArray(v.p)?v.p:Object.keys(v.p).sort((a,b)=>a-b).map(k=>v.p[k]);
+  const bytes=parts.map(p=>Uint8Array.from(atob(p||''),c=>c.charCodeAt(0)));
+  return fileCache[meta.id]=new Blob(bytes,{type:meta.type||v.meta?.type||'application/octet-stream'});
+}
+async function openFile(meta,fileObj){
+  const w=window.open('','_blank');
+  try{
+    const blob=fileObj||await loadFile(meta),url=URL.createObjectURL(blob);
+    if(w&&/^(image|application\/pdf|text|video|audio)/.test(blob.type))w.location.href=url;
+    else{if(w)w.close();const a=document.createElement('a');a.href=url;a.download=meta.name;document.body.appendChild(a);a.click();a.remove()}
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(e){if(w)w.close();alert(e.message)}
+}
+function renderFiles(){
+  const all=[...edFiles.map((f,i)=>({f,k:'o'+i})),...edNew.map((x,i)=>({f:x.meta,k:'n'+i}))];
+  $('eFiles').innerHTML=all.map(({f,k})=>`<div class="file"><a data-open="${k}">${esc(f.name)}</a><small>${fsize(f.size||0)}</small><button type="button" class="x" data-rm="${k}" aria-label="Entfernen">✕</button></div>`).join('');
+}
+$('eFiles').onclick=e=>{
+  const o=e.target.closest('[data-open]'),r=e.target.closest('[data-rm]'),k=(o||r)?.dataset[o?'open':'rm'];if(!k)return;
+  const i=+k.slice(1),isNew=k[0]==='n';
+  if(o){isNew?openFile(edNew[i].meta,edNew[i].file):openFile(edFiles[i]);return}
+  if(isNew)edNew.splice(i,1);else edGone.push(...edFiles.splice(i,1));renderFiles();
+};
+$('eFile').onchange=e=>{
+  const big=[];
+  for(const f of e.target.files){if(f.size>MAXF){big.push(f.name);continue}edNew.push({file:f,meta:{id:newId(),name:f.name,type:f.type||'application/octet-stream',size:f.size}})}
+  e.target.value='';renderFiles();if(big.length)alert('Zu groß (max. 20 MB): '+big.join(', '));
+};
 function seg(el,items,sel){el.innerHTML=items.map((t,i)=>`<button type="button" class="${i===sel?'on':''}" data-i="${i}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)[...el.children].forEach(c=>c.classList.toggle('on',c===b))}}
 const segVal=el=>[...el.children].findIndex(c=>c.classList.contains('on'));
 function renderSubs(focus){$('eSubs').innerHTML=edSubs.map((s,i)=>`<div class="sub"><input type="checkbox" data-i="${i}" ${s.d?'checked':''} aria-label="Erledigt"><input class="in" data-t="${i}" value="${esc(s.t)}" aria-label="Unteraufgabe"><button type="button" class="x" data-x="${i}" aria-label="Entfernen">✕</button></div>`).join('');if(focus){const l=$('eSubs').querySelectorAll('[data-t]');l[l.length-1]?.focus()}}
@@ -285,6 +334,7 @@ function openSheet(id){
   let rm=t?(t.remind?(t.remind===remindAt(t.due,1)?1:t.remind===remindAt(t.due,2)?2:3):0):1;
   seg($('eRem'),['Keine','Vorabend','Morgens',...(rm===3?['Eigene']:[])],rm);
   edSubs=(Array.isArray(t?.subs)?t.subs:[]).map(s=>({t:s.t||'',d:!!s.d}));renderSubs();
+  edFiles=t&&t.files?Object.values(t.files).filter(f=>f&&f.id):[];edNew=[];edGone=[];renderFiles();$('eFileBtn').hidden=mode==='demo';
   $('eDel').hidden=!t;
   $('bg').classList.add('show');$('sheet').classList.add('show');
   setTimeout(()=>$('eText').focus(),230);
@@ -296,11 +346,13 @@ $('fTask').onsubmit=e=>{
   const fach=$('eFach').value.trim(),text=$('eText').value.trim();
   if(!fach&&!text){$('eText').focus();return}
   const old=edId?tasks[edId]:null,due=$('eDue').value||'',rm=segVal($('eRem'));
-  const t={fach,text,due,art:edCol,remind:rm===3?old.remind:remindAt(due,rm),done:old?.done||false,subs:edSubs.filter(s=>s.t.trim()),upd:0,del:false,star:$('eStar').checked,cal:$('eCal').checked,rep:+$('eRep').value,note:$('eNote').value.trim()};
+  const t={fach,text,due,art:edCol,remind:rm===3?old.remind:remindAt(due,rm),done:old?.done||false,subs:edSubs.filter(s=>s.t.trim()),upd:0,del:false,star:$('eStar').checked,cal:$('eCal').checked,rep:+$('eRep').value,note:$('eNote').value.trim(),files:[...edFiles,...edNew.map(x=>x.meta)]};
   if(fach){const m=ls.get('aufg-catcol',{});m[fach]=edCol;ls.set('aufg-catcol',m)}
   write(edId||newId(),t);closeSheet();
+  if(mode!=='demo'&&user){const add=edNew.slice(),gone=edGone.slice();
+    setDot('');(async()=>{try{for(const g of gone)await fref(g.id).remove();for(const x of add)await uploadFile(x.meta,x.file);setDot('ok')}catch(e){setDot('err');alert('Datei konnte nicht hochgeladen werden: '+e.message)}})()}
 };
-$('eDel').onclick=()=>{if(edId){write(edId,{...tasks[edId],del:true});closeSheet()}};
+$('eDel').onclick=()=>{if(edId){const t=tasks[edId];write(edId,{...t,del:true,files:[]});if(user&&t.files)Object.values(t.files).forEach(f=>f&&f.id&&fref(f.id).remove());closeSheet()}};
 
 /* ---------- Schnelleingabe (gleiche Regeln wie in der Windows-App) ---------- */
 function quickParse(input){
