@@ -1,0 +1,15 @@
+{"version": "2.9.7", "apps": {
+"AudioPrio": {"url": "https://kilian0805.github.io/apps/mac/AudioPrio-Mac.zip", "sha256": "2326ec0c001a4cc9ae46dccea7e1160385c33c66fc77805c3eaf44785be04916"}
+,
+"Aufgaben": {"url": "https://kilian0805.github.io/apps/mac/Aufgaben-Mac.zip", "sha256": "b5b17d9ef69bc87126ea38016606f6566ade3a2f98bab87ff945db4104834d9a"}
+,
+"CloudSync": {"url": "https://kilian0805.github.io/apps/mac/CloudSync-Mac.zip", "sha256": "857747a6999bca4f0664fa0c41a8596f8f07f6568cea4e717d12afe69bccd58c"}
+,
+"Desktop": {"url": "https://kilian0805.github.io/apps/mac/Desktop-Mac.zip", "sha256": "8754e747241920b53f494a4420accc374f113ff8e065cc3392ff75253a48b2ed"}
+,
+"LagMonitor": {"url": "https://kilian0805.github.io/apps/mac/LagMonitor-Mac.zip", "sha256": "13b984b41093cab200b3b72472f093085b58c6cbd451a3d868fad75428ecd36f"}
+,
+"Startseite": {"url": "https://kilian0805.github.io/apps/mac/Startseite-Mac.zip", "sha256": "af0a8d586562c50a80ce2bfdfdb7ba660bb2714b371e57143870b9d6a403bc31"}
+,
+"Toolbox": {"url": "https://kilian0805.github.io/apps/mac/Toolbox-Mac.zip", "sha256": "47b367e994e0cf8d385707034e3d5ca309a99cba8c8757106739e96b07d1ca81"}
+}}
