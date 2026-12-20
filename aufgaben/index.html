@@ -128,7 +128,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
 .files{display:grid;gap:4px}.files:empty{display:none}
 .file{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 4px 0 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
 .file a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--acc);text-decoration:none;cursor:pointer}
-.file small{color:var(--sub);flex:none}.file .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--sub)}
+.file small{color:var(--sub);flex:none}.file .pcf{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}.file .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--sub)}
 .filebtn{display:inline-flex;align-items:center;cursor:pointer}
 .sub{display:flex;align-items:center;gap:8px}
 .sub input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
@@ -298,7 +298,7 @@ async function openFile(meta,fileObj){
 }
 function renderFiles(){
   const all=[...edFiles.map((f,i)=>({f,k:'o'+i})),...edNew.map((x,i)=>({f:x.meta,k:'n'+i}))];
-  $('eFiles').innerHTML=all.map(({f,k})=>`<div class="file"><a data-open="${k}">${esc(f.name)}</a><small>${fsize(f.size||0)}</small><button type="button" class="x" data-rm="${k}" aria-label="Entfernen">✕</button></div>`).join('');
+  $('eFiles').innerHTML=all.map(({f,k})=>{const pc=f.mode==='local'||f.mode==='link';return `<div class="file">${pc?`<span class="pcf">${esc(f.name)}</span>`:`<a data-open="${k}">${esc(f.name)}</a>`}<small>${pc?'nur auf '+esc(f.pc||'PC'):fsize(f.size||0)}</small><button type="button" class="x" data-rm="${k}" aria-label="Entfernen">✕</button></div>`}).join('');
 }
 $('eFiles').onclick=e=>{
   const o=e.target.closest('[data-open]'),r=e.target.closest('[data-rm]'),k=(o||r)?.dataset[o?'open':'rm'];if(!k)return;
@@ -350,9 +350,9 @@ $('fTask').onsubmit=e=>{
   if(fach){const m=ls.get('aufg-catcol',{});m[fach]=edCol;ls.set('aufg-catcol',m)}
   write(edId||newId(),t);closeSheet();
   if(mode!=='demo'&&user){const add=edNew.slice(),gone=edGone.slice();
-    setDot('');(async()=>{try{for(const g of gone)await fref(g.id).remove();for(const x of add)await uploadFile(x.meta,x.file);setDot('ok')}catch(e){setDot('err');alert('Datei konnte nicht hochgeladen werden: '+e.message)}})()}
+    setDot('');(async()=>{try{for(const g of gone)if(!g.mode||g.mode==='cloud')await fref(g.id).remove();for(const x of add)await uploadFile(x.meta,x.file);setDot('ok')}catch(e){setDot('err');alert('Datei konnte nicht hochgeladen werden: '+e.message)}})()}
 };
-$('eDel').onclick=()=>{if(edId){const t=tasks[edId];write(edId,{...t,del:true,files:[]});if(user&&t.files)Object.values(t.files).forEach(f=>f&&f.id&&fref(f.id).remove());closeSheet()}};
+$('eDel').onclick=()=>{if(edId){const t=tasks[edId];write(edId,{...t,del:true,files:[]});if(user&&t.files)Object.values(t.files).forEach(f=>f&&f.id&&(!f.mode||f.mode==='cloud')&&fref(f.id).remove());closeSheet()}};
 
 /* ---------- Schnelleingabe (gleiche Regeln wie in der Windows-App) ---------- */
 function quickParse(input){

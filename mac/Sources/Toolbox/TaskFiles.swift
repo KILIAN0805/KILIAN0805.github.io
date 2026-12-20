@@ -14,6 +14,7 @@ extension TasksModel {
     @MainActor func openFile(_ f: [String: Any]) async -> String? {
         guard let id = f["id"] as? String else { return "Datei fehlt" }
         let name = f["name"] as? String ?? "Datei"
+        if let mode = f["mode"] as? String, mode != "cloud" { return "\(name) liegt nur auf dem PC „\(f["pc"] as? String ?? "?")“" }
         let url = localURL(id, name)
         if !FileManager.default.fileExists(atPath: url.path) {
             status = "Lade \(name)…"

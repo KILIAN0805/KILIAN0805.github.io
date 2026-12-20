@@ -456,7 +456,7 @@ struct TasksView: View {
                         ReminderRow(t: t) { m.toggle(t) }.padding(.horizontal, 12)
                             .contextMenu {
                                 ForEach(Array(t.files.enumerated()), id: \.offset) { _, f in
-                                    Button("Öffnen: \(f["name"] as? String ?? "Datei")") { Task { @MainActor in if let e = await m.openFile(f) { m.status = e } } }
+                                    Button(((f["mode"] as? String ?? "cloud") == "cloud" ? "Öffnen: " : "Nur auf PC: ") + (f["name"] as? String ?? "Datei")) { Task { @MainActor in if let e = await m.openFile(f) { m.status = e } } }
                                 }
                                 if !t.files.isEmpty { Divider() }
                                 Button("Datei anhängen…") { Task { @MainActor in await m.attachFiles(t) } }

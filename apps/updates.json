@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.0.0.2",
+    "version": "3.0.0.3",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "166a437d5d316a9cce5fb477d10b4c0abeb53d8f31a2c3fcfcaa9613c2b981dd",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "sha256": "3d5217f8894559f65edcec38b206a6d04677133d340e1d675920644ec6300ca4",
+    "notes": "Dateien auch nur auf dem PC oder als Verknüpfung anhängen"
   },
   "Startseite": {
-    "version": "3.0.0.2",
+    "version": "3.0.0.3",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "68b099cdf15b1463c7e16c9497dd41d59d1d1fe37275096f8d3db393bc253e15",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "sha256": "7347ab5a864d6aaee1fa064e343cedb3fcaa010aabfb445962ece26b2b4665dc",
+    "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "3.0.0.2",
+    "version": "3.0.0.3",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "2c01d0bf0cd3701dcab2399249d2e3924c2178fcc056c5c26ec1d0f6958f355d",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "sha256": "daf6a956e1d51ae9b9db914e70d6477cf7bef35f3f1f308a8debcf1cfe4105c5",
+    "notes": "Kleine Verbesserungen"
   },
   "AudioPrio": {
-    "version": "3.0.0.2",
+    "version": "3.0.0.3",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "76e81522e77ed596653275ef8dd7c238ef0584f4cdacf7e06dc25d6704c2c484",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "sha256": "170461b5a479f4de671475b2d1c991321e08fe81aae84ad041ffe522213ab8fa",
+    "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "3.0.0.2",
+    "version": "3.0.0.3",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "86f7ce6f3de10ec64db0c09134203da9987d27a69fb9e33910cf242bf8c5e557",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "sha256": "38bcec9e35e85cac9de8c853163542c063788a9fe37d375f6f5dd924b1e51327",
+    "notes": "Dateien auch nur auf dem PC oder als Verknüpfung anhängen"
   },
   "LagMonitor": {
-    "version": "3.0.0.2",
+    "version": "3.0.0.3",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "e12b50c97d90830e1fbfc6fbf0e7022093e507564465cd4e71ef21cebe9b80c4",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "sha256": "7bb29f4c8b7169e3458623de97409fb50959047d2f9bb31e3d1052dd7505c79f",
+    "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.0.0.2",
-    "sha256": "c6d0ff1cad1b7a975ebe8c3ee5913001194c25d42eeddf820becdccd3259c75e",
-    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
+    "version": "3.0.0.3",
+    "sha256": "7ecfa4ee1538e9017c667e2c9c36cf7a4ccbfb8376a4420c4ce4f36fece439b4",
+    "notes": "Kleine Verbesserungen"
   }
 }

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-3.0.0}"
-BUILD="${BUILD:-3.0.0.1}"   # interne Nummer für Updates (angezeigt wird VERSION)
+BUILD="${BUILD:-3.0.0.3}"   # interne Nummer für Updates (angezeigt wird VERSION)
 # Neuestes Xcode nehmen (für das macOS-27-SDK)
 echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
 NEWEST="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode-beta.app 2>/dev/null | sort -V | tail -1 || true)"
