@@ -1,26 +1,26 @@
 {
   "AudioPrio": {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "6ba7f4cfef41889ae583b43b89d696cdf1810fa9dd2e835783efd388244b2a6f",
-    "notes": "Alle Apps jetzt Version 2.4"
+    "sha256": "ee69516a8a5365b33363993fa21b6798e11842332b62e93ebeb6014cb37c7a64",
+    "notes": "Alle Apps jetzt Version 2.5"
   },
   "CloudSync": {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "6a8cdbf3d6bb570df83bec504ea544310b85a5956effdb8e2bbed759d07ab521",
-    "notes": "Alle Apps jetzt Version 2.4"
+    "sha256": "7d82fc5aa0946c613b62f2a7ed5bdd04763e11481acb724e9029b515faa3dfb3",
+    "notes": "Neues Konfliktfenster: beide Versionen nebeneinander, Knöpfe immer sichtbar"
   },
   "Aufgaben": {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "43981d9d011ab623273d11898d531af4b74a81b2e50697a3e820e7860a683b82",
-    "notes": "Alle Apps jetzt Version 2.4"
+    "sha256": "d92c8b6aa052bb031f811261d0fe91c22ab6aad476a16caaecb492a60e1d809e",
+    "notes": "Alle Apps jetzt Version 2.5"
   },
   "Startseite": {
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "version": "2.4.0",
-    "sha256": "4f677ddab49639119e625c6781592104cac35dab57c07ed6bc89315af2573d6b",
-    "notes": "Bleibt jetzt immer in der Taskleiste und startet mit Windows"
+    "version": "2.5.0",
+    "sha256": "bcaaf9c757d1e59ab720a78ffac27627613189cd9645639caf9bf0eb329970e5",
+    "notes": "Wie eine normale angeheftete App, kein Autostart mehr"
   }
 }
