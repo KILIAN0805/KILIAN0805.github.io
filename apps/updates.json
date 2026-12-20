@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.9",
+    "version": "3.2.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "1749668641262730dc07a0de0ccfa4b9b493c4c808148eaff68cab764f89196b",
-    "notes": "Ortserkennung repariert (neues Windows 11), Hinweis wenn der Standort aus ist"
+    "sha256": "d59d132c3e00bd9edb91aa92e129d8485088e517e754fb448d53a36b8b6ef74e",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   },
   "Startseite": {
-    "version": "3.1.0.9",
+    "version": "3.2.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "6ae317b50acbb0825190193989edffa2fd14632d01dc2572cca58c9288945617",
-    "notes": "Schließt jetzt beim Klick daneben"
+    "sha256": "3068d32d2f4d69b689a49fc17f52eb983d7b531060e473838fb65153d09fdedc",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   },
   "CloudSync": {
-    "version": "3.1.0.9",
+    "version": "3.2.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "0b2a4ed399699db2b32ccf0ee06dab3a4f26e03435b0861cb408114d8a324a33",
-    "notes": "Status auch für das Sync-Widget der Desktop-App"
+    "sha256": "84c3f47596f5adac9ea9714c1014d06ab0973be3e94538c9aad3a96c7ddcd617",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   },
   "AudioPrio": {
-    "version": "3.1.0.9",
+    "version": "3.2.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "432704689af1924e1ce027fb51b299747517c33ab2a25438cbd733a242b4ef5c",
-    "notes": "Schließt jetzt beim Klick daneben"
+    "sha256": "a11c2fb60cd3b96bbb4eecc16a014e974e2aec6ad6bc11a5d66e89ebb163e298",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   },
   "Aufgaben": {
-    "version": "3.1.0.9",
+    "version": "3.2.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "0b686bf8ad460df54188ffd72045051f080d41bd1a293770c3947c2377e80f68",
-    "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
+    "sha256": "c7c1012b03333ea094d4ab4fbfbcf32db3c88dc4a28ab689577018bb05b2c40f",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   },
   "LagMonitor": {
-    "version": "3.1.0.9",
+    "version": "3.2.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "5dbebeafac91b046e3cd2f0d52bfa0530b852dac923e3f74582513d985fb9a80",
-    "notes": "Ortserkennung repariert (neues Windows 11), Hinweis wenn der Standort aus ist"
+    "sha256": "68cf2ac0c5ee9ccc6eb054a332afd57e119fde9e7ed866c226232f7b40e5cb47",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.9",
-    "sha256": "08c80cabcc76b4a4d8695c0b754f9ef5246cc9595fdfda86da9241c33a9ab826",
-    "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
+    "version": "3.2.0",
+    "sha256": "ab0dcc08291beddfd94920b6748b16ab145a9df122c68d236a7c30ae2c37fcf5",
+    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
   }
 }
