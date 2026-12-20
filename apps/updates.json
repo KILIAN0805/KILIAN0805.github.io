@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.8",
+    "version": "3.1.0.9",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "77925bfe05ad68aceeeceddf53dace4cf394acbd0742ddfbf1e5bf8280f346eb",
-    "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
+    "sha256": "1749668641262730dc07a0de0ccfa4b9b493c4c808148eaff68cab764f89196b",
+    "notes": "Ortserkennung repariert (neues Windows 11), Hinweis wenn der Standort aus ist"
   },
   "Startseite": {
-    "version": "3.1.0.8",
+    "version": "3.1.0.9",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "25254b0e4be365b9f56921224e0f7d5f0d818f24eff1375793c5b39efc8f2b90",
+    "sha256": "6ae317b50acbb0825190193989edffa2fd14632d01dc2572cca58c9288945617",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "CloudSync": {
-    "version": "3.1.0.8",
+    "version": "3.1.0.9",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "018024391eb0770886a035aa721d206925d4afc849624e899f8e1173237c1f1a",
+    "sha256": "0b2a4ed399699db2b32ccf0ee06dab3a4f26e03435b0861cb408114d8a324a33",
     "notes": "Status auch für das Sync-Widget der Desktop-App"
   },
   "AudioPrio": {
-    "version": "3.1.0.8",
+    "version": "3.1.0.9",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "0ec09f4e69a037c05378fb3e4511d1413527f402988586a642b42187d898416d",
+    "sha256": "432704689af1924e1ce027fb51b299747517c33ab2a25438cbd733a242b4ef5c",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "Aufgaben": {
-    "version": "3.1.0.8",
+    "version": "3.1.0.9",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "175d4e208ea3e32ef0cc0f102d54d9cd6a2985e1bfe1d1ceaf695f9f71fddd05",
+    "sha256": "0b686bf8ad460df54188ffd72045051f080d41bd1a293770c3947c2377e80f68",
     "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
   },
   "LagMonitor": {
-    "version": "3.1.0.8",
+    "version": "3.1.0.9",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "3bf5d2e4568d9e90f29c3cbd48887ddd9e341cdffbb8cd89116a6761b834287a",
-    "notes": "Lags nach Ort: erkennt den WLAN-Sender und zeigt, wo es laggt"
+    "sha256": "5dbebeafac91b046e3cd2f0d52bfa0530b852dac923e3f74582513d985fb9a80",
+    "notes": "Ortserkennung repariert (neues Windows 11), Hinweis wenn der Standort aus ist"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.8",
-    "sha256": "894daf1bcb844fd6d1c82120bf3610f29dab835a91945381361d35175196d14a",
+    "version": "3.1.0.9",
+    "sha256": "08c80cabcc76b4a4d8695c0b754f9ef5246cc9595fdfda86da9241c33a9ab826",
     "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
   }
 }
