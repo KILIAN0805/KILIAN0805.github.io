@@ -5,15 +5,12 @@ on:
     paths: ['mac/**', '.github/workflows/mac.yml']
 permissions:
   contents: write
-concurrency: mac-build
+concurrency:
+  group: mac-build-v2
+  cancel-in-progress: true
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-    continue-on-error: true
-    strategy:
-      max-parallel: 1
-      matrix:
-        os: [macos-27, macos-latest]
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Bauen
