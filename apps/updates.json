@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.6",
+    "version": "2.9.7",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "b6887a66b48df2ec1ada7f2de54a5ca605b6ab2b534e0ba82b93d06bcfb8727b",
-    "notes": "iCloud-Erinnerungen in Aufgaben (kommen über den Mac), abhaken geht überall"
+    "sha256": "2493dfabfb4aff6cd3143bd6bda539c4c61b28f177a3729f1c03daf5189443ad",
+    "notes": "Knopf auf dem Desktop blendet alle Widgets und die Leiste aus"
   },
   "Startseite": {
-    "version": "2.9.6",
+    "version": "2.9.7",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "ac7d382040104b840b00ce0fc53b37654fe7e9af68c8312c5f025aedfecf3a0b",
+    "sha256": "0092bccd12b9a0106d1421496975cd8b66a6000d7060755ed98a7d6f5ee326f7",
     "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "2.9.6",
+    "version": "2.9.7",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "0e356cd658231e3457ef3e8c6c14c759333808b244678ca80637bbb77e397ae2",
+    "sha256": "6edca26b67e0bac06de2bf5b22e1b890a8aead00f84f6f4731b6aa009b78d8ac",
     "notes": "Kleine Verbesserungen"
   },
   "AudioPrio": {
-    "version": "2.9.6",
+    "version": "2.9.7",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "aa8d599a99dd2c5c0c054729e4325dea3cb54da1d637ab8e7ae07bdaf99d6df6",
+    "sha256": "d5bedb0c6cecff8fa101cd083b798c78af6112c387af6609971946e13649294e",
     "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "2.9.6",
+    "version": "2.9.7",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "4d17664a9ce431146aa34faeec9ff8ec4f5b7cd900bf0e7fa167c284fd5366ef",
-    "notes": "iCloud-Erinnerungen in Aufgaben (kommen über den Mac), abhaken geht überall"
+    "sha256": "9226bca9117146cc1f604b2e4c95d0982f63ff391b8468eef3993f3aa51fe1ff",
+    "notes": "Kleine Verbesserungen"
   },
   "LagMonitor": {
-    "version": "2.9.6",
+    "version": "2.9.7",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "c3e311cbd6af900071761dcacbc7e3bb3c02ac2a74c0fd7d597f10d5b98fa6e8",
+    "sha256": "895530df176d36a4556fd5681709294a949ee784200090c4236ee289c564def9",
     "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.6",
-    "sha256": "406c1e47b21742490e192247b2c0813268b66fdd10e578cb781d00cde3d11127",
-    "notes": "Kleine Verbesserungen"
+    "version": "2.9.7",
+    "sha256": "1efe6d28f9a2cf8bfc2cc9a657ae3da92077e9cd3ac69fcb9a94bb83f85b271c",
+    "notes": "Knopf auf dem Desktop blendet alle Widgets und die Leiste aus"
   }
 }

@@ -48,6 +48,30 @@ final class DesktopModel: ObservableObject {
     @Published var code = -1
     @Published var now = Date()
     private var panels: [String: NSPanel] = [:]
+    // Knopf "alles weg" (extra gespeichert, damit alte Einstellungen lesbar bleiben)
+    @Published var allHidden = UserDefaults.standard.bool(forKey: "deskAllHidden")
+    @Published var buttonOn = UserDefaults.standard.object(forKey: "deskButton") as? Bool ?? true { didSet { UserDefaults.standard.set(buttonOn, forKey: "deskButton"); HideButton.shared.apply() } }
+    @Published var hideIcons = UserDefaults.standard.bool(forKey: "deskHideIcons") {
+        didSet { UserDefaults.standard.set(hideIcons, forKey: "deskHideIcons"); if allHidden { Self.finderIcons(!hideIcons) } }
+    }
+
+    func toggleAll() { setAllHidden(!allHidden) }
+    func setAllHidden(_ h: Bool) {
+        allHidden = h; UserDefaults.standard.set(h, forKey: "deskAllHidden")
+        for (_, p) in panels { if h { p.orderOut(nil) } else { p.orderFront(nil) } }
+        applyDock()
+        if hideIcons { Self.finderIcons(!h) }
+        HideButton.shared.apply()
+    }
+
+    /// Schreibtisch-Symbole des Finders ein/aus (Finder startet dafür kurz neu).
+    static func finderIcons(_ show: Bool) {
+        let cur = (UserDefaults(suiteName: "com.apple.finder")?.object(forKey: "CreateDesktop") as? Bool) ?? true
+        if cur == show { return }
+        let p = Process(); p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", "defaults write com.apple.finder CreateDesktop -bool \(show ? "true" : "false"); killall Finder"]
+        try? p.run()
+    }
     private var dockPanel: NSPanel?
     private var timer: Timer?
     private var lastSlot = -1
@@ -57,6 +81,7 @@ final class DesktopModel: ObservableObject {
         if let d = UserDefaults.standard.data(forKey: "deskCfg"), let c = try? JSONDecoder().decode(DeskConfig.self, from: d) { cfg = c }
         looks = UserDefaults.standard.dictionary(forKey: "deskLooks") as? [String: String] ?? [:]
         showAll()
+        HideButton.shared.apply()
         timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.tick() }
         Task { await weather() }
         Task { await pullLooks() }
@@ -75,6 +100,7 @@ final class DesktopModel: ObservableObject {
         for (_, p) in panels { p.orderOut(nil) }
         panels = [:]
         for w in cfg.widgets { show(w) }
+        if allHidden { for (_, p) in panels { p.orderOut(nil) } }
         applyDock()
     }
 
@@ -103,6 +129,7 @@ final class DesktopModel: ObservableObject {
         let f = NSScreen.main?.visibleFrame ?? .zero
         var w = WidgetDef(); w.type = type
         w.x = f.minX + 80 + Double(cfg.widgets.count * 24); w.y = f.maxY - 220 - Double(cfg.widgets.count * 24)
+        if allHidden { setAllHidden(false) }
         cfg.widgets.append(w); show(w)
         if type == "weather" { Task { await weather() } }
     }
@@ -183,7 +210,7 @@ final class DesktopModel: ObservableObject {
     // ---------- Leiste
     func applyDock() {
         dockPanel?.orderOut(nil)
-        guard cfg.dockOn, !cfg.dock.isEmpty, let f = NSScreen.main?.visibleFrame else { return }
+        guard cfg.dockOn, !allHidden, !cfg.dock.isEmpty, let f = NSScreen.main?.visibleFrame else { return }
         let w = Double(cfg.dock.count) * 56 + 20, h = 76.0
         let p = NSPanel(contentRect: NSRect(x: f.midX - w / 2, y: cfg.dockPos == 1 ? f.maxY - h - 8 : f.minY + 8, width: w, height: h), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.isOpaque = false; p.backgroundColor = .clear; p.level = .floating; p.hasShadow = true
@@ -389,6 +416,17 @@ struct DesktopView: View {
                 }
                 HStack(spacing: 8) {
                     SearchField(text: $city, prompt: "Ort fürs Wetter: \(m.cfg.city)") { Task { _ = await m.find(city); city = "" } }
+                }
+                Section2 {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text(m.allHidden ? "Alles ausgeblendet" : "Widgets und Leiste sichtbar").foregroundStyle(.secondary)
+                            Spacer()
+                            GlassButton(title: m.allHidden ? "Einblenden" : "Alles ausblenden", symbol: m.allHidden ? "eye" : "eye.slash") { m.toggleAll() }
+                        }
+                        Toggle("Knopf auf dem Schreibtisch", isOn: $m.buttonOn).toggleStyle(.switch)
+                        Toggle("Schreibtisch-Symbole mit ausblenden", isOn: $m.hideIcons).toggleStyle(.switch)
+                    }.padding(10)
                 }
                 Section2(title: "Hintergrund") {
                     VStack(alignment: .leading, spacing: 8) {

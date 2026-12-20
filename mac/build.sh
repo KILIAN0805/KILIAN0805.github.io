@@ -2,7 +2,7 @@
 # Baut die Toolbox und alle Einzel-Apps für macOS aus einem Swift-Paket.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-2.9.6}"
+VERSION="${VERSION:-2.9.7}"
 # Neuestes Xcode nehmen (für das macOS-27-SDK)
 echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
 NEWEST="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode-beta.app 2>/dev/null | sort -V | tail -1 || true)"
@@ -50,4 +50,16 @@ make_app AudioPrio  "audio" audioprio
 make_app Aufgaben   "tasks" aufgaben
 make_app LagMonitor "lag" lagmonitor
 make_app Desktop    "desktop" desktop
+# Update-Liste für die Mac-Apps (die Apps prüfen sie selbst)
+{
+  echo "{\"version\": \"$VERSION\", \"apps\": {"
+  first=1
+  for z in "$OUT"/*-Mac.zip; do
+    n="$(basename "$z" -Mac.zip)"; h="$(shasum -a 256 "$z" | cut -d' ' -f1)"
+    [ $first = 1 ] || echo ","; first=0
+    echo "\"$n\": {\"url\": \"https://kilian0805.github.io/apps/mac/$n-Mac.zip\", \"sha256\": \"$h\"}"
+  done
+  echo "}}"
+} > "$OUT/mac-updates.json"
+cat "$OUT/mac-updates.json"
 ls -la "$OUT"

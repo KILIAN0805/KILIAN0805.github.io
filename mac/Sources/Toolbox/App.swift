@@ -46,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if AppConfig.has(.lag) { LagModel.shared.start() }
         if AppConfig.has(.links) || AppConfig.has(.audio) { Hotkey.shared.register() }
         if AppConfig.has(.desktop) { DesktopModel.shared.start() }
+        MacUpdater.shared.start()
         // Beim ersten Start automatisch mit dem Mac starten
         if !UserDefaults.standard.bool(forKey: "didFirstRun") {
             UserDefaults.standard.set(true, forKey: "didFirstRun")
@@ -71,6 +72,7 @@ struct ToolboxApp: App {
 struct RootView: View {
     @AppStorage("tab") private var tab: String = AppConfig.modules[0].rawValue
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    @ObservedObject private var upd = MacUpdater.shared
 
     var current: Module { Module(rawValue: tab).flatMap { AppConfig.has($0) ? $0 : nil } ?? AppConfig.modules[0] }
 
@@ -104,6 +106,12 @@ struct RootView: View {
                         do { if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() } } catch { }
                     }
                 Spacer()
+                Menu {
+                    Text("Version \(upd.current)")
+                    if !upd.status.isEmpty { Text(upd.status) }
+                    Button(upd.available.map { "Update \($0) installieren" } ?? "Nach Updates suchen") { Task { await upd.check(install: true) } }
+                } label: { Text(upd.available != nil ? "Update" : "v\(upd.current)").foregroundStyle(upd.available != nil ? Color.accentColor : .secondary) }
+                    .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 Button("Beenden") { NSApp.terminate(nil) }
                     .buttonStyle(.borderless).foregroundStyle(.secondary)
             }
