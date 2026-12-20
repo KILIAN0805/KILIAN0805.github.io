@@ -111,6 +111,8 @@ final class DesktopModel: ObservableObject {
         for (_, p) in panels { if h { p.orderOut(nil) } else { p.orderFront(nil) } }
         applyDock()
         if hideIcons { Self.finderIcons(!h) }
+        // Aufgaben-Widget auf dem Schreibtisch mit aus-/einblenden
+        if AppConfig.has(.tasks) { DesktopWidget.shared.show(!h && TasksModel.shared.widget) }
         HideButton.shared.apply()
     }
 

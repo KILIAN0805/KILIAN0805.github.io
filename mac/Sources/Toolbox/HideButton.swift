@@ -7,6 +7,18 @@ final class HideButtonView: NSView {
     var onMenu: (NSEvent) -> Void = { _ in }
     var allOff = false { didSet { needsDisplay = true } }
     private var hover = false
+    private var lastActive = Date()
+    private var timer: Timer?
+    /// Knopf ohne Maus: 0 immer sichtbar, 1 ganz leicht, 2 unsichtbar
+    static var fadeMode: Int { get { UserDefaults.standard.object(forKey: "deskBtnFade") as? Int ?? 1 } set { UserDefaults.standard.set(newValue, forKey: "deskBtnFade") } }
+    func startFade() {
+        timer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
+            guard let self, let w = self.window else { return }
+            let rest: CGFloat = Self.fadeMode == 0 ? 1 : Self.fadeMode == 1 ? 0.28 : 0.02
+            let target: CGFloat = self.hover || Date().timeIntervalSince(self.lastActive) < 3 ? 1 : rest
+            if abs(w.alphaValue - target) > 0.01 { w.alphaValue += (target - w.alphaValue) * (target > w.alphaValue ? 0.5 : 0.12) }
+        }
+    }
     private var start: NSPoint = .zero
     private var moved = false
 
@@ -28,8 +40,8 @@ final class HideButtonView: NSView {
             tinted.draw(in: NSRect(x: (bounds.width - img.size.width) / 2, y: (bounds.height - img.size.height) / 2, width: img.size.width, height: img.size.height))
         }
     }
-    override func mouseEntered(with e: NSEvent) { hover = true; needsDisplay = true }
-    override func mouseExited(with e: NSEvent) { hover = false; needsDisplay = true }
+    override func mouseEntered(with e: NSEvent) { hover = true; window?.alphaValue = 1; needsDisplay = true }
+    override func mouseExited(with e: NSEvent) { hover = false; lastActive = Date(); needsDisplay = true }
     override func mouseDown(with e: NSEvent) { start = NSEvent.mouseLocation; moved = false }
     override func mouseDragged(with e: NSEvent) {
         guard let w = window else { return }
@@ -65,12 +77,20 @@ final class HideButton {
             p.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
             let v = HideButtonView(frame: NSRect(x: 0, y: 0, width: d, height: d))
             v.onClick = { DesktopModel.shared.toggleAll() }
+            v.startFade()
             v.onMenu = { e in
                 let menu = NSMenu()
                 let a = NSMenuItem(title: m.allHidden ? "Alles einblenden" : "Alles ausblenden", action: #selector(HideButton.toggle), keyEquivalent: ""); a.target = self
                 let i = NSMenuItem(title: "Schreibtisch-Symbole mit ausblenden", action: #selector(HideButton.icons), keyEquivalent: ""); i.target = self; i.state = m.hideIcons ? .on : .off
                 let r = NSMenuItem(title: "Knopf entfernen", action: #selector(HideButton.remove), keyEquivalent: ""); r.target = self
-                menu.items = [a, i, .separator(), r]
+                let vis = NSMenuItem(title: "Knopf, wenn die Maus weg ist", action: nil, keyEquivalent: "")
+                let sub = NSMenu()
+                for (n, t) in ["Immer sichtbar", "Ganz leicht", "Unsichtbar (erscheint bei Maus drüber)"].enumerated() {
+                    let it = NSMenuItem(title: t, action: #selector(HideButton.setFade(_:)), keyEquivalent: ""); it.target = self; it.tag = n; it.state = HideButtonView.fadeMode == n ? .on : .off
+                    sub.addItem(it)
+                }
+                vis.submenu = sub
+                menu.items = [a, i, vis, .separator(), r]
                 NSMenu.popUpContextMenu(menu, with: e, for: v)
             }
             p.contentView = v
@@ -82,4 +102,5 @@ final class HideButton {
     @objc func toggle() { DesktopModel.shared.toggleAll() }
     @objc func icons() { DesktopModel.shared.hideIcons.toggle() }
     @objc func remove() { DesktopModel.shared.buttonOn = false }
+    @objc func setFade(_ s: NSMenuItem) { HideButtonView.fadeMode = s.tag }
 }

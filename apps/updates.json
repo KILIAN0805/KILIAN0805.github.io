@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.0.0.4",
+    "version": "3.1.0.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a730d7eaac0155f8018adce7851b2549d35163a31bfcf85e181f1c67067ff208",
-    "notes": "Desktop-Widgets neu, Toolbox-Widget, Aufgaben-Listen einstellbar"
+    "sha256": "8790817dfc412329e7e91654265c8adff3de11723db6ad162f525cfd2f33aa84",
+    "notes": "Version 3.1: Widgets für jede App, smartes Kopfhörer-Widget, Aussehen-Fenster, Widgets bleiben hinter Fenstern"
   },
   "Startseite": {
-    "version": "3.0.0.4",
+    "version": "3.1.0.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "9cd5d2a10f8de4c00a38173c287cf3a4e4254937c7d787135429e6d988ed68dd",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "ec9cfaf6301a549580a85b647ce771b51db926dc7f260892884d17b2e6af9945",
+    "notes": "Version 3.1"
   },
   "CloudSync": {
-    "version": "3.0.0.4",
+    "version": "3.1.0.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "bebb8226054a40fbcc74d59ef04185005e1d177b58b7369a19588a6b909e8cff",
-    "notes": "Klarere Fortschrittsanzeige"
+    "sha256": "3141442a9afafab874a8b0c57415be8e8d43c9ba4b75591093f1db6faaafa54d",
+    "notes": "Version 3.1"
   },
   "AudioPrio": {
-    "version": "3.0.0.4",
+    "version": "3.1.0.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "55d2650808c000fa482c19a9c69b8cbf458a6b492cbf136f7d86b6a031567873",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "4ebade7f733271669a8be4b29d59d0d3745664bd758e3a22b7db579c4024c099",
+    "notes": "Version 3.1"
   },
   "Aufgaben": {
-    "version": "3.0.0.4",
+    "version": "3.1.0.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "1078e592cf66bb61c3b05cadeff6b54146617776d51584e2369cb95736b7a04d",
-    "notes": "Listen einstellbar: Inhalt, Kategorien, Zeitraum"
+    "sha256": "46ff73c04ad4316c6fa9efc095bf4b6ec73f8529dc39acfa2ec17193acedbfa8",
+    "notes": "Version 3.1: Ausblende-Knopf blendet auch die Listen aus"
   },
   "LagMonitor": {
-    "version": "3.0.0.4",
+    "version": "3.1.0.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "af643312b84e60290664b0565db8987f54cb91b888595e8a5f200ff959059d3f",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "afac64444d5868e59d3b374ad064e8e90d6f3822f1a667a209ac5f431ec22d19",
+    "notes": "Version 3.1"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.0.0.4",
-    "sha256": "9a4c2a69cd08d4a7c35f7b5024fed2478d2b89c896f23720c3dd60567b726fa4",
-    "notes": "Widgets frei skalierbar, 6 Looks, Farben, Schriften, 7 neue Widgets"
+    "version": "3.1.0.0",
+    "sha256": "5a389f2706aebf2710144b3ce63754531401906221e2336d4fa4e85464d05506",
+    "notes": "Version 3.1: Widgets ordnen sich beim Ziehen neu an, Aussehen-Fenster mit Vorschau, Knopf verblasst"
   }
 }
