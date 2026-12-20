@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.0.0.1",
+    "version": "3.0.0.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "fd002ff48901c495b99deba197743063e8c76f4569c612c2735c3e773acb99e5",
-    "notes": "Dateien an Aufgaben anhängen"
+    "sha256": "166a437d5d316a9cce5fb477d10b4c0abeb53d8f31a2c3fcfcaa9613c2b981dd",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   },
   "Startseite": {
-    "version": "3.0.0.1",
+    "version": "3.0.0.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "dd5b323ef17d59ea2e1c35e6fec865e93ad90de6f2d444dfee05cdd6b70accb9",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "68b099cdf15b1463c7e16c9497dd41d59d1d1fe37275096f8d3db393bc253e15",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   },
   "CloudSync": {
-    "version": "3.0.0.1",
+    "version": "3.0.0.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "feebfb2f06d064edc0b5b1624b6b7b5227ff9d7617f79b888b716d9d84cd58b4",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "2c01d0bf0cd3701dcab2399249d2e3924c2178fcc056c5c26ec1d0f6958f355d",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   },
   "AudioPrio": {
-    "version": "3.0.0.1",
+    "version": "3.0.0.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "1dd2341acd63cc54de5cfbe701bf8889f7ea4cda84bf5c705a4f46eedcfbb6e7",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "76e81522e77ed596653275ef8dd7c238ef0584f4cdacf7e06dc25d6704c2c484",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   },
   "Aufgaben": {
-    "version": "3.0.0.1",
+    "version": "3.0.0.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "9c8a8fdb8dbfdee8ac5814739bea96a508b4ecf1592a96af7b1428c2716025a8",
-    "notes": "Dateien an Aufgaben anhängen"
+    "sha256": "86f7ce6f3de10ec64db0c09134203da9987d27a69fb9e33910cf242bf8c5e557",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   },
   "LagMonitor": {
-    "version": "3.0.0.1",
+    "version": "3.0.0.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "f036f5ef4723e96c1ab439fabcec0631e2aae8e26ad4e494f8858c247568019f",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "e12b50c97d90830e1fbfc6fbf0e7022093e507564465cd4e71ef21cebe9b80c4",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.0.0.1",
-    "sha256": "f6a59e02ba0272b0298092bb3dfe92f9aba4bc8a0e417474cf22abf3b8adf412",
-    "notes": "Kleine Verbesserungen"
+    "version": "3.0.0.2",
+    "sha256": "c6d0ff1cad1b7a975ebe8c3ee5913001194c25d42eeddf820becdccd3259c75e",
+    "notes": "Fenster kommen nach vorne; bestätigte Löschungen werden nicht nochmal abgefragt"
   }
 }
