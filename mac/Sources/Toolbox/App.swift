@@ -3,7 +3,7 @@ import AppKit
 import ServiceManagement
 
 enum Module: String, CaseIterable, Identifiable {
-    case links, sync, audio, tasks, lag
+    case links, sync, audio, tasks, lag, desktop
     var id: String { rawValue }
     var title: String {
         switch self {
@@ -12,6 +12,7 @@ enum Module: String, CaseIterable, Identifiable {
         case .audio: return "Audio"
         case .tasks: return "Aufgaben"
         case .lag: return "Lag"
+        case .desktop: return "Desktop"
         }
     }
     var symbol: String {
@@ -21,6 +22,7 @@ enum Module: String, CaseIterable, Identifiable {
         case .audio: return "speaker.wave.2"
         case .tasks: return "checklist"
         case .lag: return "waveform.path.ecg"
+        case .desktop: return "macwindow.on.rectangle"
         }
     }
 }
@@ -28,7 +30,7 @@ enum Module: String, CaseIterable, Identifiable {
 enum AppConfig {
     /// Welche Teile diese App zeigt (Info.plist "K0805Modules"), so entstehen Toolbox und Einzel-Apps aus demselben Code.
     static let modules: [Module] = {
-        let s = Bundle.main.object(forInfoDictionaryKey: "K0805Modules") as? String ?? "links,sync,audio,tasks,lag"
+        let s = Bundle.main.object(forInfoDictionaryKey: "K0805Modules") as? String ?? "links,sync,audio,tasks,lag,desktop"
         let m = s.split(separator: ",").compactMap { Module(rawValue: $0.trimmingCharacters(in: .whitespaces)) }
         return m.isEmpty ? Module.allCases : m
     }()
@@ -43,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if AppConfig.has(.tasks) { TasksModel.shared.start() }
         if AppConfig.has(.lag) { LagModel.shared.start() }
         if AppConfig.has(.links) { Hotkey.shared.register() }
+        if AppConfig.has(.desktop) { DesktopModel.shared.start() }
         // Beim ersten Start automatisch mit dem Mac starten
         if !UserDefaults.standard.bool(forKey: "didFirstRun") {
             UserDefaults.standard.set(true, forKey: "didFirstRun")
@@ -88,6 +91,7 @@ struct RootView: View {
                 case .audio: AudioView()
                 case .tasks: TasksView()
                 case .lag: LagView()
+                case .desktop: DesktopView()
                 }
             }
             .frame(maxWidth: .infinity)

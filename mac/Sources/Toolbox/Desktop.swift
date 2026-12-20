@@ -1,0 +1,433 @@
+import SwiftUI
+import AppKit
+import IOKit.ps
+
+struct WidgetDef: Codable, Identifiable, Equatable {
+    var id = UUID().uuidString
+    var type = "clock"      // clock, weather, battery, month, note
+    var x: Double = 120, y: Double = 600
+    var size = 1            // 0 klein, 1 mittel, 2 groß
+    var style = 0           // 0 Glas, 1 Hell, 2 Nur Text
+    var text = ""
+}
+struct DockItem: Codable, Hashable { var name: String; var path: String }
+
+struct DeskConfig: Codable, Equatable {
+    var widgets: [WidgetDef] = [WidgetDef()]
+    var wallMode = 0        // 0 nicht ändern, 1 Bild, 2 Verlauf, 3 Tageszeit
+    var wallImage = ""
+    var color1 = "#1D2B64", color2 = "#F8CDDA"
+    var angle = 135
+    var timeImages = ["", "", "", ""]
+    var dockOn = false
+    var dockPos = 0
+    var dock: [DockItem] = []
+    var city = "Gröbenzell"
+    var lat = 48.195, lon = 11.37
+}
+
+enum Hex {
+    static func color(_ h: String) -> NSColor {
+        let s = h.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        guard s.count >= 6, let v = UInt32(s.prefix(6), radix: 16) else { return .systemBlue }
+        return NSColor(red: CGFloat((v >> 16) & 255) / 255, green: CGFloat((v >> 8) & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1)
+    }
+    static func string(_ c: NSColor) -> String {
+        let x = c.usingColorSpace(.sRGB) ?? c
+        return String(format: "#%02X%02X%02X", Int(x.redComponent * 255), Int(x.greenComponent * 255), Int(x.blueComponent * 255))
+    }
+}
+
+final class DesktopModel: ObservableObject {
+    static let shared = DesktopModel()
+    @Published var cfg = DeskConfig() { didSet { save() } }
+    @Published var looks: [String: String] = [:]
+    @Published var temp: Double?, tmax: Double?, tmin: Double?
+    @Published var code = -1
+    @Published var now = Date()
+    private var panels: [String: NSPanel] = [:]
+    private var dockPanel: NSPanel?
+    private var timer: Timer?
+    private var lastSlot = -1
+    static let presets: [(String, String, String)] = [("Sonnenuntergang", "#FF7E5F", "#7B2FF7"), ("Ozean", "#2193B0", "#6DD5ED"), ("Nacht", "#0F2027", "#2C5364"), ("Pfirsich", "#FFDDE1", "#EE9CA7"), ("Wald", "#134E5E", "#71B280"), ("Tahoe", "#1D2B64", "#F8CDDA")]
+
+    func start() {
+        if let d = UserDefaults.standard.data(forKey: "deskCfg"), let c = try? JSONDecoder().decode(DeskConfig.self, from: d) { cfg = c }
+        looks = UserDefaults.standard.dictionary(forKey: "deskLooks") as? [String: String] ?? [:]
+        showAll()
+        timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.tick() }
+        Task { await weather() }
+        Task { await pullLooks() }
+    }
+
+    private func save() { if let d = try? JSONEncoder().encode(cfg) { UserDefaults.standard.set(d, forKey: "deskCfg") } }
+
+    private func tick() {
+        now = Date()
+        if Calendar.current.component(.minute, from: now) % 20 == 0 && Calendar.current.component(.second, from: now) < 15 { Task { await weather() } }
+        if cfg.wallMode == 3 { let s = Self.slot(now); if s != lastSlot { lastSlot = s; applyWallpaper() } }
+    }
+
+    // ---------- Widgets
+    func showAll() {
+        for (_, p) in panels { p.orderOut(nil) }
+        panels = [:]
+        for w in cfg.widgets { show(w) }
+        applyDock()
+    }
+
+    func size(_ w: WidgetDef) -> NSSize {
+        if w.type == "month" { let s = [170.0, 210, 270][w.size]; return NSSize(width: s, height: s * 0.95) }
+        return NSSize(width: [170.0, 230, 300][w.size], height: [96.0, 126, 160][w.size] + (w.type == "note" ? 30 : 0))
+    }
+
+    func show(_ w: WidgetDef) {
+        let sz = size(w)
+        let p = NSPanel(contentRect: NSRect(x: w.x, y: w.y, width: sz.width, height: sz.height), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = w.style != 2
+        p.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
+        p.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
+        p.isMovableByWindowBackground = true
+        p.contentView = NSHostingView(rootView: DeskWidgetView(id: w.id))
+        NotificationCenter.default.addObserver(forName: NSWindow.didMoveNotification, object: p, queue: .main) { [weak self] _ in
+            guard let self, let i = self.cfg.widgets.firstIndex(where: { $0.id == w.id }) else { return }
+            self.cfg.widgets[i].x = p.frame.origin.x; self.cfg.widgets[i].y = p.frame.origin.y
+        }
+        p.orderFront(nil)
+        panels[w.id] = p
+    }
+
+    func add(_ type: String) {
+        let f = NSScreen.main?.visibleFrame ?? .zero
+        var w = WidgetDef(); w.type = type
+        w.x = f.minX + 80 + Double(cfg.widgets.count * 24); w.y = f.maxY - 220 - Double(cfg.widgets.count * 24)
+        cfg.widgets.append(w); show(w)
+        if type == "weather" { Task { await weather() } }
+    }
+
+    func remove(_ id: String) { panels[id]?.orderOut(nil); panels[id] = nil; cfg.widgets.removeAll { $0.id == id } }
+    func update(_ id: String, _ f: (inout WidgetDef) -> Void) {
+        guard let i = cfg.widgets.firstIndex(where: { $0.id == id }) else { return }
+        f(&cfg.widgets[i])
+        panels[id]?.orderOut(nil); show(cfg.widgets[i])
+    }
+
+    // ---------- Wetter (Open-Meteo, ohne Schlüssel)
+    @MainActor func weather() async {
+        guard cfg.widgets.contains(where: { $0.type == "weather" }) else { return }
+        let u = "https://api.open-meteo.com/v1/forecast?latitude=\(cfg.lat)&longitude=\(cfg.lon)&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1"
+        guard let url = URL(string: u), let (d, _) = try? await URLSession.shared.data(from: url),
+              let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return }
+        let cur = j["current"] as? [String: Any], daily = j["daily"] as? [String: Any]
+        temp = (cur?["temperature_2m"] as? NSNumber)?.doubleValue
+        code = (cur?["weather_code"] as? NSNumber)?.intValue ?? -1
+        tmax = ((daily?["temperature_2m_max"] as? [NSNumber])?.first)?.doubleValue
+        tmin = ((daily?["temperature_2m_min"] as? [NSNumber])?.first)?.doubleValue
+    }
+
+    @MainActor func find(_ city: String) async -> Bool {
+        let q = city.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? city
+        guard let url = URL(string: "https://geocoding-api.open-meteo.com/v1/search?count=1&language=de&name=\(q)"),
+              let (d, _) = try? await URLSession.shared.data(from: url),
+              let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let r = (j["results"] as? [[String: Any]])?.first else { return false }
+        cfg.city = r["name"] as? String ?? city
+        cfg.lat = (r["latitude"] as? NSNumber)?.doubleValue ?? cfg.lat
+        cfg.lon = (r["longitude"] as? NSNumber)?.doubleValue ?? cfg.lon
+        await weather(); return true
+    }
+
+    static func weatherText(_ c: Int) -> String { c < 0 ? "–" : c == 0 ? "Klar" : c <= 2 ? "Leicht bewölkt" : c == 3 ? "Bewölkt" : c <= 48 ? "Nebel" : c <= 57 ? "Niesel" : c <= 67 ? "Regen" : c <= 77 ? "Schnee" : c <= 82 ? "Schauer" : c <= 86 ? "Schneeschauer" : "Gewitter" }
+    static func weatherSymbol(_ c: Int) -> String { c == 0 ? "sun.max.fill" : c <= 2 ? "cloud.sun.fill" : c == 3 ? "cloud.fill" : c <= 48 ? "cloud.fog.fill" : c <= 67 || (80...82).contains(c) ? "cloud.rain.fill" : c <= 86 ? "cloud.snow.fill" : "cloud.bolt.rain.fill" }
+
+    // ---------- Hintergrund
+    static func slot(_ d: Date) -> Int { let h = Calendar.current.component(.hour, from: d); return (6..<11).contains(h) ? 0 : (11..<17).contains(h) ? 1 : (17..<21).contains(h) ? 2 : 3 }
+    static let slotNames = ["Morgen (6–11)", "Tag (11–17)", "Abend (17–21)", "Nacht (21–6)"]
+
+    func gradientImage() -> URL? {
+        let f = NSScreen.main?.frame.size ?? NSSize(width: 2560, height: 1600)
+        let scale = NSScreen.main?.backingScaleFactor ?? 2
+        let size = NSSize(width: f.width * scale, height: f.height * scale)
+        let img = NSImage(size: size)
+        img.lockFocus()
+        NSGradient(starting: Hex.color(cfg.color1), ending: Hex.color(cfg.color2))?.draw(in: NSRect(origin: .zero, size: size), angle: CGFloat(-cfg.angle))
+        img.unlockFocus()
+        guard let tiff = img.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff), let png = rep.representation(using: .png, properties: [:]) else { return nil }
+        let dir = SyncModel.dir
+        if let old = try? FileManager.default.contentsOfDirectory(atPath: dir.path) { for o in old where o.hasPrefix("verlauf-") { try? FileManager.default.removeItem(at: dir.appendingPathComponent(o)) } }
+        let url = dir.appendingPathComponent("verlauf-\(Int(Date().timeIntervalSince1970)).png")
+        try? png.write(to: url)
+        return url
+    }
+
+    func applyWallpaper() {
+        var url: URL?
+        switch cfg.wallMode {
+        case 1: url = cfg.wallImage.isEmpty ? nil : URL(fileURLWithPath: cfg.wallImage)
+        case 2: url = gradientImage()
+        case 3: let p = cfg.timeImages[Self.slot(Date())]; url = p.isEmpty ? nil : URL(fileURLWithPath: p)
+        default: break
+        }
+        guard let u = url else { return }
+        for s in NSScreen.screens { try? NSWorkspace.shared.setDesktopImageURL(u, for: s, options: [:]) }
+    }
+
+    func pickImage() -> String? {
+        let o = NSOpenPanel(); o.allowedContentTypes = [.image]; o.canChooseDirectories = false
+        NSApp.activate(ignoringOtherApps: true)
+        return o.runModal() == .OK ? o.url?.path : nil
+    }
+
+    // ---------- Leiste
+    func applyDock() {
+        dockPanel?.orderOut(nil)
+        guard cfg.dockOn, !cfg.dock.isEmpty, let f = NSScreen.main?.visibleFrame else { return }
+        let w = Double(cfg.dock.count) * 56 + 20, h = 76.0
+        let p = NSPanel(contentRect: NSRect(x: f.midX - w / 2, y: cfg.dockPos == 1 ? f.maxY - h - 8 : f.minY + 8, width: w, height: h), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        p.isOpaque = false; p.backgroundColor = .clear; p.level = .floating; p.hasShadow = true
+        p.collectionBehavior = [.canJoinAllSpaces, .stationary]
+        p.contentView = NSHostingView(rootView: DockBar())
+        p.orderFront(nil); dockPanel = p
+    }
+
+    func addDockApp() {
+        let o = NSOpenPanel(); o.allowedContentTypes = [.application]; o.directoryURL = URL(fileURLWithPath: "/Applications"); o.allowsMultipleSelection = true
+        NSApp.activate(ignoringOtherApps: true)
+        guard o.runModal() == .OK else { return }
+        for u in o.urls { cfg.dock.append(DockItem(name: u.deletingPathExtension().lastPathComponent, path: u.path)) }
+        applyDock()
+    }
+
+    // ---------- Looks übers Konto
+    func snapshot() -> String { (try? String(data: JSONEncoder().encode(cfg), encoding: .utf8) ?? "") ?? "" }
+    func apply(look s: String) {
+        guard let d = s.data(using: .utf8), let c = try? JSONDecoder().decode(DeskConfig.self, from: d) else { return }
+        cfg = c; showAll(); applyWallpaper(); Task { await weather() }
+    }
+    func saveLook(_ name: String) {
+        let n = name.isEmpty ? "Look " + Date().formatted(date: .abbreviated, time: .shortened) : name
+        looks[n] = snapshot(); UserDefaults.standard.set(looks, forKey: "deskLooks"); Task { await pushLooks() }
+    }
+    func deleteLook(_ n: String) { looks[n] = nil; UserDefaults.standard.set(looks, forKey: "deskLooks"); Task { await pushLooks() } }
+
+    @MainActor func pullLooks() async {
+        let t = TasksModel.shared
+        guard t.signedIn, let tok = await t.token(), let url = URL(string: "\(t.root)/looks.json?auth=\(tok)"),
+              let (d, _) = try? await URLSession.shared.data(from: url),
+              let j = try? JSONSerialization.jsonObject(with: d, options: [.fragmentsAllowed]) as? [String: Any] else { return }
+        for (_, v) in j { if let o = v as? [String: Any], let n = o["name"] as? String, let data = o["data"] as? String { looks[n] = data } }
+        UserDefaults.standard.set(looks, forKey: "deskLooks")
+    }
+
+    func pushLooks() async {
+        let t = TasksModel.shared
+        guard t.signedIn, let tok = await t.token(), let url = URL(string: "\(t.root)/looks.json?auth=\(tok)") else { return }
+        var body: [String: Any] = [:]
+        for (i, (k, v)) in looks.sorted(by: { $0.key < $1.key }).enumerated() { body["l\(i)"] = ["name": k, "data": v, "from": "mac"] }
+        var req = URLRequest(url: url); req.httpMethod = "PUT"; req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        _ = try? await URLSession.shared.data(for: req)
+    }
+
+    var battery: (Int, Bool)? {
+        guard let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue(),
+              let list = IOPSCopyPowerSourcesList(info)?.takeRetainedValue() as? [CFTypeRef] else { return nil }
+        for ps in list {
+            if let d = IOPSGetPowerSourceDescription(info, ps)?.takeUnretainedValue() as? [String: Any],
+               let cur = d[kIOPSCurrentCapacityKey] as? Int, let max = d[kIOPSMaxCapacityKey] as? Int, max > 0 {
+                return (cur * 100 / max, (d[kIOPSPowerSourceStateKey] as? String) == kIOPSACPowerValue)
+            }
+        }
+        return nil
+    }
+}
+
+struct DeskWidgetView: View {
+    let id: String
+    @ObservedObject var m = DesktopModel.shared
+    var body: some View {
+        if let w = m.cfg.widgets.first(where: { $0.id == id }) {
+            let k = [0.8, 1.0, 1.3][w.size]
+            let ink: Color = w.style == 1 ? .black : .white
+            let sub: Color = w.style == 1 ? .secondary : .white.opacity(0.75)
+            VStack(alignment: .leading, spacing: 2 * k) { content(w, k, ink, sub) }
+                .padding(14 * k)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .shadow(color: w.style == 2 ? .black.opacity(0.5) : .clear, radius: 2, y: 1)
+                .modifier(WidgetBackground(style: w.style))
+                .contextMenu {
+                    Picker("Größe", selection: Binding(get: { w.size }, set: { v in m.update(id) { $0.size = v } })) { Text("Klein").tag(0); Text("Mittel").tag(1); Text("Groß").tag(2) }
+                    Picker("Stil", selection: Binding(get: { w.style }, set: { v in m.update(id) { $0.style = v } })) { Text("Glas").tag(0); Text("Hell").tag(1); Text("Nur Text").tag(2) }
+                    if w.type == "note" { Button("Text bearbeiten…") { editNote(w) } }
+                    Divider()
+                    Button("Entfernen", role: .destructive) { m.remove(id) }
+                }
+        }
+    }
+
+    func editNote(_ w: WidgetDef) {
+        let a = NSAlert(); a.messageText = "Notiz"
+        let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 80)); f.stringValue = w.text
+        a.accessoryView = f; a.addButton(withTitle: "OK"); a.addButton(withTitle: "Abbrechen")
+        NSApp.activate(ignoringOtherApps: true)
+        if a.runModal() == .alertFirstButtonReturn { m.update(id) { $0.text = f.stringValue } }
+    }
+
+    @ViewBuilder func content(_ w: WidgetDef, _ k: Double, _ ink: Color, _ sub: Color) -> some View {
+        let de = Locale(identifier: "de_DE")
+        switch w.type {
+        case "clock":
+            Text(m.now, format: .dateTime.hour().minute().locale(de)).font(.system(size: 40 * k, weight: .semibold, design: .rounded)).foregroundStyle(ink).monospacedDigit()
+            Text(m.now, format: .dateTime.weekday(.wide).day().month(.wide).locale(de)).font(.system(size: 13 * k)).foregroundStyle(sub)
+        case "weather":
+            HStack(alignment: .top) {
+                Text(m.cfg.city).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
+                Spacer()
+                Image(systemName: DesktopModel.weatherSymbol(m.code)).symbolRenderingMode(.multicolor).font(.system(size: 20 * k))
+            }
+            Text(m.temp.map { "\(Int($0.rounded()))°" } ?? "–°").font(.system(size: 36 * k, weight: .light)).foregroundStyle(ink)
+            Text(DesktopModel.weatherText(m.code) + (m.tmax.map { "  H:\(Int($0.rounded()))° T:\(Int((m.tmin ?? 0).rounded()))°" } ?? "")).font(.system(size: 11 * k)).foregroundStyle(sub)
+        case "battery":
+            let b = m.battery
+            Text("Akku").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
+            Text(b.map { "\($0.0) %" } ?? "Netz").font(.system(size: 32 * k, weight: .semibold, design: .rounded)).foregroundStyle(ink)
+            ProgressView(value: Double(b?.0 ?? 100), total: 100).tint((b?.0 ?? 100) <= 20 && !(b?.1 ?? true) ? .red : .green)
+        case "month":
+            MonthGrid(k: k, ink: ink, sub: sub)
+        default:
+            Text("Notiz").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(.yellow)
+            Text(w.text.isEmpty ? "Rechtsklick → Text bearbeiten" : w.text).font(.system(size: 13 * k)).foregroundStyle(ink)
+        }
+    }
+}
+
+struct MonthGrid: View {
+    let k: Double; let ink: Color; let sub: Color
+    var body: some View {
+        let cal = Calendar(identifier: .gregorian)
+        let today = Date()
+        let first = cal.date(from: cal.dateComponents([.year, .month], from: today))!
+        let days = cal.range(of: .day, in: .month, for: today)!.count
+        let offset = (cal.component(.weekday, from: first) + 5) % 7
+        let cur = cal.component(.day, from: today)
+        VStack(alignment: .leading, spacing: 4 * k) {
+            Text(today, format: .dateTime.month(.wide).locale(Locale(identifier: "de_DE"))).textCase(.uppercase).font(.system(size: 12 * k, weight: .bold)).foregroundStyle(.red)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 3 * k) {
+                ForEach(["M", "D", "M", "D", "F", "S", "S"].indices, id: \.self) { i in Text(["M", "D", "M", "D", "F", "S", "S"][i]).font(.system(size: 9 * k, weight: .semibold)).foregroundStyle(sub) }
+                ForEach(0..<offset, id: \.self) { _ in Text("") }
+                ForEach(1...days, id: \.self) { d in
+                    Text("\(d)").font(.system(size: 10 * k, weight: d == cur ? .bold : .regular))
+                        .foregroundStyle(d == cur ? .white : ink)
+                        .frame(width: 18 * k, height: 18 * k)
+                        .background(d == cur ? Circle().fill(Color.red) : nil)
+                }
+            }
+        }
+    }
+}
+
+struct WidgetBackground: ViewModifier {
+    let style: Int
+    func body(content: Content) -> some View {
+        switch style {
+        case 1: content.background(.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        case 2: content
+        default:
+            if #available(macOS 26.0, *) { content.glassEffect(.regular, in: .rect(cornerRadius: 24)) }
+            else { content.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous)) }
+        }
+    }
+}
+
+struct DockBar: View {
+    @ObservedObject var m = DesktopModel.shared
+    @State private var hover: String?
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(m.cfg.dock, id: \.self) { it in
+                Image(nsImage: NSWorkspace.shared.icon(forFile: it.path)).resizable().frame(width: 48, height: 48)
+                    .scaleEffect(hover == it.path ? 1.2 : 1, anchor: .bottom)
+                    .animation(.snappy(duration: 0.18), value: hover)
+                    .onHover { hover = $0 ? it.path : nil }
+                    .onTapGesture { NSWorkspace.shared.open(URL(fileURLWithPath: it.path)) }
+                    .help(it.name)
+            }
+        }
+        .padding(10)
+        .modifier(PanelBackground(radius: 22))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+struct DesktopView: View {
+    @ObservedObject var m = DesktopModel.shared
+    @State private var city = ""
+    @State private var lookName = ""
+    let types = [("clock", "clock", "Uhr"), ("weather", "cloud.sun", "Wetter"), ("battery", "battery.75percent", "Akku"), ("month", "calendar", "Kalender"), ("note", "note.text", "Notiz")]
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 12) {
+                Section2(title: "Widget hinzufügen") {
+                    HStack(spacing: 6) {
+                        ForEach(types, id: \.0) { t in
+                            Button { m.add(t.0) } label: {
+                                VStack(spacing: 3) { Image(systemName: t.1).font(.title3); Text(t.2).font(.caption2) }.frame(maxWidth: .infinity, minHeight: 46)
+                            }.buttonStyle(.plain)
+                        }
+                    }.padding(6)
+                }
+                HStack(spacing: 8) {
+                    SearchField(text: $city, prompt: "Ort fürs Wetter: \(m.cfg.city)") { Task { _ = await m.find(city); city = "" } }
+                }
+                Section2(title: "Hintergrund") {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Picker("", selection: $m.cfg.wallMode) { Text("Aus").tag(0); Text("Bild").tag(1); Text("Verlauf").tag(2); Text("Tageszeit").tag(3) }.pickerStyle(.segmented).labelsHidden()
+                        if m.cfg.wallMode == 1 {
+                            HStack { Text(m.cfg.wallImage.isEmpty ? "Kein Bild" : URL(fileURLWithPath: m.cfg.wallImage).lastPathComponent).lineLimit(1).foregroundStyle(.secondary); Spacer(); Button("Wählen…") { if let p = m.pickImage() { m.cfg.wallImage = p } } }
+                        } else if m.cfg.wallMode == 2 {
+                            HStack {
+                                ColorPicker("", selection: Binding(get: { Color(nsColor: Hex.color(m.cfg.color1)) }, set: { m.cfg.color1 = Hex.string(NSColor($0)) })).labelsHidden()
+                                ColorPicker("", selection: Binding(get: { Color(nsColor: Hex.color(m.cfg.color2)) }, set: { m.cfg.color2 = Hex.string(NSColor($0)) })).labelsHidden()
+                                LinearGradient(colors: [Color(nsColor: Hex.color(m.cfg.color1)), Color(nsColor: Hex.color(m.cfg.color2))], startPoint: .topLeading, endPoint: .bottomTrailing)
+                                    .frame(height: 26).clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                            }
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 6) {
+                                    ForEach(DesktopModel.presets, id: \.0) { p in
+                                        Button(p.0) { m.cfg.color1 = p.1; m.cfg.color2 = p.2 }.buttonStyle(.bordered).controlSize(.small)
+                                    }
+                                }
+                            }
+                        } else if m.cfg.wallMode == 3 {
+                            ForEach(0..<4, id: \.self) { i in
+                                HStack { Text(DesktopModel.slotNames[i]).font(.callout); Spacer()
+                                    Text(m.cfg.timeImages[i].isEmpty ? "–" : URL(fileURLWithPath: m.cfg.timeImages[i]).lastPathComponent).lineLimit(1).font(.caption).foregroundStyle(.secondary)
+                                    Button("…") { if let p = m.pickImage() { m.cfg.timeImages[i] = p } }.controlSize(.small) }
+                            }
+                        }
+                        if m.cfg.wallMode != 0 { GlassButton(title: "Hintergrund setzen", prominent: true) { m.applyWallpaper() } }
+                    }.padding(10)
+                }
+                Section2(title: "Leiste") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Toggle("Eigene Leiste", isOn: Binding(get: { m.cfg.dockOn }, set: { m.cfg.dockOn = $0; m.applyDock() })).toggleStyle(.switch)
+                        HStack { Button("+ App") { m.addDockApp() }; Text("\(m.cfg.dock.count) Apps").foregroundStyle(.secondary); Spacer()
+                            if !m.cfg.dock.isEmpty { Button("Leeren") { m.cfg.dock = []; m.applyDock() } } }
+                    }.padding(10)
+                }
+                Section2(title: "Looks") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack { TextField("Name", text: $lookName).textFieldStyle(.roundedBorder); Button("Speichern") { m.saveLook(lookName); lookName = "" } }
+                        ForEach(m.looks.keys.sorted(), id: \.self) { n in
+                            HStack { Text(n); Spacer(); Button("Anwenden") { if let v = m.looks[n] { m.apply(look: v) } }.controlSize(.small)
+                                Button { m.deleteLook(n) } label: { Image(systemName: "xmark") }.buttonStyle(.borderless) }
+                        }
+                        Text(TasksModel.shared.signedIn ? "Wird über dein Konto mit allen Geräten geteilt" : "Zum Teilen in Aufgaben anmelden").font(.caption).foregroundStyle(.secondary)
+                    }.padding(10)
+                }
+            }
+        }
+        .frame(height: 470)
+        .task { await m.pullLooks() }
+    }
+}

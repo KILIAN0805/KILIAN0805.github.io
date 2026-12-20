@@ -209,7 +209,7 @@ final class TasksModel: ObservableObject {
 
     func signOut() { refresh = ""; uid = ""; idToken = ""; signedIn = false; tasks = [:] }
 
-    private func token() async -> String? {
+    func token() async -> String? {
         if !idToken.isEmpty && Date() < tokenUntil { return idToken }
         guard !refresh.isEmpty, !apiKey.isEmpty else { return nil }
         guard let d = try? await post("https://securetoken.googleapis.com/v1/token?key=\(apiKey)", form: "grant_type=refresh_token&refresh_token=\(refresh)"),
@@ -219,7 +219,7 @@ final class TasksModel: ObservableObject {
         return t
     }
 
-    private var root: String { dbUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/ ")) + "/aufgaben/\(uid)" }
+    var root: String { dbUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/ ")) + "/aufgaben/\(uid)" }
     private var base: String { root + "/tasks" }
 
     var visibleEvents: [CalEvent] {

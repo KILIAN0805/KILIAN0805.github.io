@@ -39,10 +39,11 @@ PLIST
   codesign --force --deep --sign - "$APP"
   ditto -c -k --keepParent "$APP" "$OUT/$NAME-Mac.zip"
 }
-make_app Toolbox    "links,sync,audio,tasks,lag" toolbox
+make_app Toolbox    "links,sync,audio,tasks,lag,desktop" toolbox
 make_app Startseite "links" startseite
 make_app CloudSync  "sync" cloudsync
 make_app AudioPrio  "audio" audioprio
 make_app Aufgaben   "tasks" aufgaben
 make_app LagMonitor "lag" lagmonitor
+make_app Desktop    "desktop" desktop
 ls -la "$OUT"
