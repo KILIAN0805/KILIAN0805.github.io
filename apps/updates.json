@@ -1,26 +1,38 @@
 {
-  "AudioPrio": {
-    "version": "2.6.0",
-    "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "1899297c08b23fe32b5d30860fa20ec3715f1987c20d7d3b06274520eae6c65d",
-    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
-  },
-  "CloudSync": {
-    "version": "2.6.0",
-    "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "c434d0cd20feb50762e67e0c60f96d7a392e69759ec7affcf59392ff6f942157",
-    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
-  },
-  "Aufgaben": {
-    "version": "2.6.0",
-    "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "fa3190bea8e5ed000a0d2c74b9106c31c41f0d39e9b9a49e9e0283b5405cb70b",
-    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
+  "Toolbox": {
+    "version": "2.7.0",
+    "url": "https://kilian0805.github.io/apps/Toolbox.exe",
+    "sha256": "3bfee718621ae731e5ee8bb0af21f828eac048dedfa6fbf279a112f5fe3f5340",
+    "notes": "Neu: alle fünf Apps in einem Symbol, mit Tabs"
   },
   "Startseite": {
+    "version": "2.7.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "version": "2.6.0",
-    "sha256": "0687ca57ccb796bb5b6edf4e65b1802550a28f1689dc398c3eaea68fc1746e6b",
-    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
+    "sha256": "2f4ec82338b85f3456a91ace15f97406d484e86247e3a91349dfa8e9eaf63329",
+    "notes": "Suchleiste mit Strg+Alt+S"
+  },
+  "CloudSync": {
+    "version": "2.7.0",
+    "url": "https://kilian0805.github.io/apps/CloudSync.exe",
+    "sha256": "95daee8ed065f9d0f1a6510e0fb5ebca511f6d8a3e8682519f3eadbdcdf8f330",
+    "notes": "Fortschritt mit MB/s und Restzeit, nur im Heim-WLAN syncen, doppelte Dateien finden"
+  },
+  "AudioPrio": {
+    "version": "2.7.0",
+    "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
+    "sha256": "84957eade153d51470952aba7732c764b6df1c4d10cb467f987b0332a3e6a360",
+    "notes": "Ausgabe pro App, Mikro-Hotkey mit Anzeige, Lautstärke per Mausrad aufs Symbol, Geräte umbenennen"
+  },
+  "Aufgaben": {
+    "version": "2.7.0",
+    "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
+    "sha256": "8b87d24b5f42d1727b00979d66bede2cbf34612002d724372a986494814098bf",
+    "notes": "Schnelleingabe (Strg+Alt+A), mehrere Listen, Kalender-Export"
+  },
+  "LagMonitor": {
+    "version": "2.7.0",
+    "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
+    "sha256": "c068652bfa24ed31c892b605da7994ebf4152281e2588be3f7d9c9cb8228d903",
+    "notes": "Neu: Ping, Verlauf und Lag-Protokoll"
   }
 }
