@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "81a7bfbd89cd5e49029e8a74803ec2415e9896696d51b6cdb7156b5ced51936c",
-    "notes": "Neuer Tab Desktop (Widgets, Hintergründe, Leiste, Looks); Konto fest eingebaut"
+    "sha256": "002b2e061badef0dc0a34b1df5a5ab2e8c0caca6552c1c9a8ee545d636cc3130",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   },
   "Startseite": {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "848f79a730416ccd59c6be46f78c82608656bb6b2cbcc53aa1764dde68bdf217",
-    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
+    "sha256": "7eeda74f86a54bed9861fea67568c4c8909c38d351af8e779d2a1ef804765bd0",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   },
   "CloudSync": {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "2143d2fcc055a0c92a47b0e9365695fe3618ad6d105b02f409bf164fc7625ec3",
-    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
+    "sha256": "d38ebd99030b5c9a13eda83f046544f2a9bf66d25345f51914cd3571fdd173b8",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   },
   "AudioPrio": {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "4d4e67b9957105ceabaf8a64817af153397bbfb47869f73522f4143e2253163d",
-    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
+    "sha256": "ece46111adc3440d47ca96f6dd5634dbf0531b0667ce39d1d17981df60496295",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   },
   "Aufgaben": {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "95c15035cf72e8602330a365fd4df756fe8dd5d5f209ca724c6638fcc75a256a",
-    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
+    "sha256": "a6e7c78bdaac899c9ffb9fd094e83647108ad48bd5f6a51486d351d7727fe34a",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   },
   "LagMonitor": {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "e89598ffd323410717571b422ea3387a27c7ffcc38e70437c37767506b3b8da5",
-    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
+    "sha256": "78cba94735df213dd8cda460e5f3e1ea9d7415635bb9f17599a5d1eedb3d21c1",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.2",
-    "sha256": "1bee57a6c50f2b840bdc939e0d1fc2378ffecd231ad3a8e02880928cf1469366",
-    "notes": "Neu: Widgets, Hintergründe, Leiste und Looks übers Konto"
+    "version": "2.9.3",
+    "sha256": "913454e2d4ed7966aa04b8ca4854ca6f936e394761d1417f092f7e4dcab60bf6",
+    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
   }
 }
