@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.5",
+    "version": "3.1.0.6",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "20ceb489dcea08d484a60ac35942dcf7c22d88ad427d4f9eec419641e1d5b1a0",
-    "notes": "Widgets bleiben bei „Desktop anzeigen“ (Win+D, 4-Finger-Wisch) sichtbar"
+    "sha256": "0dfd15b7f0a59d1b1b070d51956f933099b8972efc3b3c45c67aa419b3d32924",
+    "notes": "Alle Desktop-Widgets bleiben bei „Desktop anzeigen“ sichtbar"
   },
   "Startseite": {
-    "version": "3.1.0.5",
+    "version": "3.1.0.6",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "8612f469c5abe0d5b47fffacb767c879242cadcacabd0f4b949aa5974f97f262",
+    "sha256": "9794e8168709725d09c56966d2639426eb021c6918a77b58ed4fb6bd08d66fbd",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "CloudSync": {
-    "version": "3.1.0.5",
+    "version": "3.1.0.6",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "4c05639ab77663e1f6a4cae7e28315df3a3350e27daf24c27f5e5a6162734390",
+    "sha256": "160bd1d75f1aae813716f9d72f761c53f9641fc1d936ae46c5006e5f84ec18ee",
     "notes": "Status auch für das Sync-Widget der Desktop-App"
   },
   "AudioPrio": {
-    "version": "3.1.0.5",
+    "version": "3.1.0.6",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "a5532a19ed9fb7ff576df94d7687d5865ce0750288ec335e15a5995a81c00077",
+    "sha256": "0d22fd4bc06b145bf43bdb0723ea1651dc67c1cd6b02d5d734f82ba47ae14e22",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "Aufgaben": {
-    "version": "3.1.0.5",
+    "version": "3.1.0.6",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "5bccd1277e419d4b3682f84eb65ca450edf8a6ecab64c7a4206fb4ad41b0eb9e",
+    "sha256": "7368333b97d3b6a43adf3efa93820bd4cd42ce133a2041ceb09442dd84514d5e",
     "notes": "Widgets bleiben bei „Desktop anzeigen“ (Win+D, 4-Finger-Wisch) sichtbar"
   },
   "LagMonitor": {
-    "version": "3.1.0.5",
+    "version": "3.1.0.6",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "01704b95df493fc51208c4824a483d9f3115fbb74c8acabd4ec9edbe2f11ab55",
+    "sha256": "cda2d512761874e3b842b09714432c1a810ffc9e0ee196b033afddc8173c371f",
     "notes": "Lags nach Ort: erkennt den WLAN-Sender und zeigt, wo es laggt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.5",
-    "sha256": "fb307f2d29c5d25e3a9284bbdbbf0142dbd23af3ef73292fb71d8305ca34f769",
-    "notes": "Widgets bleiben bei „Desktop anzeigen“ (Win+D, 4-Finger-Wisch) sichtbar"
+    "version": "3.1.0.6",
+    "sha256": "ff03ee83f278dce27b58bd0fda7a931e63c5593341e09b5324c43532f84352f5",
+    "notes": "Alle Desktop-Widgets bleiben bei „Desktop anzeigen“ sichtbar"
   }
 }
