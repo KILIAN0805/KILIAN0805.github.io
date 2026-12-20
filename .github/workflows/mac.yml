@@ -8,7 +8,12 @@ permissions:
 concurrency: mac-build
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    strategy:
+      max-parallel: 1
+      matrix:
+        os: [macos-27, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - name: Bauen

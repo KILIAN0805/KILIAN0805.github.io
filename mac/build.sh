@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VERSION="${VERSION:-2.9.0}"
+# Neuestes Xcode nehmen (für das macOS-27-SDK)
+echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
+NEWEST="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode-beta.app 2>/dev/null | sort -V | tail -1 || true)"
+if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST/Contents/Developer"; fi
+echo "Benutze: $(xcodebuild -version | head -1) · SDK $(xcrun --show-sdk-version) · macOS $(sw_vers -productVersion)"
 swift build -c release --arch arm64 --arch x86_64
 BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Toolbox"
 OUT=../apps/mac
