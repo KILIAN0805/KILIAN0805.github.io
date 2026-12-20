@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.4",
+    "version": "2.9.5",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "ee541fb3788c905e9368cbda632012cc060930457130e48efaeb53ba60a11af5",
-    "notes": "Apple Kalender am Konto, Liste nicht kopierter Dateien, Wetter Standard Maisach"
+    "sha256": "2767a0d3d98555ef5e37110dd9de9dcb762fad179a1bde2426a75b636223c6aa",
+    "notes": "Abmelden funktioniert wieder, gesperrte Knöpfe sind ausgegraut"
   },
   "Startseite": {
-    "version": "2.9.4",
+    "version": "2.9.5",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "c5760a81e2957917fce55bca1025092ae6fa7bc174c4c9d44a17001d2dd286ff",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "98f31ae05b89b0cc5ab86318257568bcd88f89eb48bb8e4bb51ee295ebd7187e",
+    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
   },
   "CloudSync": {
-    "version": "2.9.4",
+    "version": "2.9.5",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "912d652057d95db9096b30583f01a4164fa1bfa016e066329f2d21179b47d621",
-    "notes": "Nicht kopierte Dateien mit Grund: zeigen, ignorieren, nochmal versuchen"
+    "sha256": "5520d945579db8accb839f78385abf04aa159b0f5a047b50211fbeed412691cd",
+    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
   },
   "AudioPrio": {
-    "version": "2.9.4",
+    "version": "2.9.5",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "55c80018a14f42dc7c17c29e7451fe767b4231f98688d6c1a3ef503e027cd684",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "c90f6078853d9fd270e3f4256f6a13df136bfa419d8df1e34bfd16ca7645926a",
+    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
   },
   "Aufgaben": {
-    "version": "2.9.4",
+    "version": "2.9.5",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "0aad9d71d82c42e21ea1af3eef63a3f37a9dcddb25f9a22262ac9e32eaee0f3b",
-    "notes": "Apple Kalender hängt am Konto – einmal verbinden, gilt auf allen Geräten"
+    "sha256": "40f629dfa8c51a94216ef743b67ec68320fa984a196250d1761932f63398ac7c",
+    "notes": "Abmelden funktioniert wieder, gesperrte Knöpfe sind ausgegraut"
   },
   "LagMonitor": {
-    "version": "2.9.4",
+    "version": "2.9.5",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "56c55743c913743b46ca3965851d95fd271e24ae1709f4efc98967ffed855d25",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "a1707cbf20e020e11dacf4a22e415dca716bf6468f33eb8111dc6efef2f63b5f",
+    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.4",
-    "sha256": "7d9e4b21f447f4a8b94b0d20852efd9df44085df592d5efcd83e1175bcd33cdb",
-    "notes": "Wetter standardmäßig Maisach"
+    "version": "2.9.5",
+    "sha256": "c757050bd93b21374f1a09a8e1c0b80d3068a9b5423e4c1542c4f1bce90cb347",
+    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
   }
 }

@@ -296,6 +296,7 @@ final class TasksModel: ObservableObject {
                 let obj = try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])
                 var out: [String: TaskItem] = [:]
                 if let d = obj as? [String: Any] { for (k, v) in d { if let vd = v as? [String: Any] { out[k] = TaskItem(id: k, dict: vd) } } }
+                guard signedIn else { return }
                 tasks = out; status = ""
                 await pullApple(t)
                 await pullEvents(t)
