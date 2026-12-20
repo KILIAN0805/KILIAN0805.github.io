@@ -59,11 +59,16 @@ h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
 .empty{padding:60px 0;text-align:center;color:var(--sub)}
 .fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:var(--acc);color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 24px rgba(98,70,234,.4);z-index:3}
 .foot{margin-top:40px;text-align:center}
+.qadd{margin:0 0 14px}
+.qadd input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--ink)}
+.qadd input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.qadd small{display:block;min-height:18px;margin:5px 4px 0;color:var(--sub);font-size:13px}
 .ver{font-size:11px;color:var(--sub);opacity:.4;text-decoration:none}
 .demo{font-size:12px;color:var(--sub);text-align:center;margin:4px 0 0}
 </style>
+<form class="qadd" id="qAdd" hidden autocomplete="off"><input id="qIn" enterkeyhint="done" placeholder="Schnell: Bio lernen Freitag 15 Uhr #Schule !" aria-label="Schnell hinzufügen"><small id="qPrev"></small></form>
 <main id="main"></main>
-<div class="foot"><a class="ver" href="https://kilian0805.github.io">v2.6</a></div>
+<div class="foot"><a class="ver" href="https://kilian0805.github.io">v2.7</a></div>
 </div>
 <button class="fab" id="fab" aria-label="Neue Aufgabe" hidden>+</button>
 
@@ -251,6 +256,47 @@ $('fTask').onsubmit=e=>{
 };
 $('eDel').onclick=()=>{if(edId){write(edId,{...tasks[edId],del:true});closeSheet()}};
 
+/* ---------- Schnelleingabe (gleiche Regeln wie in der Windows-App) ---------- */
+function quickParse(input){
+  const r={text:'',cat:'',due:null,time:null,star:false,rep:0,found:[]};
+  let s=' '+(input||'').trim()+' ';const t0=today();
+  const take=(re,use)=>{const m=s.match(re);if(m&&use(m)){s=s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)}return !!m};
+  const addD=n=>{const d=new Date(t0);d.setDate(d.getDate()+n);return d};
+  take(/(?<=\s)!+(?=\s)|(?<=\S)!+(?=\s*$)/,()=>{r.star=true;r.found.push('wichtig');return true});
+  [[/\s(jeden\s+tag|täglich)(?=\s)/i,1,'täglich'],[/\s(jede\s+woche|wöchentlich)(?=\s)/i,2,'wöchentlich'],[/\s(jeden\s+monat|monatlich)(?=\s)/i,3,'monatlich'],[/\s(jedes\s+jahr|jährlich)(?=\s)/i,4,'jährlich']]
+    .forEach(([re,v,l])=>take(re,()=>{r.rep=v;r.found.push(l);return true}));
+  take(/\s(um\s+)?([01]?\d|2[0-3])([:.]([0-5]\d))?\s*(uhr|h)(?=\s)/i,m=>{r.time=[+m[2],+(m[4]||0)];return true});
+  if(!r.time)take(/\s(um\s+)?([01]?\d|2[0-3]):([0-5]\d)(?=\s)/,m=>{r.time=[+m[2],+m[3]];return true});
+  take(/\s(am\s+)?(\d{1,2})\.(\d{1,2})\.((\d{4}|\d{2})(?=\s))?/i,m=>{let y=m[5]?+m[5]:t0.getFullYear();if(y<100)y+=2000;const d=new Date(y,+m[3]-1,+m[2]);if(d.getMonth()!==+m[3]-1)return false;if(!m[5]&&d<t0)d.setFullYear(y+1);r.due=d;return true});
+  if(!r.due)take(/\s(übermorgen|uebermorgen)(?=\s)/i,()=>{r.due=addD(2);return true});
+  if(!r.due)take(/\smorgen(?=\s)/i,()=>{r.due=addD(1);return true});
+  if(!r.due)take(/\sheute(?=\s)/i,()=>{r.due=addD(0);return true});
+  if(!r.due)take(/\sin\s+(\d+|einem|einer|zwei|drei|vier|fünf)\s+(tag|tagen|woche|wochen|monat|monaten)(?=\s)/i,m=>{const n=+m[1]||({zwei:2,drei:3,vier:4,'fünf':5})[m[1].toLowerCase()]||1;const u=m[2].toLowerCase();if(u.startsWith('monat')){const d=new Date(t0);d.setMonth(d.getMonth()+n);r.due=d}else r.due=addD(u.startsWith('tag')?n:7*n);return true});
+  if(!r.due)take(/\s(nächste|naechste|kommende)\s+woche(?=\s)/i,()=>{const k=(8-t0.getDay())%7;r.due=addD(k||7);return true});
+  const DAYS=['sonntag','montag','dienstag','mittwoch','donnerstag','freitag','samstag'],SH=['so','mo','di','mi','do','fr','sa'];
+  if(!r.due)take(/\s(am\s+|nächsten\s+|naechsten\s+|kommenden\s+)?(sonntag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|so|mo|di|mi|do|fr|sa)\.?(?=\s)/i,m=>{
+    const w=m[2].toLowerCase();if(w.length===2&&!m[1]&&s.slice(m.index+m[0].length).trim())return false;
+    let i=DAYS.indexOf(w);if(i<0)i=SH.indexOf(w);let add=(i-t0.getDay()+7)%7;if(add===0)add=7;r.due=addD(add);return true});
+  const cats=[...new Set([...CATS,...Object.values(tasks).map(t=>t.fach).filter(Boolean)])];
+  take(/\s#(\S+)/,m=>{r.cat=cats.find(c=>c.toLowerCase()===m[1].toLowerCase())||m[1];return true});
+  let rest=s.replace(/\s+/g,' ').trim();
+  if(!r.cat&&rest.includes(' ')){const f=rest.split(' ')[0],hit=cats.find(c=>c.toLowerCase()===f.toLowerCase());if(hit){r.cat=hit;rest=rest.slice(f.length).trim()}}
+  if(r.time&&!r.due){const now=new Date();r.due=(now.getHours()*60+now.getMinutes()<r.time[0]*60+r.time[1])?addD(0):addD(1)}
+  if(r.due)r.found.unshift(dueLabel(ymd(r.due))+(r.time?' '+String(r.time[0]).padStart(2,'0')+':'+String(r.time[1]).padStart(2,'0'):''));
+  if(r.cat)r.found.unshift(r.cat);
+  rest=rest.replace(/^[\s,-]+|[\s,-]+$/g,'');r.text=rest?rest[0].toUpperCase()+rest.slice(1):'';
+  return r;
+}
+$('qIn').oninput=()=>{const r=quickParse($('qIn').value);$('qPrev').textContent=r.text?'→ '+[r.text,...r.found].join(' · '):''};
+$('qAdd').onsubmit=e=>{
+  e.preventDefault();const r=quickParse($('qIn').value);if(!r.text&&!r.cat)return;
+  const due=r.due?ymd(r.due):'';let remind=0;
+  if(r.time&&r.due){const d=new Date(r.due);d.setHours(r.time[0],r.time[1],0,0);remind=d.getTime()}else if(due)remind=remindAt(due,1);
+  if(remind&&remind<Date.now())remind=0;
+  write(newId(),{fach:r.cat,text:r.text,due,art:colorFor(r.cat),remind,done:false,subs:[],upd:0,del:false,star:r.star,rep:r.rep,note:''});
+  $('qIn').value='';$('qPrev').textContent='';
+};
+
 /* ---------- Menü ---------- */
 $('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('show')};
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').classList.remove('show')});
@@ -261,7 +307,7 @@ $('mReset').onclick=()=>{ls.set('aufg-config',null);ls.set('aufg-mode',null);loc
 /* ---------- Start: Demo oder Firebase ---------- */
 function fillCats(){const used=Object.values(tasks).map(t=>t.fach).filter(Boolean);$('fachList').innerHTML=[...new Set([...CATS,...used])].map(f=>`<option value="${esc(f)}">`).join('')}
 fillCats();
-function show(screen){['setup','login'].forEach(s=>$(s).hidden=s!==screen);$('fab').hidden=!!screen}
+function show(screen){['setup','login'].forEach(s=>$(s).hidden=s!==screen);$('fab').hidden=!!screen;$('qAdd').hidden=!!screen}
 
 function startDemo(){
   mode='demo';ls.set('aufg-mode','demo');
