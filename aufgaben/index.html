@@ -105,7 +105,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
     <div class="err" id="lErr"></div>
     <div class="row2"><button class="btn p">Anmelden</button><button class="btn" type="button" id="bReg">Registrieren</button></div>
     <button class="btn lnk" type="button" id="bForgot">Passwort vergessen</button>
-    <button class="btn lnk" type="button" id="bReset">Andere Datenbank</button>
+    
   </form>
 </div>
 
@@ -170,7 +170,6 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
   <small id="mWho"></small>
   <button id="mSync">Jetzt syncen</button>
   <button id="mOut">Abmelden</button>
-  <button id="mReset">Datenbank ändern</button>
 </div>
 
 <script>
@@ -333,7 +332,6 @@ addEventListener('resize',()=>$('menu').classList.remove('show'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').classList.remove('show')});
 $('mSync').onclick=()=>{$('menu').classList.remove('show');if(ref)ref.once('value').then(s=>{tasks=s.val()||{};render();setDot('ok')})};
 $('mOut').onclick=()=>{$('menu').classList.remove('show');if(mode==='demo'){ls.set('aufg-mode',null);location.reload();return}firebase.auth().signOut()};
-$('mReset').onclick=()=>{ls.set('aufg-config',null);ls.set('aufg-mode',null);location.reload()};
 
 /* ---------- Start: Demo oder Firebase ---------- */
 function fillCats(){const used=Object.values(tasks).map(t=>t.fach).filter(Boolean);$('fachList').innerHTML=[...new Set([...CATS,...used])].map(f=>`<option value="${esc(f)}">`).join('')}
@@ -378,13 +376,13 @@ async function startFirebase(cfg){
 const authErr=c=>({'auth/invalid-credential':'E-Mail oder Passwort falsch','auth/wrong-password':'E-Mail oder Passwort falsch','auth/user-not-found':'E-Mail oder Passwort falsch','auth/email-already-in-use':'E-Mail ist schon registriert','auth/weak-password':'Passwort zu kurz (min. 6 Zeichen)','auth/invalid-email':'E-Mail ungültig','auth/operation-not-allowed':'E-Mail/Passwort-Anmeldung in Firebase nicht aktiviert','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'API-Key ungültig'})[c]||c;
 $('fLogin').onsubmit=e=>{e.preventDefault();$('lErr').textContent='';firebase.auth().signInWithEmailAndPassword($('lMail').value.trim(),$('lPw').value).catch(x=>$('lErr').textContent=authErr(x.code))};
 $('bReg').onclick=()=>{$('lErr').textContent='';firebase.auth().createUserWithEmailAndPassword($('lMail').value.trim(),$('lPw').value).catch(x=>$('lErr').textContent=authErr(x.code))};
-$('bReset').onclick=$('mReset').onclick;
+
 $('fSetup').onsubmit=e=>{e.preventDefault();const cfg={url:$('sUrl').value.trim().replace(/\/+$/,''),key:$('sKey').value.trim()};if(!cfg.url||!cfg.key)return;ls.set('aufg-config',cfg);startFirebase(cfg)};
 $('bForgot').onclick=()=>{const m=$('lMail').value.trim();if(!m){$('lErr').textContent='Erst E-Mail eintragen';return}firebase.auth().sendPasswordResetEmail(m).then(()=>$('lErr').textContent='Mail zum Zurücksetzen ist unterwegs').catch(x=>$('lErr').textContent=authErr(x.code))};
 
-const cfg=ls.get('aufg-config',null);
-if(cfg)startFirebase(cfg);
-else show('setup');
+// Dein Konto: fest eingebaut, man meldet sich nur noch mit E-Mail und Passwort an
+const DEFAULT_CFG={url:'https://aufgaben-snyc-default-rtdb.europe-west1.firebasedatabase.app',key:'AIzaSyCxl_GVKhhYPM83mdsQDd64vT8qjWM0DMM'};
+startFirebase(ls.get('aufg-config',null)||DEFAULT_CFG);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

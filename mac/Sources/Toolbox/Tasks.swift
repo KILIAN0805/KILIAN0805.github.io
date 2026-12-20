@@ -159,8 +159,8 @@ final class TasksModel: ObservableObject {
     @Published var hidden: [String] = []
     private var calUpd: Double = 0
     @AppStorage("showEvents") var showEvents = true
-    @AppStorage("fbApiKey") var apiKey = ""
-    @AppStorage("fbDbUrl") var dbUrl = ""
+    @AppStorage("fbApiKey") var apiKey = "AIzaSyCxl_GVKhhYPM83mdsQDd64vT8qjWM0DMM"
+    @AppStorage("fbDbUrl") var dbUrl = "https://aufgaben-snyc-default-rtdb.europe-west1.firebasedatabase.app"
     @AppStorage("fbEmail") var email = ""
     @AppStorage("fbUid") private var uid = ""
     @AppStorage("fbRefresh") private var refresh = ""
@@ -357,9 +357,7 @@ struct TasksView: View {
                 .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
             Section2 {
                 Row { TextField("E-Mail", text: $m.email).textFieldStyle(.plain) }
-                Row { SecureField("Passwort", text: $password).textFieldStyle(.plain) }
-                Row { TextField("Database-URL", text: $m.dbUrl).textFieldStyle(.plain) }
-                Row(last: true) { TextField("API-Key", text: $m.apiKey).textFieldStyle(.plain) }
+                Row(last: true) { SecureField("Passwort", text: $password).textFieldStyle(.plain).onSubmit { Task { @MainActor in err = await m.signIn(password: password); if err == nil { password = "" } } } }
             }
             if let err { Text(err).font(.caption).foregroundStyle(AppleColor.red) }
             GlassButton(title: "Anmelden", prominent: true) {

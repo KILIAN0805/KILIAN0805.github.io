@@ -42,7 +42,9 @@ final class DesktopModel: ObservableObject {
     static let shared = DesktopModel()
     @Published var cfg = DeskConfig() { didSet { save() } }
     @Published var looks: [String: String] = [:]
-    @Published var temp: Double?, tmax: Double?, tmin: Double?
+    @Published var temp: Double?
+    @Published var tmax: Double?
+    @Published var tmin: Double?
     @Published var code = -1
     @Published var now = Date()
     private var panels: [String: NSPanel] = [:]
