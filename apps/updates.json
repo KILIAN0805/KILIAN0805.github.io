@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.7",
+    "version": "2.9.8",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "2493dfabfb4aff6cd3143bd6bda539c4c61b28f177a3729f1c03daf5189443ad",
-    "notes": "Knopf auf dem Desktop blendet alle Widgets und die Leiste aus"
+    "sha256": "7749c0c16ec985fcd8ec6362014f92c7bf82e278dc2a4fc0bc31041c16be9e8d",
+    "notes": "Eigene Einstellungen (Zahnrad): Design, eigene Symbole in der Taskleiste, Updates"
   },
   "Startseite": {
-    "version": "2.9.7",
+    "version": "2.9.8",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "0092bccd12b9a0106d1421496975cd8b66a6000d7060755ed98a7d6f5ee326f7",
+    "sha256": "3b574497ee289f5b0d557e3aa11cf60418a5bd38bbd447d16e2a8128f8d16fdd",
     "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "2.9.7",
+    "version": "2.9.8",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "6edca26b67e0bac06de2bf5b22e1b890a8aead00f84f6f4731b6aa009b78d8ac",
+    "sha256": "b47d94f4bf836843aa56361aa3facde1c074b7f1bc4b709b9d5b6fd6617bccbe",
     "notes": "Kleine Verbesserungen"
   },
   "AudioPrio": {
-    "version": "2.9.7",
+    "version": "2.9.8",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "d5bedb0c6cecff8fa101cd083b798c78af6112c387af6609971946e13649294e",
+    "sha256": "cf1f4606cc98c9e3149dafe152414b8cab4e9c17c92db3122c21c041e1415ea5",
     "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "2.9.7",
+    "version": "2.9.8",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "9226bca9117146cc1f604b2e4c95d0982f63ff391b8468eef3993f3aa51fe1ff",
+    "sha256": "444a5bb6224b15ab02391ddb41bab5683ad9f1f2ded287e90669a725f04874b9",
     "notes": "Kleine Verbesserungen"
   },
   "LagMonitor": {
-    "version": "2.9.7",
+    "version": "2.9.8",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "895530df176d36a4556fd5681709294a949ee784200090c4236ee289c564def9",
+    "sha256": "4a508943be8c45b24a0bfae3c9dbe701636ff9076c4b524242561057433fd8e8",
     "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.7",
-    "sha256": "1efe6d28f9a2cf8bfc2cc9a657ae3da92077e9cd3ac69fcb9a94bb83f85b271c",
-    "notes": "Knopf auf dem Desktop blendet alle Widgets und die Leiste aus"
+    "version": "2.9.8",
+    "sha256": "f0577f0b2a9d9787b245e7b3c20fcde7b6fa9be5d6b4bbdc49c1ad156363d013",
+    "notes": "Kleine Verbesserungen"
   }
 }
