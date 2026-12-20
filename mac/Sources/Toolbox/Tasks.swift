@@ -207,7 +207,7 @@ final class TasksModel: ObservableObject {
         } catch { return "Keine Verbindung" }
     }
 
-    func signOut() { refresh = ""; uid = ""; idToken = ""; signedIn = false; tasks = [:]; events = []; AppleCal.shared.user = ""; AppleCal.shared.pass = "" }
+    func signOut() { refresh = ""; uid = ""; idToken = ""; signedIn = false; tasks = [:]; events = []; RemModel.shared.items = []; AppleCal.shared.user = ""; AppleCal.shared.pass = "" }
 
     func token() async -> String? {
         if !idToken.isEmpty && Date() < tokenUntil { return idToken }
@@ -240,6 +240,12 @@ final class TasksModel: ObservableObject {
     }
     private var cals2: [String] = []
     private var lastCalSync = Date.distantPast
+
+    func getJSON(_ sub: String) async -> Any? {
+        guard let t = await token(), let url = URL(string: "\(root)/\(sub).json?auth=\(t)"),
+              let (d, _) = try? await URLSession.shared.data(from: url) else { return nil }
+        return try? JSONSerialization.jsonObject(with: d, options: [.fragmentsAllowed])
+    }
 
     func put(_ sub: String, _ value: Any) async {
         guard let t = await token(), let url = URL(string: "\(root)/\(sub).json?auth=\(t)") else { return }
@@ -300,6 +306,7 @@ final class TasksModel: ObservableObject {
                 tasks = out; status = ""
                 await pullApple(t)
                 await pullEvents(t)
+                await RemModel.shared.sync(self)
                 if AppleCal.shared.ready, Date().timeIntervalSince(lastCalSync) > 300 {
                     lastCalSync = Date()
                     if let ev = await AppleCal.shared.sync(tasks: Array(tasks.values), only: cals2) {
@@ -382,6 +389,7 @@ struct ReminderRow: View {
 
 struct TasksView: View {
     @ObservedObject var m = TasksModel.shared
+    @ObservedObject var rm = RemModel.shared
     @State private var quick = ""
     @State private var password = ""
     @State private var err: String?
@@ -447,6 +455,23 @@ struct TasksView: View {
                     }
                 }
             }
+            let rems = Array(rm.visible.prefix(8))
+            if !rems.isEmpty {
+                Section2(title: "Erinnerungen") {
+                    ForEach(Array(rems.enumerated()), id: \.element.id) { i, r in
+                        VStack(spacing: 0) {
+                            RemRow(r: r) { rm.toggle(r) }
+                                .contextMenu { Button("Liste „\(r.list)“ ausblenden") { rm.hideList(r.list) } }
+                                .padding(.horizontal, 12)
+                            if i < rems.count - 1 { Divider().padding(.leading, 40) }
+                        }
+                    }
+                }
+            } else if rm.on && rm.access == false {
+                Button("Zugriff auf Erinnerungen erlauben…") {
+                    NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Reminders")!)
+                }.buttonStyle(.link).font(.caption)
+            }
             let evs = Array(m.visibleEvents.prefix(6))
             if !evs.isEmpty {
                 Section2(title: "Termine") {
@@ -470,11 +495,13 @@ struct TasksView: View {
             }
             HStack {
                 Toggle("Termine", isOn: $m.showEvents).toggleStyle(.switch).controlSize(.small)
+                Toggle("Erinnerungen", isOn: $rm.on).toggleStyle(.switch).controlSize(.small)
                 Toggle("Auf dem Schreibtisch", isOn: $m.widget).toggleStyle(.switch).controlSize(.small)
                 Spacer()
                 Menu {
                     Button("Aktualisieren") { m.pull() }
                     Button(AppleCal.shared.ready ? "Apple Kalender: \(AppleCal.shared.user)" : "Apple Kalender verbinden…") { connectAppleDialog() }
+                    if !rm.hiddenLists.isEmpty { Button("Ausgeblendete Erinnerungslisten zeigen") { rm.showAllLists() } }
                     Button("Im Browser öffnen") { Site.open(Site.home + "aufgaben/") }
                     Divider()
                     Button("Abmelden (\(m.email))") { m.signOut() }
@@ -509,8 +536,10 @@ final class DesktopWidget {
 
 struct WidgetView: View {
     @ObservedObject var m = TasksModel.shared
+    @ObservedObject var rm = RemModel.shared
     var body: some View {
         let items = Array(m.open.prefix(7))
+        let rems = Array(rm.visible.prefix(max(0, 7 - items.count)))
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -518,9 +547,9 @@ struct WidgetView: View {
                     Text("Aufgaben").font(.headline).foregroundStyle(AppleColor.blue)
                 }
                 Spacer()
-                Text("\(m.open.count)").font(.system(size: 30, weight: .bold, design: .rounded))
+                Text("\(m.open.count + rm.visible.count)").font(.system(size: 30, weight: .bold, design: .rounded))
             }
-            if items.isEmpty {
+            if items.isEmpty && rems.isEmpty {
                 Spacer()
                 Text("Alles erledigt").font(.callout).foregroundStyle(.secondary).frame(maxWidth: .infinity)
                 Spacer()
@@ -528,7 +557,11 @@ struct WidgetView: View {
                 VStack(spacing: 0) {
                     ForEach(Array(items.enumerated()), id: \.element.id) { i, t in
                         ReminderRow(t: t, compact: true) { m.toggle(t) }
-                        if i < items.count - 1 { Divider().padding(.leading, 30) }
+                        if i < items.count - 1 || !rems.isEmpty { Divider().padding(.leading, 30) }
+                    }
+                    ForEach(Array(rems.enumerated()), id: \.element.id) { i, r in
+                        RemRow(r: r, compact: true) { rm.toggle(r) }
+                        if i < rems.count - 1 { Divider().padding(.leading, 30) }
                     }
                 }
                 Spacer(minLength: 0)

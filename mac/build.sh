@@ -34,6 +34,8 @@ make_app () {
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 <key>K0805Modules</key><string>$MODULES</string>
+<key>NSRemindersUsageDescription</key><string>Damit deine iCloud-Erinnerungen in Aufgaben auftauchen.</string>
+<key>NSRemindersFullAccessUsageDescription</key><string>Damit deine iCloud-Erinnerungen in Aufgaben auftauchen und abgehakt werden können.</string>
 <key>NSLocationUsageDescription</key><string>Nur um den WLAN-Namen zu lesen (Sync nur im Heim-WLAN).</string>
 <key>NSLocationWhenInUseUsageDescription</key><string>Nur um den WLAN-Namen zu lesen (Sync nur im Heim-WLAN).</string>
 </dict></plist>
