@@ -1,0 +1,26 @@
+name: Mac-Apps bauen
+on:
+  push:
+    branches: [main]
+    paths: ['mac/**', '.github/workflows/mac.yml']
+permissions:
+  contents: write
+concurrency: mac-build
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bauen
+        id: b
+        run: |
+          set +e
+          bash mac/build.sh > mac/build-log.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          tail -60 mac/build-log.txt
+      - name: Ergebnis zurückschreiben
+        run: |
+          git config user.name "mac-build"; git config user.email "noreply@github.com"
+          if [ "${{ steps.b.outputs.code }}" = "0" ]; then echo "OK $(date -u)" >> mac/build-log.txt; git add apps/mac mac/build-log.txt; else echo "FEHLER $(date -u)" >> mac/build-log.txt; git add mac/build-log.txt; fi
+          git commit -m "Mac-Build: ${{ steps.b.outputs.code == '0' && 'ok' || 'Fehler' }} [skip ci]" || exit 0
+          git pull --rebase -X theirs origin main && git push

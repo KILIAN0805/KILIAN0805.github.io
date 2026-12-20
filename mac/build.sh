@@ -1,0 +1,43 @@
+#!/bin/bash
+# Baut die Toolbox und alle Einzel-Apps für macOS aus einem Swift-Paket.
+set -euo pipefail
+cd "$(dirname "$0")"
+VERSION="${VERSION:-2.9.0}"
+swift build -c release --arch arm64 --arch x86_64
+BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Toolbox"
+OUT=../apps/mac
+rm -rf build "$OUT"; mkdir -p build "$OUT"
+make_app () {
+  local NAME="$1" MODULES="$2" BID="$3"
+  local APP="build/$NAME.app"
+  mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+  cp "$BIN" "$APP/Contents/MacOS/$NAME"
+  cp "icons/$NAME.icns" "$APP/Contents/Resources/AppIcon.icns"
+  cat > "$APP/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>$NAME</string>
+<key>CFBundleDisplayName</key><string>$NAME</string>
+<key>CFBundleIdentifier</key><string>io.github.kilian0805.$BID</string>
+<key>CFBundleExecutable</key><string>$NAME</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>$VERSION</string>
+<key>CFBundleVersion</key><string>$VERSION</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>K0805Modules</key><string>$MODULES</string>
+</dict></plist>
+PLIST
+  codesign --force --deep --sign - "$APP"
+  ditto -c -k --keepParent "$APP" "$OUT/$NAME-Mac.zip"
+}
+make_app Toolbox    "links,sync,audio,tasks,lag" toolbox
+make_app Startseite "links" startseite
+make_app CloudSync  "sync" cloudsync
+make_app AudioPrio  "audio" audioprio
+make_app Aufgaben   "tasks" aufgaben
+make_app LagMonitor "lag" lagmonitor
+ls -la "$OUT"
