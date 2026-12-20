@@ -1,38 +1,38 @@
 {
   "Toolbox": {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "591397b3c4b757ba1eddbb60a91930b91d68c4f960456538e553f910e5a09626",
-    "notes": "Apple-Design (Design im Menü umschaltbar), eigene Symbole pro Teil unten, Geräte-Details mit Akku"
+    "sha256": "da8662234e2f34c72906ede14ccb30af0ad41311f921b49f41e3c67561515312",
+    "notes": "iCloud-Termine in der Liste (Kalender wählbar, einzelne oder ganze Serien ausblenden), Apple-Design"
   },
   "Startseite": {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "f6df18d534c2ac94a9badb9cae628c162859ef818e6a6e9f510726a045cefa74",
+    "sha256": "648b44aa0e211e1bc91d449a9c5a9c50e2724f7918816c5332ab8e54c44c5915",
     "notes": "Apple-Design (umschaltbar)"
   },
   "CloudSync": {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "7e6a71b4832a8ebfeaa65ac9e24b74011a726eb259096d61eee3049834013a1f",
+    "sha256": "30d0bc0571a46792ca674e735f83034295bb924316e69cf7ed629794412e03fe",
     "notes": "Apple-Design (umschaltbar)"
   },
   "AudioPrio": {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "aaf4aa3b7f16e35e7179066326c85787c29e70e7fbf6c14cf97fcfbaff31e786",
+    "sha256": "3123a75d6ca329cd8d572b9f13f11dc4a6001c057be795ec78a4993621bba1c8",
     "notes": "Apple-Design; Rechtsklick auf ein Gerät → „Details & Akku…“"
   },
   "Aufgaben": {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "413c9493871c19ab51fb6a804e14cd7ad9efb92e6098b662f351811d9a733f32",
-    "notes": "Apple-Design (umschaltbar)"
+    "sha256": "4c62f9a7cc00515a838c03e3233dc2bbccc414e1ba14e909ad83aca86d4620a1",
+    "notes": "iCloud-Termine in der Liste (Kalender wählbar, einzelne oder ganze Serien ausblenden), Apple-Design"
   },
   "LagMonitor": {
-    "version": "2.9.0",
+    "version": "2.9.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "dcae57a4d1c55a7e185baedbdae2e8c6af345159b5d424fb88be45c8e518d714",
+    "sha256": "199f852e731e344440ae2ea1b9ed4926090a81a2a9a55d4583f294bd91a00a62",
     "notes": "Apple-Design (umschaltbar)"
   }
 }
