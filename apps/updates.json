@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.2.0",
+    "version": "3.2.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "d59d132c3e00bd9edb91aa92e129d8485088e517e754fb448d53a36b8b6ef74e",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "sha256": "f2f810661233e000bfe1d55e0430420fbb2b02a4c796ccb8b9083b064e0f1f9f",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   },
   "Startseite": {
-    "version": "3.2.0",
+    "version": "3.2.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "3068d32d2f4d69b689a49fc17f52eb983d7b531060e473838fb65153d09fdedc",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "sha256": "4934f62e69f1c2be567b660e4622e1bcb4daa089f0da0dfad69b95453a48d96f",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   },
   "CloudSync": {
-    "version": "3.2.0",
+    "version": "3.2.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "84c3f47596f5adac9ea9714c1014d06ab0973be3e94538c9aad3a96c7ddcd617",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "sha256": "9f138761975e76d8ea129fb396d97ec4d71c51f88c7e2ca5cbeec7d291d6fbac",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   },
   "AudioPrio": {
-    "version": "3.2.0",
+    "version": "3.2.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "a11c2fb60cd3b96bbb4eecc16a014e974e2aec6ad6bc11a5d66e89ebb163e298",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "sha256": "a31aabf1f20f6da1562c9f02ea3828c2fbe8a90faac0b12284bfaecf7ce7323a",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   },
   "Aufgaben": {
-    "version": "3.2.0",
+    "version": "3.2.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "c7c1012b03333ea094d4ab4fbfbcf32db3c88dc4a28ab689577018bb05b2c40f",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "sha256": "3dc2e867dd7f355a9c13d50aee28315a46e94057f2c72d52915058c14017156f",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   },
   "LagMonitor": {
-    "version": "3.2.0",
+    "version": "3.2.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "68cf2ac0c5ee9ccc6eb054a332afd57e119fde9e7ed866c226232f7b40e5cb47",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "sha256": "51e0d7a4a9e412d1470eb5940c4d8f870f282195bd937829492ecc0aa195acda",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.2.0",
-    "sha256": "ab0dcc08291beddfd94920b6748b16ab145a9df122c68d236a7c30ae2c37fcf5",
-    "notes": "Version 3.2: Mac kann Aufgaben bearbeiten, Bilder im Konto, App-Widgets ohne Toolbox, Lags nach Ort"
+    "version": "3.2.1",
+    "sha256": "940f692a73bd7ac52553179250f797c11fc62ed7fac12373544fff24d2749077",
+    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
   }
 }
