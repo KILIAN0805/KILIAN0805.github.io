@@ -5,7 +5,7 @@ import SwiftUI
 final class HideButtonView: NSView {
     var onClick: () -> Void = {}
     var onMenu: (NSEvent) -> Void = { _ in }
-    var hidden = false { didSet { needsDisplay = true } }
+    var allOff = false { didSet { needsDisplay = true } }
     private var hover = false
     private var start: NSPoint = .zero
     private var moved = false
@@ -18,10 +18,10 @@ final class HideButtonView: NSView {
 
     override func draw(_ r: NSRect) {
         let c = NSBezierPath(ovalIn: bounds.insetBy(dx: 1, dy: 1))
-        NSColor(white: 0.12, alpha: hover ? 0.85 : (hidden ? 0.5 : 0.62)).setFill(); c.fill()
+        NSColor(white: 0.12, alpha: hover ? 0.85 : (allOff ? 0.5 : 0.62)).setFill(); c.fill()
         NSColor(white: 1, alpha: 0.25).setStroke(); c.lineWidth = 1; c.stroke()
         let cfg = NSImage.SymbolConfiguration(pointSize: 13, weight: .medium)
-        if let img = NSImage(systemSymbolName: hidden ? "eye" : "eye.slash", accessibilityDescription: nil)?.withSymbolConfiguration(cfg) {
+        if let img = NSImage(systemSymbolName: allOff ? "eye" : "eye.slash", accessibilityDescription: nil)?.withSymbolConfiguration(cfg) {
             let tinted = NSImage(size: img.size, flipped: false) { rect in
                 img.draw(in: rect); NSColor(white: 1, alpha: self.hover ? 1 : 0.88).set(); rect.fill(using: .sourceAtop); return true
             }
@@ -76,7 +76,7 @@ final class HideButton {
             p.contentView = v
             panel = p; view = v
         }
-        view?.hidden = m.allHidden
+        view?.allOff = m.allHidden
         panel?.orderFront(nil)
     }
     @objc func toggle() { DesktopModel.shared.toggleAll() }
