@@ -36,7 +36,7 @@ h1{font:700 clamp(36px,6vw,52px)/1.05 "Segoe UI Variable Display","Segoe UI",sys
 <header class="hero"><div>
   <section>
     <h1>Apps</h1>
-    <p>Kleine Helfer für Windows – einzeln oder alle zusammen in der Toolbox. Aufgaben und Startseite gibt's auch für den Mac.</p>
+    <p>Kleine Helfer für Windows und Mac – einzeln oder alle zusammen in der Toolbox.</p>
   </section>
   <div class="tray" aria-hidden="true">
     <div class="pop">
@@ -67,7 +67,12 @@ main{max-width:1100px;margin:auto;padding:28px max(5vw,16px) 24px}
 .dl:hover{filter:brightness(1.08)}
 .dl:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .app.big{grid-column:1/-1;background:linear-gradient(135deg,light-dark(#eef4ff,#17213a),var(--card) 60%);border-color:light-dark(#c9dbff,#2b3d66)}
-.app.big .dl{align-self:flex-start;padding:0 28px}
+.dls{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.dls > a{justify-self:stretch;width:100%}
+.dls .dl{margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;min-height:0;min-width:0;width:auto;padding:0 10px;box-sizing:border-box;line-height:1}
+.dl svg{width:16px;height:16px}
+.dl.macbtn{background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f)}
+.app.big .dls{max-width:420px}
 .app ul{margin:0;padding-left:18px;color:var(--sub);font-size:14px}
 .mac{max-width:1100px;margin:0 auto;padding:8px max(5vw,16px) 24px}
 .mac h2{font-size:20px;margin:0 0 6px}
@@ -77,8 +82,7 @@ main{max-width:1100px;margin:auto;padding:28px max(5vw,16px) 24px}
 .mac article h3{margin:0 0 6px;font-size:17px}
 .mac article ol{margin:0;padding-left:20px;color:var(--sub);font-size:14px}
 .mac article a{color:var(--acc)}
-.macdl{display:inline-flex;padding:0 24px;margin:0 0 6px}
-.machint{font-size:13px;margin:0 0 14px!important}
+
 </style>
 <main>
   <div class="apps" id="apps"></div>
@@ -97,13 +101,11 @@ footer .v{opacity:.35;text-decoration:none;font-size:12px}
 </style>
 <section class="mac" id="mac">
   <h2>Auf dem Mac</h2>
-  <p>Aufgaben und die Startseite gibt's als Mac-Apps – oder du legst sie direkt aus Safari ins Dock.</p>
-  <a class="dl macdl" href="Mac-Apps.zip" download>Mac-Apps herunterladen (.zip)</a>
-  <p class="machint">Apps in „Programme“ ziehen. Beim ersten Öffnen: Systemeinstellungen → Datenschutz &amp; Sicherheit → „Dennoch öffnen“.</p>
+  <p>Jede App gibt's auch für macOS (ab Sonoma, am schönsten auf Tahoe). Sie sitzen oben in der Menüleiste.</p>
   <div class="grid">
-    <article><h3>Aufgaben</h3><ol><li>Mac-App oben, oder <a href="../aufgaben/">Aufgaben</a> in Safari öffnen und anmelden</li><li>Ablage → „Zum Dock hinzufügen…“</li><li>Startet wie eine App, synct mit Windows und Handy</li></ol></article>
-    <article><h3>Startseite</h3><ol><li>Mac-App oben, oder <a href="../">Startseite</a> in Safari öffnen</li><li>Ablage → „Zum Dock hinzufügen…“</li><li>Ein Klick im Dock, alle Seiten da</li></ol></article>
-    <article><h3>Die anderen</h3><ol><li>AudioPrio, CloudSync, Lag-Monitor und die Toolbox greifen direkt in Windows ein (Audiogeräte, Dateisystem, Netzwerk)</li><li>Die gibt's deshalb nur für Windows</li></ol></article>
+    <article><h3>Installieren</h3><ol><li>.zip laden, die App in „Programme“ ziehen</li><li>Beim ersten Öffnen: Systemeinstellungen → Datenschutz &amp; Sicherheit → „Dennoch öffnen“</li></ol></article>
+    <article><h3>Toolbox oder einzeln</h3><ol><li>Die Toolbox hat alles in einem Symbol</li><li>Nimm entweder die Toolbox oder einzelne Apps, nicht beides</li></ol></article>
+    <article><h3>Aufgaben</h3><ol><li>Mit demselben Konto anmelden wie auf Windows und dem Handy</li><li>„Auf dem Schreibtisch“ zeigt die Liste wie ein Widget</li></ol></article>
   </div>
 </section>
 
@@ -130,8 +132,6 @@ footer .v{opacity:.35;text-decoration:none;font-size:12px}
      i:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 5.5h2.5L7 2.5v11l-3.5-3H1z"/><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M9.5 4.5H15M9.5 8h4M9.5 11.5H12"/></g></svg>'},
     {k:'Aufgaben',c:'#6246ea',d:'Merkliste auf dem Desktop, auch im Apple-Design. Schnelleingabe mit Strg+Alt+A („Bio lernen Freitag 15 Uhr“), mehrere Listen, Termine direkt im Apple Kalender und Sync mit dem Handy.',
      i:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 4.2 3 5.4 5 3M7.5 4.2H14M1.8 8.4 3 9.6 5 7.2M7.5 8.4H14M7.5 12.7H12"/><circle cx="3.3" cy="12.7" r="1.3"/></svg>'},
-    {k:'Mac',n:'Mac-Apps',f:'Mac-Apps.zip',btn:'Für Mac herunterladen',c:'#1d1d1f',d:'Aufgaben und Startseite als Apps für den Mac – fürs Dock, mit eigenem Fenster. Aufgaben synct mit Windows und Handy.',
-     i:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><rect x="3" y="3" width="10" height="7.5" rx="1"/><path d="M1.5 12.5h13" stroke-linecap="round"/></svg>'},
     {k:'LagMonitor',n:'Lag-Monitor',c:'#0f8a5f',d:'Pingt jede Sekunde Router und Internet, zeigt den Verlauf und schreibt jede Lag-Spitze mit Uhrzeit mit – inklusive ob es am WLAN/Router oder am Internet liegt.',
      i:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9h3l2-5.5 3 9.5 2-6 1.5 2H15"/></svg>'},
   ];
@@ -141,7 +141,7 @@ footer .v{opacity:.35;text-decoration:none;font-size:12px}
       const u=info[a.k]||{};
       return `<article class="app${a.big?' big':''}"><header><span class="ico" style="background:${a.c}">${a.i}</span><div><h2>${a.n||a.k}</h2><span class="ver">${u.version?'Version '+esc(u.version):''}</span></div></header>
         <p>${a.d}</p>${u.notes?`<div class="new">Neu: ${esc(u.notes)}</div>`:''}
-        <a class="dl" href="${a.f||a.k+'.exe'}" download>${a.btn||'Herunterladen'}</a></article>`;
+        <div class="dls"><a class="dl" href="${a.k}.exe" download><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.6 6.6 1.8v5.6H1zM7.4 1.7 15 .6v6.8H7.4zM1 8.2h5.6v5.6L1 13zM7.4 8.2H15V15l-7.6-1.1z"/></svg>Windows</a><a class="dl macbtn" href="mac/${a.k}-Mac.zip" download><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="10" height="7.5" rx="1"/><path d="M1.5 12.5h13" stroke-linecap="round"/></svg>Mac</a></div></article>`;
     }).join('');
   };
   draw({});
