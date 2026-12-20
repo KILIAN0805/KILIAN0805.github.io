@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.4",
+    "version": "3.1.0.5",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "237983421199e3a39311bbfe87966b82487db30f97cf56569860135a691f0b26",
-    "notes": "Bilder im Konto werden aufgeräumt"
+    "sha256": "20ceb489dcea08d484a60ac35942dcf7c22d88ad427d4f9eec419641e1d5b1a0",
+    "notes": "Widgets bleiben bei „Desktop anzeigen“ (Win+D, 4-Finger-Wisch) sichtbar"
   },
   "Startseite": {
-    "version": "3.1.0.4",
+    "version": "3.1.0.5",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "b6978c3c5ab246668397a35695f50d3c95dda9f59829f6764e0496fbd73706f4",
+    "sha256": "8612f469c5abe0d5b47fffacb767c879242cadcacabd0f4b949aa5974f97f262",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "CloudSync": {
-    "version": "3.1.0.4",
+    "version": "3.1.0.5",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "9270f66a4675eb66025c78cc6110bf3ba6da4e8b9dc069ad7fb7e4fb3ca948f9",
+    "sha256": "4c05639ab77663e1f6a4cae7e28315df3a3350e27daf24c27f5e5a6162734390",
     "notes": "Status auch für das Sync-Widget der Desktop-App"
   },
   "AudioPrio": {
-    "version": "3.1.0.4",
+    "version": "3.1.0.5",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "e3e2b86e80d0f5fca16ede6edcc99cdcd6d934330748fac5b8517cd9d202f278",
+    "sha256": "a5532a19ed9fb7ff576df94d7687d5865ce0750288ec335e15a5995a81c00077",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "Aufgaben": {
-    "version": "3.1.0.4",
+    "version": "3.1.0.5",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "99168061340b43a60e1f952dd35f9b78972a9cdbde2e156f434a8544dc1445f7",
-    "notes": "Ausblende-Knopf der Desktop-App blendet die Listen aus"
+    "sha256": "5bccd1277e419d4b3682f84eb65ca450edf8a6ecab64c7a4206fb4ad41b0eb9e",
+    "notes": "Widgets bleiben bei „Desktop anzeigen“ (Win+D, 4-Finger-Wisch) sichtbar"
   },
   "LagMonitor": {
-    "version": "3.1.0.4",
+    "version": "3.1.0.5",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "ab877e2cf3330e993f0e35fc2e4201f973a9f36c6f2c3307f27d4cfa0331558e",
+    "sha256": "01704b95df493fc51208c4824a483d9f3115fbb74c8acabd4ec9edbe2f11ab55",
     "notes": "Lags nach Ort: erkennt den WLAN-Sender und zeigt, wo es laggt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.4",
-    "sha256": "541abee4b5218b8ca328a3bfdb944d46507777dfb5d51e711ca91a2d7719efa8",
-    "notes": "Nicht mehr benutzte Bilder werden im Konto aufgeräumt; Sync-Widget zeigt Fehler auch ohne Toolbox"
+    "version": "3.1.0.5",
+    "sha256": "fb307f2d29c5d25e3a9284bbdbbf0142dbd23af3ef73292fb71d8305ca34f769",
+    "notes": "Widgets bleiben bei „Desktop anzeigen“ (Win+D, 4-Finger-Wisch) sichtbar"
   }
 }
