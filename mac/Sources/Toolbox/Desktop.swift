@@ -4,11 +4,61 @@ import IOKit.ps
 
 struct WidgetDef: Codable, Identifiable, Equatable {
     var id = UUID().uuidString
-    var type = "clock"      // clock, weather, battery, month, note
+    var type = "clock"
     var x: Double = 120, y: Double = 600
     var size = 1            // 0 klein, 1 mittel, 2 groß
-    var style = 0           // 0 Glas, 1 Hell, 2 Nur Text
+    var style = 0           // 0 Glas dunkel, 1 Glas hell, 2 Hell, 3 Farbe, 4 Umriss, 5 Nur Text
     var text = ""
+    var text2 = ""          // Countdown-Datum, Zeitzone, Foto-Pfad
+    var w: Double = 0, h: Double = 0   // frei gezogene Größe
+    var color = "#0A84FF"
+    var font = 0            // 0 Standard, 1 Leicht, 2 Rund, 3 Mono
+    var corner = 1          // 0 eckig, 1 normal, 2 rund
+    var v = 2
+
+    init() {}
+    enum CodingKeys: String, CodingKey { case id, type, x, y, size, style, text, text2, w, h, color, font, corner, v }
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(String.self, forKey: .id) ?? UUID().uuidString
+        type = try c.decodeIfPresent(String.self, forKey: .type) ?? "clock"
+        x = try c.decodeIfPresent(Double.self, forKey: .x) ?? 120; y = try c.decodeIfPresent(Double.self, forKey: .y) ?? 600
+        size = try c.decodeIfPresent(Int.self, forKey: .size) ?? 1
+        style = try c.decodeIfPresent(Int.self, forKey: .style) ?? 0
+        text = try c.decodeIfPresent(String.self, forKey: .text) ?? ""
+        text2 = try c.decodeIfPresent(String.self, forKey: .text2) ?? ""
+        w = try c.decodeIfPresent(Double.self, forKey: .w) ?? 0; h = try c.decodeIfPresent(Double.self, forKey: .h) ?? 0
+        color = try c.decodeIfPresent(String.self, forKey: .color) ?? "#0A84FF"
+        font = try c.decodeIfPresent(Int.self, forKey: .font) ?? 0
+        corner = try c.decodeIfPresent(Int.self, forKey: .corner) ?? 1
+        v = try c.decodeIfPresent(Int.self, forKey: .v) ?? 1
+        if v < 2 { if style == 1 { style = 2 } else if style == 2 { style = 5 }; v = 2 }   // alte Stil-Nummern
+    }
+}
+
+enum WidgetTypes {
+    static let all: [(id: String, symbol: String, name: String)] = [
+        ("clock", "clock", "Uhr"), ("analog", "clock.circle", "Analoguhr"), ("date", "calendar.day.timeline.left", "Datum"), ("weather", "cloud.sun", "Wetter"),
+        ("month", "calendar", "Kalender"), ("countdown", "hourglass", "Countdown"), ("worldclock", "globe", "Weltzeit"), ("battery", "battery.75percent", "Akku"),
+        ("system", "cpu", "System"), ("note", "note.text", "Notiz"), ("photo", "photo", "Foto"), ("toolbox", "square.grid.2x2", "Toolbox"),
+    ]
+    static var available: [(id: String, symbol: String, name: String)] { all.filter { $0.id != "toolbox" || AppConfig.modules.count > 1 } }
+    static func name(_ id: String) -> String { all.first { $0.id == id }?.name ?? id }
+    static let styles = ["Glas dunkel", "Glas hell", "Hell", "Farbe", "Umriss", "Nur Text"]
+    static let colors: [(String, String)] = [("Blau", "#0A84FF"), ("Lila", "#BF5AF2"), ("Pink", "#FF375F"), ("Rot", "#FF453A"), ("Orange", "#FF9F0A"), ("Gelb", "#FFD60A"), ("Grün", "#30D158"), ("Türkis", "#64D2FF"), ("Grau", "#8E8E93")]
+    static let fonts = ["Standard", "Leicht", "Rund", "Mono"]
+    static let corners = ["Eckig", "Normal", "Rund"]
+    static let zones: [(String, String)] = [("New York", "America/New_York"), ("Los Angeles", "America/Los_Angeles"), ("London", "Europe/London"), ("Dubai", "Asia/Dubai"), ("Tokio", "Asia/Tokyo"), ("Sydney", "Australia/Sydney"), ("Peking", "Asia/Shanghai")]
+    static func base(_ type: String) -> NSSize {
+        switch type {
+        case "month": return NSSize(width: 210, height: 200)
+        case "analog", "date": return NSSize(width: 150, height: 150)
+        case "photo": return NSSize(width: 240, height: 170)
+        case "toolbox": return NSSize(width: 280, height: 210)
+        case "note": return NSSize(width: 230, height: 156)
+        default: return NSSize(width: 230, height: 126)
+        }
+    }
 }
 struct DockItem: Codable, Hashable { var name: String; var path: String }
 
@@ -82,7 +132,7 @@ final class DesktopModel: ObservableObject {
         looks = UserDefaults.standard.dictionary(forKey: "deskLooks") as? [String: String] ?? [:]
         showAll()
         HideButton.shared.apply()
-        timer = Timer.scheduledTimer(withTimeInterval: 15, repeats: true) { [weak self] _ in self?.tick() }
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.tick() }
         Task { await weather() }
         Task { await pullLooks() }
     }
@@ -91,7 +141,9 @@ final class DesktopModel: ObservableObject {
 
     private func tick() {
         now = Date()
-        if Calendar.current.component(.minute, from: now) % 20 == 0 && Calendar.current.component(.second, from: now) < 15 { Task { await weather() } }
+        let sec = Calendar.current.component(.second, from: now)
+        if Calendar.current.component(.minute, from: now) % 20 == 0 && sec == 0 { Task { await weather() } }
+        if sec % 3 == 0 && cfg.widgets.contains(where: { $0.type == "system" }) { SysStats.shared.update() }
         if cfg.wallMode == 3 { let s = Self.slot(now); if s != lastSlot { lastSlot = s; applyWallpaper() } }
     }
 
@@ -105,14 +157,31 @@ final class DesktopModel: ObservableObject {
     }
 
     func size(_ w: WidgetDef) -> NSSize {
-        if w.type == "month" { let s = [170.0, 210, 270][w.size]; return NSSize(width: s, height: s * 0.95) }
-        return NSSize(width: [170.0, 230, 300][w.size], height: [96.0, 126, 160][w.size] + (w.type == "note" ? 30 : 0))
+        if w.w > 0 && w.h > 0 { return NSSize(width: w.w, height: w.h) }
+        let b = WidgetTypes.base(w.type), f = [0.75, 1.0, 1.3][max(0, min(2, w.size))]
+        return NSSize(width: b.width * f, height: b.height * f)
+    }
+
+    /// Größe per Griff geändert (oben links bleibt stehen)
+    func resized(_ id: String, _ p: NSPanel) {
+        guard let i = cfg.widgets.firstIndex(where: { $0.id == id }) else { return }
+        cfg.widgets[i].w = p.frame.width; cfg.widgets[i].h = p.frame.height
+        cfg.widgets[i].x = p.frame.origin.x; cfg.widgets[i].y = p.frame.origin.y
+    }
+    func setSize(_ id: String, _ s: Int) {
+        guard let i = cfg.widgets.firstIndex(where: { $0.id == id }), let p = panels[id] else { return }
+        cfg.widgets[i].size = s; cfg.widgets[i].w = 0; cfg.widgets[i].h = 0
+        let n = size(cfg.widgets[i]), top = p.frame.maxY
+        p.setFrame(NSRect(x: p.frame.minX, y: top - n.height, width: n.width, height: n.height), display: true)
+    }
+    func copyLookToAll(_ src: WidgetDef) {
+        for i in cfg.widgets.indices { cfg.widgets[i].style = src.style; cfg.widgets[i].color = src.color; cfg.widgets[i].font = src.font; cfg.widgets[i].corner = src.corner }
     }
 
     func show(_ w: WidgetDef) {
         let sz = size(w)
         let p = NSPanel(contentRect: NSRect(x: w.x, y: w.y, width: sz.width, height: sz.height), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = w.style != 2
+        p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = w.style != 5
         p.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
         p.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
         p.isMovableByWindowBackground = true
@@ -275,38 +344,89 @@ struct DeskWidgetView: View {
     @ObservedObject var m = DesktopModel.shared
     var body: some View {
         if let w = m.cfg.widgets.first(where: { $0.id == id }) {
-            let k = [0.8, 1.0, 1.3][w.size]
-            let ink: Color = w.style == 1 ? .black : .white
-            let sub: Color = w.style == 1 ? .secondary : .white.opacity(0.75)
-            VStack(alignment: .leading, spacing: 2 * k) { content(w, k, ink, sub) }
-                .padding(14 * k)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .shadow(color: w.style == 2 ? .black.opacity(0.5) : .clear, radius: 2, y: 1)
-                .modifier(WidgetBackground(style: w.style))
-                .contextMenu {
-                    Picker("Größe", selection: Binding(get: { w.size }, set: { v in m.update(id) { $0.size = v } })) { Text("Klein").tag(0); Text("Mittel").tag(1); Text("Groß").tag(2) }
-                    Picker("Stil", selection: Binding(get: { w.style }, set: { v in m.update(id) { $0.style = v } })) { Text("Glas").tag(0); Text("Hell").tag(1); Text("Nur Text").tag(2) }
-                    if w.type == "note" { Button("Text bearbeiten…") { editNote(w) } }
-                    Divider()
-                    Button("Entfernen", role: .destructive) { m.remove(id) }
+            GeometryReader { geo in
+                let b = WidgetTypes.base(w.type)
+                let k = max(0.45, min(4, min(geo.size.width / b.width, geo.size.height / b.height)))
+                let light = w.style == 1 || w.style == 2
+                let ink: Color = light ? .black : .white
+                let sub: Color = light ? .black.opacity(0.55) : .white.opacity(0.75)
+                let accent = Color(nsColor: Hex.color(w.color))
+                let hi: Color = w.style == 3 ? .white : accent
+                ZStack(alignment: .bottomTrailing) {
+                    VStack(alignment: .leading, spacing: 2 * k) { content(w, k, ink, sub, hi) }
+                        .padding(w.type == "photo" ? 0 : 14 * k)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                        .shadow(color: w.style == 5 ? .black.opacity(0.5) : .clear, radius: 2, y: 1)
+                        .fontDesign(w.font == 2 ? .rounded : w.font == 3 ? .monospaced : .default)
+                    ResizeGrip(id: id).frame(width: 16, height: 16).padding(4)
                 }
+                .modifier(WidgetBackground(style: w.style, color: accent, radius: [6, 22, 38][max(0, min(2, w.corner))] * min(1.6, k)))
+            }
+            .contextMenu { menu(w) }
         }
     }
 
-    func editNote(_ w: WidgetDef) {
-        let a = NSAlert(); a.messageText = "Notiz"
-        let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 80)); f.stringValue = w.text
-        a.accessoryView = f; a.addButton(withTitle: "OK"); a.addButton(withTitle: "Abbrechen")
-        NSApp.activate(ignoringOtherApps: true)
-        if a.runModal() == .alertFirstButtonReturn { m.update(id) { $0.text = f.stringValue } }
+    @ViewBuilder func menu(_ w: WidgetDef) -> some View {
+        Text(WidgetTypes.name(w.type))
+        Picker("Größe", selection: Binding(get: { w.w > 0 ? -1 : w.size }, set: { v in if v >= 0 { m.setSize(id, v) } })) {
+            Text("Klein").tag(0); Text("Mittel").tag(1); Text("Groß").tag(2)
+            if w.w > 0 { Text("Frei (Ecke ziehen)").tag(-1) }
+        }
+        Picker("Look", selection: Binding(get: { w.style }, set: { v in m.update(id) { $0.style = v } })) {
+            ForEach(WidgetTypes.styles.indices, id: \.self) { Text(WidgetTypes.styles[$0]).tag($0) }
+        }
+        Picker("Farbe", selection: Binding(get: { w.color.uppercased() }, set: { v in m.update(id) { $0.color = v } })) {
+            ForEach(WidgetTypes.colors, id: \.1) { Text($0.0).tag($0.1) }
+        }
+        Picker("Schrift", selection: Binding(get: { w.font }, set: { v in m.update(id) { $0.font = v } })) {
+            ForEach(WidgetTypes.fonts.indices, id: \.self) { Text(WidgetTypes.fonts[$0]).tag($0) }
+        }
+        Picker("Ecken", selection: Binding(get: { w.corner }, set: { v in m.update(id) { $0.corner = v } })) {
+            ForEach(WidgetTypes.corners.indices, id: \.self) { Text(WidgetTypes.corners[$0]).tag($0) }
+        }
+        Button("Look auf alle Widgets übertragen") { m.copyLookToAll(w) }
+        Divider()
+        switch w.type {
+        case "note": Button("Text bearbeiten…") { ask("Notiz", w.text) { t in m.update(id) { $0.text = t } } }
+        case "countdown":
+            Button("Titel…") { ask("Titel", w.text) { t in m.update(id) { $0.text = t } } }
+            Button("Datum (JJJJ-MM-TT)…") { ask("Datum, z. B. 2027-03-15", w.text2) { t in m.update(id) { $0.text2 = t } } }
+        case "worldclock":
+            Picker("Stadt", selection: Binding(get: { w.text2 }, set: { v in m.update(id) { $0.text2 = v; $0.text = WidgetTypes.zones.first { $0.1 == v }?.0 ?? "" } })) {
+                ForEach(WidgetTypes.zones, id: \.1) { Text($0.0).tag($0.1) }
+            }
+        case "photo":
+            Button("Foto wählen…") { if let p = m.pickImage() { m.update(id) { $0.text2 = p } } }
+            Button("Beschriftung…") { ask("Beschriftung", w.text) { t in m.update(id) { $0.text = t } } }
+        default: EmptyView()
+        }
+        Divider()
+        Button("Entfernen", role: .destructive) { m.remove(id) }
     }
 
-    @ViewBuilder func content(_ w: WidgetDef, _ k: Double, _ ink: Color, _ sub: Color) -> some View {
+    func ask(_ title: String, _ value: String, _ done: @escaping (String) -> Void) {
+        let a = NSAlert(); a.messageText = title
+        let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: title == "Notiz" ? 80 : 24)); f.stringValue = value
+        a.accessoryView = f; a.addButton(withTitle: "OK"); a.addButton(withTitle: "Abbrechen")
+        NSApp.activate(ignoringOtherApps: true)
+        if a.runModal() == .alertFirstButtonReturn { done(f.stringValue.trimmingCharacters(in: .whitespaces)) }
+    }
+
+    @ViewBuilder func content(_ w: WidgetDef, _ k: Double, _ ink: Color, _ sub: Color, _ hi: Color) -> some View {
         let de = Locale(identifier: "de_DE")
+        let light = w.font == 1
         switch w.type {
         case "clock":
-            Text(m.now, format: .dateTime.hour().minute().locale(de)).font(.system(size: 40 * k, weight: .semibold, design: .rounded)).foregroundStyle(ink).monospacedDigit()
+            Text(m.now, format: .dateTime.hour().minute().locale(de)).font(.system(size: 40 * k, weight: light ? .light : .semibold)).foregroundStyle(ink).monospacedDigit()
             Text(m.now, format: .dateTime.weekday(.wide).day().month(.wide).locale(de)).font(.system(size: 13 * k)).foregroundStyle(sub)
+        case "analog":
+            AnalogClock(now: m.now, ink: ink, sub: sub, hi: hi).frame(maxWidth: .infinity, maxHeight: .infinity)
+        case "date":
+            VStack(spacing: 0) {
+                Text(m.now, format: .dateTime.weekday(.wide).locale(de)).textCase(.uppercase).font(.system(size: 12 * k, weight: .bold)).foregroundStyle(hi)
+                Text("\(Calendar.current.component(.day, from: m.now))").font(.system(size: 60 * k, weight: light ? .light : .bold)).foregroundStyle(ink)
+                Text(m.now, format: .dateTime.month(.wide).year().locale(de)).font(.system(size: 11 * k)).foregroundStyle(sub)
+            }.frame(maxWidth: .infinity, maxHeight: .infinity)
         case "weather":
             HStack(alignment: .top) {
                 Text(m.cfg.city).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
@@ -318,19 +438,175 @@ struct DeskWidgetView: View {
         case "battery":
             let b = m.battery
             Text("Akku").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
-            Text(b.map { "\($0.0) %" } ?? "Netz").font(.system(size: 32 * k, weight: .semibold, design: .rounded)).foregroundStyle(ink)
+            Text(b.map { "\($0.0) %" } ?? "Netz").font(.system(size: 32 * k, weight: .semibold)).foregroundStyle(ink)
             ProgressView(value: Double(b?.0 ?? 100), total: 100).tint((b?.0 ?? 100) <= 20 && !(b?.1 ?? true) ? .red : .green)
         case "month":
-            MonthGrid(k: k, ink: ink, sub: sub)
+            MonthGrid(k: k, ink: ink, sub: sub, hi: hi)
+        case "countdown":
+            let f = DateFormatter(); let _ = (f.dateFormat = "yyyy-MM-dd")
+            Text(w.text.isEmpty ? "Countdown" : w.text).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(hi)
+            if let d = f.date(from: w.text2) {
+                let days = Calendar.current.dateComponents([.day], from: .today, to: d).day ?? 0
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(days == 0 ? "Heute!" : "\(abs(days))").font(.system(size: 38 * k, weight: .bold)).foregroundStyle(ink)
+                    if days != 0 { Text((abs(days) == 1 ? "Tag" : "Tage") + (days < 0 ? " her" : "")).font(.system(size: 13 * k)).foregroundStyle(sub) }
+                }
+                Text(d, format: .dateTime.weekday(.wide).day().month(.wide).year().locale(de)).font(.system(size: 11 * k)).foregroundStyle(sub)
+            } else { Text("Rechtsklick → Datum").font(.system(size: 12 * k)).foregroundStyle(sub) }
+        case "worldclock":
+            let tz = TimeZone(identifier: w.text2.isEmpty ? "America/New_York" : w.text2) ?? .current
+            Text(w.text.isEmpty ? "New York" : w.text).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(hi)
+            Text(m.now.formatted(Date.FormatStyle(timeZone: tz).hour(.twoDigits(amPM: .omitted)).minute().locale(de))).font(.system(size: 38 * k, weight: light ? .light : .semibold)).foregroundStyle(ink).monospacedDigit()
+            let diff = (tz.secondsFromGMT(for: m.now) - TimeZone.current.secondsFromGMT(for: m.now)) / 3600
+            Text((diff >= 0 ? "+" : "") + "\(diff) Std.").font(.system(size: 11 * k)).foregroundStyle(sub)
+        case "system":
+            let st = SysStats.shared
+            Text("System").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
+            ForEach([("CPU", st.cpu), ("RAM", st.ram), ("Speicher", st.disk)], id: \.0) { r in
+                HStack { Text(r.0).foregroundStyle(sub); Spacer(); Text(r.1 < 0 ? "–" : "\(r.1) %").foregroundStyle(ink) }.font(.system(size: 11 * k))
+                ProgressView(value: Double(max(0, r.1)), total: 100).tint(r.1 >= 90 ? .red : hi)
+            }
+        case "photo":
+            if let img = NSImage(contentsOfFile: w.text2) {
+                ZStack(alignment: .bottomLeading) {
+                    GeometryReader { g in Image(nsImage: img).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).clipped() }
+                    if !w.text.isEmpty {
+                        Text(w.text).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(.white).padding(10 * k)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom))
+                    }
+                }
+            } else { Text("Rechtsklick → Foto wählen").font(.system(size: 12 * k)).foregroundStyle(sub).frame(maxWidth: .infinity, maxHeight: .infinity) }
+        case "toolbox":
+            Text("Toolbox").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
+            ForEach(ToolboxRows.rows(), id: \.title) { r in
+                Button { ToolboxRows.open(r.tab) } label: {
+                    HStack(spacing: 8 * k) {
+                        Image(systemName: r.symbol).foregroundStyle(r.state == 2 ? .red : r.state == 1 ? hi : .green).frame(width: 18 * k)
+                        Text(r.title).foregroundStyle(sub)
+                        Spacer()
+                        Text(r.value).foregroundStyle(ink).lineLimit(1)
+                    }.font(.system(size: 11.5 * k)).contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            }
         default:
-            Text("Notiz").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(.yellow)
+            Text("Notiz").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(w.style == 3 ? ink : .yellow)
             Text(w.text.isEmpty ? "Rechtsklick → Text bearbeiten" : w.text).font(.system(size: 13 * k)).foregroundStyle(ink)
         }
     }
 }
 
+/// Kurzinfos aller Teile fürs Toolbox-Widget.
+enum ToolboxRows {
+    struct R { let symbol, title, value, tab: String; let state: Int }
+    static func rows() -> [R] {
+        var out: [R] = []
+        if AppConfig.has(.audio) {
+            let a = AudioModel.shared
+            let name = a.devices.first { $0.uid == a.defaultOut }.map { a.name($0.uid, $0.name) } ?? "–"
+            out.append(R(symbol: "speaker.wave.2.fill", title: "Audio", value: "\(name) · \(Int(a.volume * 100)) %" + (a.micMuted ? " · Mikro aus" : ""), tab: "audio", state: a.micMuted ? 1 : 0))
+        }
+        if AppConfig.has(.sync) {
+            let s = SyncModel.shared
+            let busy = !s.busy.isEmpty
+            out.append(R(symbol: "arrow.triangle.2.circlepath", title: "Sync", value: busy ? "Synchronisiert…" : (s.pairs.isEmpty ? "Keine Aufträge" : "Bereit"), tab: "sync", state: busy ? 1 : 0))
+        }
+        if AppConfig.has(.tasks) {
+            let t = TasksModel.shared.open
+            let due = t.filter { ($0.days ?? 1) <= 0 }.count
+            out.append(R(symbol: "checklist", title: "Aufgaben", value: (due > 0 ? "\(due) fällig · " : "") + "\(t.count) offen", tab: "tasks", state: due > 0 ? 1 : 0))
+        }
+        if AppConfig.has(.lag), let l = LagModel.shared.samples.last {
+            out.append(R(symbol: "waveform.path.ecg", title: "Lag", value: l.net < 0 ? "Internet weg" : "Ping \(l.net) ms", tab: "lag", state: l.net < 0 ? 2 : 0))
+        }
+        return out
+    }
+    static func open(_ tab: String) {
+        UserDefaults.standard.set(tab, forKey: "tab")
+        // Menüleisten-Fenster öffnen
+        if let item = NSApp.windows.first(where: { $0.className.contains("StatusBar") }) { _ = item }
+        NSApp.activate(ignoringOtherApps: true)
+    }
+}
+
+struct AnalogClock: View {
+    let now: Date; let ink: Color; let sub: Color; let hi: Color
+    var body: some View {
+        Canvas { ctx, size in
+            let r = min(size.width, size.height) / 2, c = CGPoint(x: size.width / 2, y: size.height / 2)
+            for i in 0..<12 {
+                let a = Double(i) * .pi / 6, r1 = r * (i % 3 == 0 ? 0.8 : 0.87)
+                var p = Path(); p.move(to: CGPoint(x: c.x + sin(a) * r1, y: c.y - cos(a) * r1)); p.addLine(to: CGPoint(x: c.x + sin(a) * r * 0.95, y: c.y - cos(a) * r * 0.95))
+                ctx.stroke(p, with: .color(i % 3 == 0 ? ink : sub), style: StrokeStyle(lineWidth: i % 3 == 0 ? r * 0.035 : r * 0.02, lineCap: .round))
+            }
+            let cal = Calendar.current
+            let h = Double(cal.component(.hour, from: now) % 12), mi = Double(cal.component(.minute, from: now)), s = Double(cal.component(.second, from: now))
+            func hand(_ a: Double, _ len: Double, _ w: Double, _ col: Color) {
+                var p = Path(); p.move(to: c); p.addLine(to: CGPoint(x: c.x + sin(a) * len, y: c.y - cos(a) * len))
+                ctx.stroke(p, with: .color(col), style: StrokeStyle(lineWidth: w, lineCap: .round))
+            }
+            hand((h + mi / 60) * .pi / 6, r * 0.5, r * 0.06, ink)
+            hand((mi + s / 60) * .pi / 30, r * 0.75, r * 0.04, ink)
+            hand(s * .pi / 30, r * 0.82, r * 0.018, hi)
+            ctx.fill(Path(ellipseIn: CGRect(x: c.x - r * 0.05, y: c.y - r * 0.05, width: r * 0.1, height: r * 0.1)), with: .color(hi))
+        }
+    }
+}
+
+/// CPU, RAM, Speicher für das System-Widget.
+final class SysStats {
+    static let shared = SysStats()
+    var cpu = -1, ram = -1, disk = -1
+    private var last: (UInt64, UInt64)?
+    func update() {
+        var info = host_cpu_load_info(); var n = mach_msg_type_number_t(MemoryLayout<host_cpu_load_info>.size / MemoryLayout<integer_t>.size)
+        let r = withUnsafeMutablePointer(to: &info) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { host_statistics(mach_host_self(), HOST_CPU_LOAD_INFO, $0, &n) } }
+        if r == KERN_SUCCESS {
+            let busy = UInt64(info.cpu_ticks.0) + UInt64(info.cpu_ticks.1) + UInt64(info.cpu_ticks.3), idle = UInt64(info.cpu_ticks.2)
+            if let l = last, busy + idle > l.0 + l.1 { cpu = Int(Double(busy - l.0) * 100 / Double((busy + idle) - (l.0 + l.1))) }
+            last = (busy, idle)
+        }
+        var vm = vm_statistics64(); var vn = mach_msg_type_number_t(MemoryLayout<vm_statistics64>.size / MemoryLayout<integer_t>.size)
+        let vr = withUnsafeMutablePointer(to: &vm) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(vn)) { host_statistics64(mach_host_self(), HOST_VM_INFO64, $0, &vn) } }
+        if vr == KERN_SUCCESS {
+            let page = Double(vm_kernel_page_size), total = Double(ProcessInfo.processInfo.physicalMemory)
+            let used = (Double(vm.active_count) + Double(vm.wire_count) + Double(vm.compressor_page_count)) * page
+            ram = Int(used / total * 100)
+        }
+        if let v = try? URL(fileURLWithPath: "/").resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey]),
+           let t = v.volumeTotalCapacity, let a = v.volumeAvailableCapacityForImportantUsage, t > 0 { disk = Int((Double(t) - Double(a)) / Double(t) * 100) }
+    }
+}
+
+/// Griff unten rechts: Widget größer/kleiner ziehen.
+struct ResizeGrip: NSViewRepresentable {
+    let id: String
+    func makeNSView(context: Context) -> GripView { let v = GripView(); v.id = id; return v }
+    func updateNSView(_ v: GripView, context: Context) { v.id = id }
+    final class GripView: NSView {
+        var id = ""
+        private var start: NSPoint = .zero, startFrame: NSRect = .zero
+        override var mouseDownCanMoveWindow: Bool { false }
+        override func resetCursorRects() { addCursorRect(bounds, cursor: .crosshair) }
+        override func draw(_ r: NSRect) {
+            let p = NSBezierPath(); p.lineWidth = 1.4; p.lineCapStyle = .round
+            p.move(to: NSPoint(x: 3, y: 2)); p.line(to: NSPoint(x: bounds.width - 2, y: bounds.height - 3))
+            p.move(to: NSPoint(x: bounds.width * 0.55, y: 2)); p.line(to: NSPoint(x: bounds.width - 2, y: bounds.height * 0.45))
+            NSColor(white: 0.5, alpha: 0.7).setStroke(); p.stroke()
+        }
+        override func mouseDown(with e: NSEvent) { start = NSEvent.mouseLocation; startFrame = window?.frame ?? .zero }
+        override func mouseDragged(with e: NSEvent) {
+            guard let w = window else { return }
+            let p = NSEvent.mouseLocation
+            let nw = max(110, (startFrame.width + p.x - start.x).rounded()), nh = max(70, (startFrame.height - (p.y - start.y)).rounded())
+            w.setFrame(NSRect(x: startFrame.minX, y: startFrame.maxY - nh, width: nw, height: nh), display: true)
+        }
+        override func mouseUp(with e: NSEvent) { if let p = window as? NSPanel { DesktopModel.shared.resized(id, p) } }
+    }
+}
+
 struct MonthGrid: View {
-    let k: Double; let ink: Color; let sub: Color
+    let k: Double; let ink: Color; let sub: Color; let hi: Color
     var body: some View {
         let cal = Calendar(identifier: .gregorian)
         let today = Date()
@@ -339,15 +615,15 @@ struct MonthGrid: View {
         let offset = (cal.component(.weekday, from: first) + 5) % 7
         let cur = cal.component(.day, from: today)
         VStack(alignment: .leading, spacing: 4 * k) {
-            Text(today, format: .dateTime.month(.wide).locale(Locale(identifier: "de_DE"))).textCase(.uppercase).font(.system(size: 12 * k, weight: .bold)).foregroundStyle(.red)
+            Text(today, format: .dateTime.month(.wide).locale(Locale(identifier: "de_DE"))).textCase(.uppercase).font(.system(size: 12 * k, weight: .bold)).foregroundStyle(hi)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 3 * k) {
                 ForEach(["M", "D", "M", "D", "F", "S", "S"].indices, id: \.self) { i in Text(["M", "D", "M", "D", "F", "S", "S"][i]).font(.system(size: 9 * k, weight: .semibold)).foregroundStyle(sub) }
                 ForEach(0..<offset, id: \.self) { _ in Text("") }
                 ForEach(1...days, id: \.self) { d in
                     Text("\(d)").font(.system(size: 10 * k, weight: d == cur ? .bold : .regular))
-                        .foregroundStyle(d == cur ? .white : ink)
+                        .foregroundStyle(d == cur ? (hi == .white ? .black : .white) : ink)
                         .frame(width: 18 * k, height: 18 * k)
-                        .background(d == cur ? Circle().fill(Color.red) : nil)
+                        .background(d == cur ? Circle().fill(hi) : nil)
                 }
             }
         }
@@ -355,14 +631,20 @@ struct MonthGrid: View {
 }
 
 struct WidgetBackground: ViewModifier {
-    let style: Int
+    let style: Int; let color: Color; let radius: Double
     func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         switch style {
-        case 1: content.background(.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        case 2: content
+        case 1:
+            if #available(macOS 26.0, *) { content.glassEffect(.regular.tint(.white.opacity(0.35)), in: .rect(cornerRadius: radius)).clipShape(shape) }
+            else { content.background(.thinMaterial, in: shape).environment(\.colorScheme, .light).clipShape(shape) }
+        case 2: content.background(.white.opacity(0.95), in: shape).clipShape(shape)
+        case 3: content.background(LinearGradient(colors: [color.opacity(0.95), color.opacity(0.65)], startPoint: .topLeading, endPoint: .bottomTrailing), in: shape).clipShape(shape)
+        case 4: content.background(.black.opacity(0.3), in: shape).overlay(shape.strokeBorder(color, lineWidth: 2)).clipShape(shape)
+        case 5: content
         default:
-            if #available(macOS 26.0, *) { content.glassEffect(.regular, in: .rect(cornerRadius: 24)) }
-            else { content.background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous)) }
+            if #available(macOS 26.0, *) { content.glassEffect(.regular, in: .rect(cornerRadius: radius)).clipShape(shape) }
+            else { content.background(.ultraThinMaterial, in: shape).clipShape(shape) }
         }
     }
 }
@@ -400,16 +682,15 @@ struct DesktopView: View {
     @ObservedObject var m = DesktopModel.shared
     @State private var city = ""
     @State private var lookName = ""
-    let types = [("clock", "clock", "Uhr"), ("weather", "cloud.sun", "Wetter"), ("battery", "battery.75percent", "Akku"), ("month", "calendar", "Kalender"), ("note", "note.text", "Notiz")]
 
     var body: some View {
         ScrollView {
             VStack(spacing: 12) {
                 Section2(title: "Widget hinzufügen") {
-                    HStack(spacing: 6) {
-                        ForEach(types, id: \.0) { t in
-                            Button { m.add(t.0) } label: {
-                                VStack(spacing: 3) { Image(systemName: t.1).font(.title3); Text(t.2).font(.caption2) }.frame(maxWidth: .infinity, minHeight: 46)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 6), spacing: 4) {
+                        ForEach(WidgetTypes.available, id: \.id) { t in
+                            Button { m.add(t.id) } label: {
+                                VStack(spacing: 3) { Image(systemName: t.symbol).font(.title3); Text(t.name).font(.caption2).lineLimit(1).minimumScaleFactor(0.7) }.frame(maxWidth: .infinity, minHeight: 46)
                             }.buttonStyle(.plain)
                         }
                     }.padding(6)
