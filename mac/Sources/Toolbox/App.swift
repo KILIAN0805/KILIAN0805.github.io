@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if AppConfig.has(.sync) { SyncModel.shared.start() }
         if AppConfig.has(.tasks) { TasksModel.shared.start() }
         if AppConfig.has(.lag) { LagModel.shared.start() }
-        if AppConfig.has(.links) { Hotkey.shared.register() }
+        if AppConfig.has(.links) || AppConfig.has(.audio) { Hotkey.shared.register() }
         if AppConfig.has(.desktop) { DesktopModel.shared.start() }
         // Beim ersten Start automatisch mit dem Mac starten
         if !UserDefaults.standard.bool(forKey: "didFirstRun") {

@@ -246,6 +246,12 @@ final class AudioModel: ObservableObject {
         CA.setMuted(id, !CA.muted(id)); micMuted = CA.muted(id)
     }
 
+    /// ⌃⌥M: Mikro stumm/an mit kurzer Einblendung
+    func toggleMicWithHUD() {
+        toggleMic()
+        HUD.show(symbol: micMuted ? "mic.slash.fill" : "mic.fill", text: micMuted ? "Mikro aus" : "Mikro an")
+    }
+
     func move(_ uid: String, output: Bool, by delta: Int) {
         var list = output ? prioOut : prioIn
         guard let i = list.firstIndex(where: { $0.uid == uid }) else { return }

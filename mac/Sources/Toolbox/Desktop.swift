@@ -22,8 +22,8 @@ struct DeskConfig: Codable, Equatable {
     var dockOn = false
     var dockPos = 0
     var dock: [DockItem] = []
-    var city = "Gröbenzell"
-    var lat = 48.195, lon = 11.37
+    var city = "Maisach"
+    var lat = 48.2167, lon = 11.2667
 }
 
 enum Hex {
@@ -357,6 +357,15 @@ struct DockBar: View {
         .padding(10)
         .modifier(PanelBackground(radius: 22))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onDrop(of: [.fileURL], isTargeted: nil) { providers in
+            for pr in providers {
+                _ = pr.loadObject(ofClass: URL.self) { url, _ in
+                    guard let url else { return }
+                    DispatchQueue.main.async { m.cfg.dock.append(DockItem(name: url.deletingPathExtension().lastPathComponent, path: url.path)); m.applyDock() }
+                }
+            }
+            return true
+        }
     }
 }
 

@@ -1,5 +1,8 @@
 import SwiftUI
 import AppKit
+import CoreWLAN
+import CoreLocation
+import CryptoKit
 
 struct SyncPair: Codable, Identifiable, Hashable {
     var id = UUID()
@@ -53,10 +56,25 @@ final class SyncModel: ObservableObject {
         return items.first { $0.hasPrefix("OneDrive") }.map { base + "/" + $0 }
     }
 
+    // ---------- Nur im Heim-WLAN (macOS verrät den WLAN-Namen nur mit Standortfreigabe)
+    @AppStorage("syncOnlyHome") var onlyHome = false
+    @AppStorage("syncHomeWifis") var homeWifis = ""
+    private let loc = CLLocationManager()
+    var ssid: String? { CWWiFiClient.shared().interface()?.ssid() }
+    var homeList: [String] { homeWifis.split(separator: "\n").map(String.init) }
+    func rememberWifi() {
+        loc.requestWhenInUseAuthorization()
+        guard let s = ssid else { return }
+        if !homeList.contains(s) { homeWifis = (homeList + [s]).joined(separator: "\n") }
+        objectWillChange.send()
+    }
+    var atHome: Bool { !onlyHome || homeList.isEmpty || (ssid.map { homeList.contains($0) } ?? false) }
+
     func runAll() { for p in pairs { run(p) } }
 
     func run(_ p: SyncPair) {
         guard !busy.contains(p.id) else { return }
+        if !atHome { status[p.id] = "Pausiert (nicht Zuhause)"; return }
         busy.insert(p.id); status[p.id] = "Prüfe…"
         queue.async {
             let msg = SyncEngine(pair: p) { s in DispatchQueue.main.async { self.status[p.id] = s } }.run()
@@ -109,7 +127,8 @@ struct SyncEngine {
         return out
     }
 
-    func copy(_ rel: String, from: String, to: String) throws {
+    @discardableResult
+    func copy(_ rel: String, from: String, to: String) throws -> Int64 {
         let src = URL(fileURLWithPath: from).appendingPathComponent(rel)
         let dst = URL(fileURLWithPath: to).appendingPathComponent(rel)
         try fm.createDirectory(at: dst.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -119,6 +138,7 @@ struct SyncEngine {
             try? fm.setAttributes([.modificationDate: d], ofItemAtPath: tmp.path)
         }
         if fm.fileExists(atPath: dst.path) { _ = try fm.replaceItemAt(dst, withItemAt: tmp) } else { try fm.moveItem(at: tmp, to: dst) }
+        return Int64((try? src.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0)
     }
 
     func toTrash(_ rel: String, in root: String) {
@@ -146,9 +166,17 @@ struct SyncEngine {
         var copied = 0, deleted = 0, conflicts = 0, failed = 0
         let keys = Set(L.keys).union(R.keys).union(S.keys).sorted()
         var n = 0
+        var bytes: Int64 = 0
+        let t0 = Date(); var lastReport = Date.distantPast
         for k in keys {
             n += 1
-            if n % 50 == 0 { progress("\(n)/\(keys.count)") }
+            if Date().timeIntervalSince(lastReport) > 0.5 {
+                lastReport = Date()
+                let secs = Date().timeIntervalSince(t0)
+                let speed = secs > 1.5 && bytes > 0 ? String(format: " · %.1f MB/s", Double(bytes) / secs / 1_048_576) : ""
+                progress("\(n)/\(keys.count)\(speed)")
+            }
+            let before = copied
             let l = L[k], r = R[k], s = S[k]
             do {
                 switch (l, r) {
@@ -172,6 +200,7 @@ struct SyncEngine {
                 default: break
                 }
             } catch { failed += 1 }
+            if copied > before, let sz = (L[k] ?? R[k])?.size { bytes += sz }
         }
         // neuen Stand merken
         if let L2 = scan(pair.left), let R2 = scan(pair.right) {
@@ -219,8 +248,16 @@ struct SyncView: View {
                     }
                 }
             }
+            VStack(spacing: 4) {
+                Toggle(m.homeList.isEmpty ? "Nur im Heim-WLAN" : "Nur im WLAN " + m.homeList.joined(separator: ", "), isOn: Binding(get: { m.onlyHome }, set: { m.onlyHome = $0; if $0 && m.homeList.isEmpty { m.rememberWifi() } }))
+                    .toggleStyle(.switch)
+                if m.onlyHome, let s = m.ssid, !m.homeList.contains(s) {
+                    Button("„\(s)“ als Zuhause merken") { m.rememberWifi() }.buttonStyle(.link).font(.caption)
+                }
+            }.controlSize(.small)
             HStack(spacing: 8) {
                 GlassButton(title: "Auftrag", symbol: "plus") { m.addPair() }
+                GlassButton(title: "Doppelte", symbol: "doc.on.doc") { DupWindow.open() }
                 GlassButton(title: "Alle syncen", symbol: "arrow.triangle.2.circlepath", prominent: true) { m.runAll() }.disabled(m.pairs.isEmpty)
             }
             Picker("Automatisch alle", selection: $m.interval) {

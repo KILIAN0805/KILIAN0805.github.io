@@ -2,7 +2,7 @@
 # Baut die Toolbox und alle Einzel-Apps für macOS aus einem Swift-Paket.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-2.9.0}"
+VERSION="${VERSION:-2.9.4}"
 # Neuestes Xcode nehmen (für das macOS-27-SDK)
 echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true
 NEWEST="$(ls -d /Applications/Xcode_27*.app /Applications/Xcode-27*.app /Applications/Xcode-beta.app 2>/dev/null | sort -V | tail -1 || true)"
@@ -34,6 +34,8 @@ make_app () {
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 <key>K0805Modules</key><string>$MODULES</string>
+<key>NSLocationUsageDescription</key><string>Nur um den WLAN-Namen zu lesen (Sync nur im Heim-WLAN).</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Nur um den WLAN-Namen zu lesen (Sync nur im Heim-WLAN).</string>
 </dict></plist>
 PLIST
   codesign --force --deep --sign - "$APP"

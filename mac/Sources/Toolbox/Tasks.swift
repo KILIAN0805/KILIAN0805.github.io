@@ -207,7 +207,7 @@ final class TasksModel: ObservableObject {
         } catch { return "Keine Verbindung" }
     }
 
-    func signOut() { refresh = ""; uid = ""; idToken = ""; signedIn = false; tasks = [:] }
+    func signOut() { refresh = ""; uid = ""; idToken = ""; signedIn = false; tasks = [:]; events = []; AppleCal.shared.user = ""; AppleCal.shared.pass = "" }
 
     func token() async -> String? {
         if !idToken.isEmpty && Date() < tokenUntil { return idToken }
@@ -239,6 +239,36 @@ final class TasksModel: ObservableObject {
         }
     }
     private var cals2: [String] = []
+    private var lastCalSync = Date.distantPast
+
+    func put(_ sub: String, _ value: Any) async {
+        guard let t = await token(), let url = URL(string: "\(root)/\(sub).json?auth=\(t)") else { return }
+        var req = URLRequest(url: url); req.httpMethod = "PUT"
+        req.httpBody = try? JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed])
+        _ = try? await URLSession.shared.data(for: req)
+    }
+
+    /// Apple-ID und App-Passwort gehören zum Konto (dieselben wie unter Windows).
+    @MainActor private func pullApple(_ t: String) async {
+        guard let url = URL(string: "\(root)/apple.json?auth=\(t)"), let (d, _) = try? await URLSession.shared.data(from: url),
+              let o = (try? JSONSerialization.jsonObject(with: d, options: [.fragmentsAllowed])) as? [String: Any],
+              let u = o["user"] as? String, let p = o["pass"] as? String, !u.isEmpty, !p.isEmpty else { return }
+        let a = AppleCal.shared
+        if a.user != u { lastCalSync = .distantPast }
+        a.user = u; a.pass = p; a.calName = o["name"] as? String ?? "Aufgaben"
+    }
+
+    @MainActor func connectApple(user: String, pass: String) async -> String? {
+        let a = AppleCal.shared
+        a.user = user; a.pass = pass
+        lastCalSync = .distantPast
+        if let ev = await a.sync(tasks: Array(tasks.values), only: cals2) {
+            await put("apple", ["user": user, "pass": pass, "name": a.calName])
+            await put("events", ["upd": Date().timeIntervalSince1970 * 1000, "list": ev])
+            pull(); return nil
+        }
+        return a.status
+    }
 
     private func pullEvents(_ t: String) async {
         if let url = URL(string: "\(root)/events.json?auth=\(t)"), let (data, _) = try? await URLSession.shared.data(from: url),
@@ -267,7 +297,15 @@ final class TasksModel: ObservableObject {
                 var out: [String: TaskItem] = [:]
                 if let d = obj as? [String: Any] { for (k, v) in d { if let vd = v as? [String: Any] { out[k] = TaskItem(id: k, dict: vd) } } }
                 tasks = out; status = ""
+                await pullApple(t)
                 await pullEvents(t)
+                if AppleCal.shared.ready, Date().timeIntervalSince(lastCalSync) > 300 {
+                    lastCalSync = Date()
+                    if let ev = await AppleCal.shared.sync(tasks: Array(tasks.values), only: cals2) {
+                        events = ev.map { CalEvent(uid: $0["uid"] as? String ?? "", title: $0["title"] as? String ?? "", cal: $0["cal"] as? String ?? "", color: $0["color"] as? String ?? "#007AFF", start: $0["start"] as? String ?? "", end: $0["end"] as? String ?? "", allDay: $0["allday"] as? Bool ?? false, rec: $0["rec"] as? Bool ?? false) }
+                        await put("events", ["upd": Date().timeIntervalSince1970 * 1000, "list": ev])
+                    }
+                }
             } catch { status = "Offline" }
         }
     }
@@ -366,6 +404,26 @@ struct TasksView: View {
         }
     }
 
+    func connectAppleDialog() {
+        let a = NSAlert()
+        a.messageText = "Apple Kalender verbinden"
+        a.informativeText = "Apple-ID und ein App-spezifisches Passwort (account.apple.com → Anmelden und Sicherheit). Gilt dann für dein Konto auf allen Geräten."
+        let v = NSStackView(frame: NSRect(x: 0, y: 0, width: 280, height: 56)); v.orientation = .vertical; v.spacing = 6
+        let u = NSTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24)); u.placeholderString = "Apple-ID"; u.stringValue = AppleCal.shared.user
+        let p = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24)); p.placeholderString = "App-Passwort"
+        v.addArrangedSubview(u); v.addArrangedSubview(p)
+        a.accessoryView = v
+        a.addButton(withTitle: "Verbinden"); a.addButton(withTitle: "Abbrechen")
+        NSApp.activate(ignoringOtherApps: true)
+        guard a.runModal() == .alertFirstButtonReturn else { return }
+        let user = u.stringValue.trimmingCharacters(in: .whitespaces), pass = p.stringValue.trimmingCharacters(in: .whitespaces)
+        Task { @MainActor in
+            if let e = await m.connectApple(user: user, pass: pass) {
+                let x = NSAlert(); x.messageText = "Hat nicht geklappt"; x.informativeText = e; x.runModal()
+            }
+        }
+    }
+
     var list: some View {
         VStack(spacing: 10) {
             HStack(spacing: 8) {
@@ -415,6 +473,7 @@ struct TasksView: View {
                 Spacer()
                 Menu {
                     Button("Aktualisieren") { m.pull() }
+                    Button(AppleCal.shared.ready ? "Apple Kalender: \(AppleCal.shared.user)" : "Apple Kalender verbinden…") { connectAppleDialog() }
                     Button("Im Browser öffnen") { Site.open(Site.home + "aufgaben/") }
                     Divider()
                     Button("Abmelden (\(m.email))") { m.signOut() }
