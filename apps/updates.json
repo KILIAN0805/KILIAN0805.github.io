@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.7",
+    "version": "3.1.0.8",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "8cdd60fc48d673a3ad345dab6b8b0261ef461657c80184f02a18087e44594238",
-    "notes": "Widgets bleiben bei „Desktop anzeigen“ vorne, auch nach der Animation"
+    "sha256": "77925bfe05ad68aceeeceddf53dace4cf394acbd0742ddfbf1e5bf8280f346eb",
+    "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
   },
   "Startseite": {
-    "version": "3.1.0.7",
+    "version": "3.1.0.8",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "3f291b9e6926e514d2d725a044aa25daa32ab0908d236c6fe7add2f5309f3f5d",
+    "sha256": "25254b0e4be365b9f56921224e0f7d5f0d818f24eff1375793c5b39efc8f2b90",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "CloudSync": {
-    "version": "3.1.0.7",
+    "version": "3.1.0.8",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "7ee92a4f0f9aadd3fa3d580d5d2022687cdce0001d5b6291e20804b7c6edb3df",
+    "sha256": "018024391eb0770886a035aa721d206925d4afc849624e899f8e1173237c1f1a",
     "notes": "Status auch für das Sync-Widget der Desktop-App"
   },
   "AudioPrio": {
-    "version": "3.1.0.7",
+    "version": "3.1.0.8",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "43531f17cb1e00b78f61c08e880859ef35a498a32d4afd8a0eebea57c4a3c30f",
+    "sha256": "0ec09f4e69a037c05378fb3e4511d1413527f402988586a642b42187d898416d",
     "notes": "Schließt jetzt beim Klick daneben"
   },
   "Aufgaben": {
-    "version": "3.1.0.7",
+    "version": "3.1.0.8",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "10a9b40d1434d3742afb9fc7953cedb18fc54cf92c69275dae1cf48a96c05c0a",
-    "notes": "Widgets bleiben bei „Desktop anzeigen“ vorne, auch nach der Animation"
+    "sha256": "175d4e208ea3e32ef0cc0f102d54d9cd6a2985e1bfe1d1ceaf695f9f71fddd05",
+    "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
   },
   "LagMonitor": {
-    "version": "3.1.0.7",
+    "version": "3.1.0.8",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "f49067f62cf916293bdbc3fa9bb1633b2c1fb98ed7808945b1b9ec49d819a3e7",
+    "sha256": "3bf5d2e4568d9e90f29c3cbd48887ddd9e341cdffbb8cd89116a6761b834287a",
     "notes": "Lags nach Ort: erkennt den WLAN-Sender und zeigt, wo es laggt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.7",
-    "sha256": "7a39f2e027ad0d57d980ba044af1d60d0d6931737f17a490c8c99a1a452807f3",
-    "notes": "Widgets bleiben bei „Desktop anzeigen“ vorne, auch nach der Animation"
+    "version": "3.1.0.8",
+    "sha256": "894daf1bcb844fd6d1c82120bf3610f29dab835a91945381361d35175196d14a",
+    "notes": "„Desktop anzeigen“ neu gebaut: alle Widgets bleiben sichtbar und gehen danach wieder nach hinten"
   }
 }
