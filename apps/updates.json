@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.5",
+    "version": "2.9.6",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "2767a0d3d98555ef5e37110dd9de9dcb762fad179a1bde2426a75b636223c6aa",
-    "notes": "Abmelden funktioniert wieder, gesperrte Knöpfe sind ausgegraut"
+    "sha256": "b6887a66b48df2ec1ada7f2de54a5ca605b6ab2b534e0ba82b93d06bcfb8727b",
+    "notes": "iCloud-Erinnerungen in Aufgaben (kommen über den Mac), abhaken geht überall"
   },
   "Startseite": {
-    "version": "2.9.5",
+    "version": "2.9.6",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "98f31ae05b89b0cc5ab86318257568bcd88f89eb48bb8e4bb51ee295ebd7187e",
-    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
+    "sha256": "ac7d382040104b840b00ce0fc53b37654fe7e9af68c8312c5f025aedfecf3a0b",
+    "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "2.9.5",
+    "version": "2.9.6",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "5520d945579db8accb839f78385abf04aa159b0f5a047b50211fbeed412691cd",
-    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
+    "sha256": "0e356cd658231e3457ef3e8c6c14c759333808b244678ca80637bbb77e397ae2",
+    "notes": "Kleine Verbesserungen"
   },
   "AudioPrio": {
-    "version": "2.9.5",
+    "version": "2.9.6",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "c90f6078853d9fd270e3f4256f6a13df136bfa419d8df1e34bfd16ca7645926a",
-    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
+    "sha256": "aa8d599a99dd2c5c0c054729e4325dea3cb54da1d637ab8e7ae07bdaf99d6df6",
+    "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "2.9.5",
+    "version": "2.9.6",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "40f629dfa8c51a94216ef743b67ec68320fa984a196250d1761932f63398ac7c",
-    "notes": "Abmelden funktioniert wieder, gesperrte Knöpfe sind ausgegraut"
+    "sha256": "4d17664a9ce431146aa34faeec9ff8ec4f5b7cd900bf0e7fa167c284fd5366ef",
+    "notes": "iCloud-Erinnerungen in Aufgaben (kommen über den Mac), abhaken geht überall"
   },
   "LagMonitor": {
-    "version": "2.9.5",
+    "version": "2.9.6",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "a1707cbf20e020e11dacf4a22e415dca716bf6468f33eb8111dc6efef2f63b5f",
-    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
+    "sha256": "c3e311cbd6af900071761dcacbc7e3bb3c02ac2a74c0fd7d597f10d5b98fa6e8",
+    "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.5",
-    "sha256": "c757050bd93b21374f1a09a8e1c0b80d3068a9b5423e4c1542c4f1bce90cb347",
-    "notes": "Gesperrte Knöpfe sind jetzt ausgegraut"
+    "version": "2.9.6",
+    "sha256": "406c1e47b21742490e192247b2c0813268b66fdd10e578cb781d00cde3d11127",
+    "notes": "Kleine Verbesserungen"
   }
 }
