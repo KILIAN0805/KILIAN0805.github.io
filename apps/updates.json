@@ -20,7 +20,7 @@
   "Startseite": {
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
     "version": "2.5.0",
-    "sha256": "bcaaf9c757d1e59ab720a78ffac27627613189cd9645639caf9bf0eb329970e5",
-    "notes": "Wie eine normale angeheftete App, kein Autostart mehr"
+    "sha256": "f8971cd44644a74c54ba39bd49ffb38415c6d43590d73cdb0130af99f9aa5b61",
+    "notes": "Tray-App wie die anderen: Klick öffnet die Startseite, Rechtsklick zeigt alle Seiten"
   }
 }
