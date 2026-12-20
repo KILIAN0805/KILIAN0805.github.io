@@ -1,38 +1,38 @@
 {
   "Toolbox": {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "54905aa0372ce4a2695d4a37700cd6a04492e2a0f3aeced1061cb4899a739a59",
-    "notes": "Einzel-Apps mit einem Klick entfernen; Menü bleibt offen beim Einblenden der Aufgaben-Liste"
+    "sha256": "39f09ce1a0170ee9fea5cf639f208af2afb55b5bd030d6ec1b72460e61110d31",
+    "notes": "Aufgaben im Apple Kalender (iCloud), pro Aufgabe ein- und ausschaltbar"
   },
   "Startseite": {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "55e4b3d53b1b42878d6cfc624d277bb571e8bdbebcf5f9057f43f0f8bc8719dd",
+    "sha256": "701549ca48451b1fbbd5d8640e531c2cea2eb9caef77201bf2e6024d374143c3",
     "notes": "Suchleiste mit Strg+Alt+S"
   },
   "CloudSync": {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "b58b9ebc390f55ae5eec46b83a0b1d6686c148b68e6eece3333d24201825809e",
+    "sha256": "1ef61d787aebd3e60782ded66f0e5d093e1bbcf85a73271a96d1fb40928e0d3a",
     "notes": "Fortschritt mit MB/s und Restzeit, nur im Heim-WLAN syncen, doppelte Dateien finden"
   },
   "AudioPrio": {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "8aa97b22fd73464b5510d8ed3edfbdd1a5399e4eb28d4c98be1c45e843b4db13",
+    "sha256": "067b51f075be312ad75ca2d04d8db4a4648e4d59893007a16bceec1051ed2425",
     "notes": "Ausgabe pro App, Mikro-Hotkey mit Anzeige, Lautstärke per Mausrad aufs Symbol, Geräte umbenennen"
   },
   "Aufgaben": {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "c0d54c39bd1b8922dbbbf449f9801cf463a78ff00c5e988bab0eaf48bf4951a0",
-    "notes": "Desktop-Liste einblenden holt sie nicht mehr nach vorne; dazu Schnelleingabe, mehrere Listen, Kalender-Export"
+    "sha256": "8c4f5847fe8fbd282b7ac1190f69ba76454168d2e9a95ac17b619924dd708067",
+    "notes": "Aufgaben mit Datum im Apple Kalender (iCloud), pro Aufgabe ein- und ausschaltbar"
   },
   "LagMonitor": {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "8654b4ef61628dfc0191e0b6d5331d86b41b59d84e4551a66f9b09ea465ae813",
+    "sha256": "709f972473138c6594fe05ce416008456661a594056776abcb3492630ad330cc",
     "notes": "Neu: Ping, Verlauf und Lag-Protokoll"
   }
 }

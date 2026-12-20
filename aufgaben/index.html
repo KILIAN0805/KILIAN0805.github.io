@@ -68,7 +68,7 @@ h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
 </style>
 <form class="qadd" id="qAdd" hidden autocomplete="off"><input id="qIn" enterkeyhint="done" placeholder="Schnell: Bio lernen Freitag 15 Uhr #Schule !" aria-label="Schnell hinzufügen"><small id="qPrev"></small></form>
 <main id="main"></main>
-<div class="foot"><a class="ver" href="https://kilian0805.github.io">v2.7.2</a></div>
+<div class="foot"><a class="ver" href="https://kilian0805.github.io">v2.8</a></div>
 </div>
 <button class="fab" id="fab" aria-label="Neue Aufgabe" hidden>+</button>
 
@@ -152,6 +152,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
     <label class="f">Erinnerung<div class="seg" id="eRem"></div></label>
     <label class="f">Wiederholen<select class="in" id="eRep"><option value="0">Nie</option><option value="1">Täglich</option><option value="2">Wöchentlich</option><option value="3">Monatlich</option><option value="4">Jährlich</option></select></label>
     <label class="star"><input type="checkbox" id="eStar"> Wichtig ★</label>
+    <label class="star"><input type="checkbox" id="eCal"> Im Kalender anzeigen</label>
     <div class="subs" id="eSubs"></div>
     <button type="button" class="chip" id="eAddSub" style="justify-self:start">+ Unteraufgabe</button>
     <label class="f">Notiz<textarea class="in ta" id="eNote" rows="3"></textarea></label>
@@ -235,7 +236,7 @@ function openSheet(id){
   $('eFach').value=t?.fach||'';$('eText').value=t?.text||'';
   $('eDue').value=t?(t.due||''):'';
   colTouched=!!t;dots(t?Math.min(NCOL-1,t.art|0):0);
-  $('eRep').value=String(t?.rep|0);$('eStar').checked=!!t?.star;$('eNote').value=t?.note||'';
+  $('eRep').value=String(t?.rep|0);$('eStar').checked=!!t?.star;$('eCal').checked=t?t.cal!==false:true;$('eNote').value=t?.note||'';
   let rm=t?(t.remind?(t.remind===remindAt(t.due,1)?1:t.remind===remindAt(t.due,2)?2:3):0):1;
   seg($('eRem'),['Keine','Vorabend','Morgens',...(rm===3?['Eigene']:[])],rm);
   edSubs=(Array.isArray(t?.subs)?t.subs:[]).map(s=>({t:s.t||'',d:!!s.d}));renderSubs();
@@ -250,7 +251,7 @@ $('fTask').onsubmit=e=>{
   const fach=$('eFach').value.trim(),text=$('eText').value.trim();
   if(!fach&&!text){$('eText').focus();return}
   const old=edId?tasks[edId]:null,due=$('eDue').value||'',rm=segVal($('eRem'));
-  const t={fach,text,due,art:edCol,remind:rm===3?old.remind:remindAt(due,rm),done:old?.done||false,subs:edSubs.filter(s=>s.t.trim()),upd:0,del:false,star:$('eStar').checked,rep:+$('eRep').value,note:$('eNote').value.trim()};
+  const t={fach,text,due,art:edCol,remind:rm===3?old.remind:remindAt(due,rm),done:old?.done||false,subs:edSubs.filter(s=>s.t.trim()),upd:0,del:false,star:$('eStar').checked,cal:$('eCal').checked,rep:+$('eRep').value,note:$('eNote').value.trim()};
   if(fach){const m=ls.get('aufg-catcol',{});m[fach]=edCol;ls.set('aufg-catcol',m)}
   write(edId||newId(),t);closeSheet();
 };
@@ -293,7 +294,7 @@ $('qAdd').onsubmit=e=>{
   const due=r.due?ymd(r.due):'';let remind=0;
   if(r.time&&r.due){const d=new Date(r.due);d.setHours(r.time[0],r.time[1],0,0);remind=d.getTime()}else if(due)remind=remindAt(due,1);
   if(remind&&remind<Date.now())remind=0;
-  write(newId(),{fach:r.cat,text:r.text,due,art:colorFor(r.cat),remind,done:false,subs:[],upd:0,del:false,star:r.star,rep:r.rep,note:''});
+  write(newId(),{fach:r.cat,text:r.text,due,art:colorFor(r.cat),remind,done:false,subs:[],upd:0,del:false,star:r.star,cal:true,rep:r.rep,note:''});
   $('qIn').value='';$('qPrev').textContent='';
 };
 
