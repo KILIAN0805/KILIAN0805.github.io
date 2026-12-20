@@ -23,9 +23,9 @@ Target dependency graph (2 targets)
 0%: Discovering version info for clang
 0%: Discovering version info for swiftc
 0%: Discovering version info for ld
-Build description signature: 07a05f15952410824e65f763890a7a05
+Build description signature: ee1ae397954008ff07c2a7e15dfaec22
 
-Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/XCBuildData/07a05f15952410824e65f763890a7a05.xcbuilddata
+Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/XCBuildData/ee1ae397954008ff07c2a7e15dfaec22.xcbuilddata
 
 0%: Create build directory $(TARGET_BUILD_DIR)
 0%: Create build directory $(OBJROOT)
@@ -35,8 +35,8 @@ Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.githu
 0%: Create build directory $(OBJROOT)/ExplicitPrecompiledModules
 0%: Create build directory $(TARGET_BUILD_DIR)/Release/PackageFrameworks
 0%: Create build directory $(OBJROOT)/EagerLinkingTBDs/Release
-0%: Write Toolbox.DependencyStaticMetadataFileList
 0%: Write Toolbox.DependencyMetadataFileList
+0%: Write Toolbox.DependencyStaticMetadataFileList
 0%: Write Toolbox_const_extract_protocols.json (x86_64)
 0%: Write Toolbox.SwiftFileList (x86_64)
 0%: Write Toolbox.LinkFileList (x86_64)
@@ -50,169 +50,169 @@ Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.githu
 53%: Compile Toolbox (x86_64)
 53%: Compiling Clang module _Builtin_stdbool
 53%: Compiling Clang module _Builtin_stddef
-53%: Compiling Clang module SwiftShims
-18%: Compiling Clang module _Builtin_stddef
-18%: Compiling Clang module _Builtin_stdbool
-18%: Compiling Clang module _Builtin_stdarg
-18%: Compiling Clang module _Builtin_stdarg
-14%: Compiling Clang module DeveloperToolsSupport
-14%: Compiling Clang module _AvailabilityInternal
-14%: Compiling Clang module _Builtin_float
-14%: Compiling Clang module ptrcheck
-14%: Compiling Clang module _Builtin_float
-14%: Compiling Clang module ptrcheck
-17%: Compiling Clang module _SwiftConcurrencyShims
-17%: Compiling Clang module _DarwinFoundation1
-17%: Compiling Clang module ptrauth
-17%: Compiling Clang module _SwiftConcurrencyShims
-17%: Compiling Clang module _AvailabilityInternal
-17%: Compiling Clang module SwiftShims
-21%: Compiling Clang module _DarwinFoundation2
-21%: Compiling Clang module _Builtin_limits
-21%: Compiling Clang module DeveloperToolsSupport
-21%: Compiling Clang module ptrauth
-23%: Compiling Clang module _DarwinFoundation1
-23%: Compiling Clang module _Builtin_stdint
-23%: Compiling Clang module _Builtin_tgmath
-23%: Compiling Clang module sys_types
-23%: Compiling Clang module OpenGL
-23%: Compiling Clang module libDER
-26%: Compiling Clang module _Builtin_intrinsics
-26%: Compiling Clang module _DarwinFoundation3
-26%: Compiling Clang module _DarwinFoundation2
-28%: Compiling Clang module _Builtin_stdatomic
-28%: Compiling Clang module _Builtin_inttypes
-28%: Compiling Clang module _Builtin_limits
-29%: Compiling Clang module _Builtin_tgmath
-29%: Compiling Clang module simd
-29%: Compiling Clang module _Builtin_stdint
-29%: Compiling Clang module Darwin
-29%: Compiling Clang module sys_types
-32%: Compiling Clang module libDER
-32%: Compiling Clang module OpenGL
-33%: Compiling Clang module _DarwinFoundation3
-34%: Compiling Clang module _Builtin_stdatomic
-34%: Compiling Clang module MachO
-34%: Compiling Clang module _Builtin_intrinsics
-34%: Compiling Clang module libkern
-34%: Compiling Clang module CUPS
-36%: Compiling Clang module Spatial
-36%: Compiling Clang module ObjectiveC
-37%: Compiling Clang module _Builtin_inttypes
-37%: Compiling Clang module os_object
+53%: Compiling Clang module ptrcheck
+53%: Compiling Clang module ptrcheck
+13%: Compiling Clang module _Builtin_float
+13%: Compiling Clang module _Builtin_stddef
+13%: Compiling Clang module DeveloperToolsSupport
+13%: Compiling Clang module _Builtin_stdbool
+13%: Compiling Clang module _AvailabilityInternal
+13%: Compiling Clang module _Builtin_stdarg
+16%: Compiling Clang module SwiftShims
+16%: Compiling Clang module DeveloperToolsSupport
+16%: Compiling Clang module SwiftShims
+16%: Compiling Clang module _AvailabilityInternal
+16%: Compiling Clang module ptrauth
+16%: Compiling Clang module _Builtin_float
+19%: Compiling Clang module _Builtin_stdarg
+19%: Compiling Clang module _SwiftConcurrencyShims
+19%: Compiling Clang module _DarwinFoundation1
+19%: Compiling Clang module _SwiftConcurrencyShims
+19%: Compiling Clang module ptrauth
+19%: Compiling Clang module _DarwinFoundation1
+22%: Compile Toolbox (arm64)
+22%: Compiling Clang module _DarwinFoundation2
+22%: Compiling Clang module _Builtin_limits
+24%: Compiling Clang module _Builtin_limits
+24%: Compiling Clang module _DarwinFoundation2
+24%: Compiling Clang module _Builtin_tgmath
+24%: Compiling Clang module _Builtin_stdint
+24%: Compiling Clang module sys_types
+27%: Compiling Clang module sys_types
+27%: Compiling Clang module _Builtin_tgmath
+27%: Compiling Clang module _Builtin_stdint
+27%: Compiling Clang module _Builtin_intrinsics
+27%: Compiling Clang module _DarwinFoundation3
+27%: Compiling Clang module OpenGL
+30%: Compiling Clang module _Builtin_stdatomic
+30%: Compiling Clang module _Builtin_inttypes
+31%: Compiling Clang module libDER
+31%: Compiling Clang module OpenGL
+31%: Compiling Clang module Darwin
+33%: Compiling Clang module simd
+33%: Compiling Clang module _Builtin_stdatomic
+34%: Compiling Clang module _DarwinFoundation3
+34%: Compiling Clang module libDER
+35%: Compiling Clang module _Builtin_intrinsics
+35%: Compiling Clang module _Builtin_inttypes
+36%: Compiling Clang module CUPS
+36%: Compiling Clang module MachO
+37%: Compiling Clang module Darwin
+37%: Compiling Clang module libkern
+37%: Compiling Clang module ObjectiveC
 39%: Compiling Clang module launch
-39%: Compiling Clang module Darwin
-39%: Compiling Clang module os_workgroup
-39%: Compile Toolbox (arm64)
-41%: Compiling Clang module simd
-41%: Compiling Clang module Dispatch
-42%: Compiling Clang module CoreFoundation
-42%: Compiling Clang module XPC
-43%: Compiling Clang module CoreAudioTypes
+39%: Compiling Clang module os_object
+39%: Compiling Clang module Spatial
+40%: Compiling Clang module simd
+40%: Compiling Clang module os_workgroup
+41%: Compiling Clang module libkern
+41%: Compiling Clang module CUPS
+42%: Compiling Clang module Dispatch
+42%: Compiling Clang module MachO
 43%: Compiling Clang module launch
-43%: Compiling Clang module CFNetwork
-44%: Compiling Clang module CUPS
-44%: Compiling Clang module os
-44%: Compiling Clang module Spatial
-44%: Compiling Clang module Security
-47%: Compiling Clang module ColorSync
-47%: Compiling Clang module MachO
+43%: Compiling Clang module XPC
+43%: Compiling Clang module CoreFoundation
+45%: Compiling Clang module ObjectiveC
+45%: Compiling Clang module Spatial
+45%: Compiling Clang module os
+47%: Compiling Clang module os_object
+47%: Compiling Clang module Security
+48%: Compiling Clang module ColorSync
+48%: Compiling Clang module CFNetwork
+48%: Compiling Clang module os_workgroup
 48%: Compiling Clang module IOKit
-48%: Compiling Clang module libkern
-48%: Compiling Clang module ObjectiveC
-50%: Compiling Clang module os_object
-50%: Compiling Clang module os_workgroup
 50%: Compiling Clang module Dispatch
-51%: Compiling Clang module CoreGraphics
-51%: Compiling Clang module DiskArbitration
-51%: Compiling Clang module CoreFoundation
+50%: Compiling Clang module CoreAudioTypes
 51%: Compiling Clang module XPC
-51%: Compiling Clang module CoreServices
-54%: Compiling Clang module CoreText
-54%: Compiling Clang module CFNetwork
-54%: Compiling Clang module os
-54%: Compiling Clang module IOKit
-56%: Compiling Clang module Security
-56%: Compiling Clang module ColorSync
-57%: Compiling Clang module CoreAudioTypes
-57%: Compiling Clang module ImageIO
-58%: Compiling Clang module Foundation
-58%: Compiling Clang module CoreGraphics
-58%: Compiling Clang module DiskArbitration
-60%: Compiling Clang module CoreServices
-60%: Compiling Clang module CoreText
-60%: Compiling Clang module ImageIO
+51%: Compiling Clang module CoreFoundation
+52%: Compiling Clang module os
+53%: Compiling Clang module CoreGraphics
+53%: Compiling Clang module DiskArbitration
+53%: Compiling Clang module Security
+53%: Compiling Clang module CoreAudioTypes
+55%: Compiling Clang module CoreServices
+55%: Compiling Clang module IOKit
+55%: Compiling Clang module CoreText
+56%: Compiling Clang module ImageIO
+57%: Compiling Clang module CFNetwork
+57%: Compiling Clang module CoreGraphics
+57%: Compiling Clang module Foundation
+57%: Compiling Clang module DiskArbitration
+59%: Compiling Clang module ColorSync
+59%: Compiling Clang module ImageIO
+59%: Compiling Clang module CoreText
+61%: Compiling Clang module CoreServices
+62%: Compiling Clang module IOSurface
+62%: Compiling Clang module CoreMIDI
 62%: Compiling Clang module OSLog
-62%: Compiling Clang module _LocationEssentials
-62%: Compiling Clang module LocalAuthentication
-62%: Compiling Clang module Foundation
-62%: Compiling Clang module CoreTransferable
-62%: Compiling Clang module CoreLocation
-64%: Compiling Clang module CoreAudio
-64%: Compiling Clang module UniformTypeIdentifiers
-64%: Compiling Clang module ServiceManagement
-66%: Compiling Clang module DataDetection
-66%: Compiling Clang module ApplicationServices
-66%: Compiling Clang module CoreWLAN
-68%: Compiling Clang module IOSurface
-68%: Compiling Clang module CoreData
-68%: Compiling Clang module CoreMIDI
-69%: Compiling Clang module CoreWLAN
-69%: Compiling Clang module _LocationEssentials
-69%: Compiling Clang module CoreTransferable
-69%: Compiling Clang module Metal
-72%: Compiling Clang module OSLog
-72%: Compiling Clang module Symbols
-72%: Compiling Clang module Accessibility
-72%: Compiling Clang module CoreAudio
-72%: Compiling Clang module IOSurface
-74%: Compiling Clang module UniformTypeIdentifiers
-74%: Compiling Clang module CoreMIDI
-74%: Compiling Clang module CoreVideo
-74%: Compiling Clang module DataDetection
-74%: Compiling Clang module Metal
-77%: Compiling Clang module CoreData
+63%: Compiling Clang module Accessibility
+63%: Compiling Clang module CoreAudio
+63%: Compiling Clang module UniformTypeIdentifiers
+64%: Compiling Clang module Symbols
+64%: Compiling Clang module Metal
+64%: Compiling Clang module CoreData
+66%: Compiling Clang module LocalAuthentication
+66%: Compiling Clang module _LocationEssentials
+67%: Compiling Clang module DataDetection
+67%: Compiling Clang module ServiceManagement
+68%: Compiling Clang module CoreWLAN
+68%: Compiling Clang module ApplicationServices
+68%: Compiling Clang module CoreLocation
+70%: Compiling Clang module Foundation
+70%: Compiling Clang module CoreTransferable
+71%: Compiling Clang module EventKit
+71%: Compiling Clang module CoreVideo
+71%: Compiling Clang module Carbon
+73%: Compiling Clang module QuartzCore
+73%: Compiling Clang module CoreImage
+74%: Compiling Clang module SwiftUICore
+74%: Compiling Clang module AudioToolbox
+74%: Compiling Clang module OSLog
+75%: Compiling Clang module CoreMIDI
+75%: Compiling Clang module ServiceManagement
+75%: Compiling Clang module Symbols
+77%: Compiling Clang module IOSurface
 77%: Compiling Clang module ApplicationServices
-77%: Compiling Clang module QuartzCore
-79%: Compiling Clang module ServiceManagement
-79%: Compiling Clang module Carbon
-79%: Compiling Clang module CoreVideo
-80%: Compiling Clang module CoreLocation
-80%: Compiling Clang module SwiftUICore
-80%: Compiling Clang module EventKit
-80%: Compiling Clang module QuartzCore
-82%: Compiling Clang module LocalAuthentication
-82%: Compiling Clang module AudioToolbox
-82%: Compiling Clang module Carbon
-82%: Compiling Clang module Accessibility
-84%: Compiling Clang module SwiftUICore
+77%: Compiling Clang module Accessibility
+77%: Compiling Clang module CoreWLAN
+79%: Compiling Clang module Metal
+79%: Compiling Clang module CoreAudio
+80%: Compiling Clang module CoreTransferable
+80%: Compiling Clang module Carbon
+81%: Compiling Clang module DataDetection
+81%: Compiling Clang module AppKit
+81%: Compiling Clang module _LocationEssentials
+83%: Compiling Clang module CoreVideo
+83%: Compiling Clang module CoreLocation
+84%: Compiling Clang module AudioToolbox
 84%: Compiling Clang module CoreImage
-84%: Compiling Clang module Symbols
-86%: Compiling Clang module CoreImage
-86%: Compiling Clang module AudioToolbox
-86%: Compiling Clang module EventKit
-86%: Compiling Clang module AppKit
-88%: Compiling Clang module AppKit
-89%: Compiling Clang module SwiftUI
+85%: Compiling Clang module EventKit
+86%: Compiling Clang module QuartzCore
+86%: Compiling Clang module CoreData
+86%: Compiling Clang module UniformTypeIdentifiers
+87%: Compiling Clang module SwiftUICore
+87%: Compiling Clang module AppKit
+87%: Compiling Clang module LocalAuthentication
 89%: Compiling Clang module SwiftUI
 90%: Compiling App.swift, AppleCal.swift, Audio.swift, Desktop.swift, Duplicates.swift, HUD.swift, HideButton.swift, Lag.swift, Links.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, Tasks.swift, Updater.swift
-90%: Compiling App.swift, AppleCal.swift, Audio.swift, Desktop.swift, Duplicates.swift, HUD.swift, HideButton.swift, Lag.swift, Links.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, Tasks.swift, Updater.swift
-90%: Compile 15 Swift source files (x86_64)
 90%: Compile 15 Swift source files (arm64)
+90%: Compiling Clang module SwiftUI
+91%: Compiling App.swift, AppleCal.swift, Audio.swift, Desktop.swift, Duplicates.swift, HUD.swift, HideButton.swift, Lag.swift, Links.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, Tasks.swift, Updater.swift
+91%: Compile 15 Swift source files (x86_64)
 91%: Discovering Swift tasks after 'Compiling App.swift, AppleCal.swift, Audio.swift, Desktop.swift, Duplicates.swift, HUD.swift, HideButton.swift, Lag.swift, Links.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, Tasks.swift, Updater.swift'
-91%: Unblock downstream dependents of Toolbox (x86_64)
-91%: Link Toolbox (x86_64)
-91%: Copy Toolbox.swiftmodule (x86_64)
-91%: Copy Toolbox.swiftdoc (x86_64)
-91%: Copy Toolbox.abi.json (x86_64)
-94%: Copy Toolbox.swiftsourceinfo (x86_64)
-94%: Discovering Swift tasks after 'Compiling App.swift, AppleCal.swift, Audio.swift, Desktop.swift, Duplicates.swift, HUD.swift, HideButton.swift, Lag.swift, Links.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, Tasks.swift, Updater.swift'
-94%: Unblock downstream dependents of Toolbox (arm64)
-94%: Link Toolbox (arm64)
-94%: Copy Toolbox.swiftmodule (arm64)
-94%: Copy Toolbox.swiftdoc (arm64)
-94%: Copy Toolbox.abi.json (arm64)
-94%: Copy Toolbox.swiftsourceinfo (arm64)
+91%: Unblock downstream dependents of Toolbox (arm64)
+91%: Link Toolbox (arm64)
+91%: Copy Toolbox.swiftmodule (arm64)
+91%: Copy Toolbox.swiftdoc (arm64)
+93%: Copy Toolbox.abi.json (arm64)
+93%: Copy Toolbox.swiftsourceinfo (arm64)
+95%: Discovering Swift tasks after 'Compiling App.swift, AppleCal.swift, Audio.swift, Desktop.swift, Duplicates.swift, HUD.swift, HideButton.swift, Lag.swift, Links.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, Tasks.swift, Updater.swift'
+95%: Unblock downstream dependents of Toolbox (x86_64)
+95%: Copy Toolbox.swiftmodule (x86_64)
+95%: Copy Toolbox.swiftdoc (x86_64)
+95%: Link Toolbox (x86_64)
+95%: Copy Toolbox.abi.json (x86_64)
+97%: Copy Toolbox.swiftsourceinfo (x86_64)
 98%: Create universal binary Toolbox
 98%: Generate Toolbox.dSYM for Toolbox
 99%: Register execution policy exception for Toolbox
@@ -225,30 +225,30 @@ build/AudioPrio.app: replacing existing signature
 build/Aufgaben.app: replacing existing signature
 build/LagMonitor.app: replacing existing signature
 build/Desktop.app: replacing existing signature
-{"version": "2.10.2", "apps": {
-"AudioPrio": {"url": "https://kilian0805.github.io/apps/mac/AudioPrio-Mac.zip", "sha256": "cbb20d66d341f99cb34111457e31b4d1ce2b2d14424750a8bdb4ed346f5f12f8"}
+{"version": "3.0.0", "apps": {
+"AudioPrio": {"url": "https://kilian0805.github.io/apps/mac/AudioPrio-Mac.zip", "sha256": "1bee870d306b8b6494e77c51ef8de25104f6c517e58a28427b4108eee2896299"}
 ,
-"Aufgaben": {"url": "https://kilian0805.github.io/apps/mac/Aufgaben-Mac.zip", "sha256": "92b2298a191e92d0657ebbb262912bfe149edb03084ffc83868d9547ff66c468"}
+"Aufgaben": {"url": "https://kilian0805.github.io/apps/mac/Aufgaben-Mac.zip", "sha256": "45a3ba8a9fc3dc85a19a42a326456d50f8d2efe70178bd6f1821d41af56166e2"}
 ,
-"CloudSync": {"url": "https://kilian0805.github.io/apps/mac/CloudSync-Mac.zip", "sha256": "059a816b60d504d58383bbe147c859da8b77df6ead08bd8e6c1b61246c113bbf"}
+"CloudSync": {"url": "https://kilian0805.github.io/apps/mac/CloudSync-Mac.zip", "sha256": "af9a7b0417bc0736b8d6cab91b5fa359561121f3dde0cfbda32011122a0d14ec"}
 ,
-"Desktop": {"url": "https://kilian0805.github.io/apps/mac/Desktop-Mac.zip", "sha256": "09d89aebfd95739066cd8464b7ef21ec5bafafe57a94bf4c5b7cd560dea69377"}
+"Desktop": {"url": "https://kilian0805.github.io/apps/mac/Desktop-Mac.zip", "sha256": "1ce82ffe149ada0bf48bb4cad2db227d3f70d2f101a812ec040c341fe3999b7e"}
 ,
-"LagMonitor": {"url": "https://kilian0805.github.io/apps/mac/LagMonitor-Mac.zip", "sha256": "eb12b9ae622c61525708dccf1731e54fed6fb5a6b49a57fe249280057b93ded4"}
+"LagMonitor": {"url": "https://kilian0805.github.io/apps/mac/LagMonitor-Mac.zip", "sha256": "3da9c750aac50fdb235637662e8fe0d8536d1d20de92446a34d3aa33bd937be1"}
 ,
-"Startseite": {"url": "https://kilian0805.github.io/apps/mac/Startseite-Mac.zip", "sha256": "772c472498930f74b195456ba37e1ecf8d74f99a76b5f7fcbffe48601da6cb12"}
+"Startseite": {"url": "https://kilian0805.github.io/apps/mac/Startseite-Mac.zip", "sha256": "c5a007e620c412705a43fd89897b058755b30c6de4f6c53748dcc80c4425392b"}
 ,
-"Toolbox": {"url": "https://kilian0805.github.io/apps/mac/Toolbox-Mac.zip", "sha256": "d0e93f539e9c9e82069f79bba88a47c15855bfa67e2ab4ad25e24494f3c660e1"}
+"Toolbox": {"url": "https://kilian0805.github.io/apps/mac/Toolbox-Mac.zip", "sha256": "7638f26809784869fcf4ab7cbff3f129ef2b64db2eb79cfc18337c5b8c90a112"}
 }}
 total 22136
-drwxr-xr-x  10 runner  staff      320 Dec 20 17:53 .
-drwxr-xr-x  12 runner  staff      384 Dec 20 17:53 ..
--rw-r--r--   1 runner  staff  1617073 Dec 20 17:53 AudioPrio-Mac.zip
--rw-r--r--   1 runner  staff  1619194 Dec 20 17:53 Aufgaben-Mac.zip
--rw-r--r--   1 runner  staff  1629317 Dec 20 17:53 CloudSync-Mac.zip
--rw-r--r--   1 runner  staff  1615734 Dec 20 17:53 Desktop-Mac.zip
--rw-r--r--   1 runner  staff  1620603 Dec 20 17:53 LagMonitor-Mac.zip
--rw-r--r--   1 runner  staff     1147 Dec 20 17:53 mac-updates.json
--rw-r--r--   1 runner  staff  1598399 Dec 20 17:53 Startseite-Mac.zip
--rw-r--r--   1 runner  staff  1615758 Dec 20 17:53 Toolbox-Mac.zip
-OK Sun Dec 20 17:53:37 UTC 2026
+drwxr-xr-x  10 runner  staff      320 Dec 20 17:57 .
+drwxr-xr-x  12 runner  staff      384 Dec 20 17:57 ..
+-rw-r--r--   1 runner  staff  1617070 Dec 20 17:57 AudioPrio-Mac.zip
+-rw-r--r--   1 runner  staff  1619193 Dec 20 17:57 Aufgaben-Mac.zip
+-rw-r--r--   1 runner  staff  1629311 Dec 20 17:57 CloudSync-Mac.zip
+-rw-r--r--   1 runner  staff  1615731 Dec 20 17:57 Desktop-Mac.zip
+-rw-r--r--   1 runner  staff  1620601 Dec 20 17:57 LagMonitor-Mac.zip
+-rw-r--r--   1 runner  staff     1146 Dec 20 17:57 mac-updates.json
+-rw-r--r--   1 runner  staff  1598394 Dec 20 17:57 Startseite-Mac.zip
+-rw-r--r--   1 runner  staff  1615757 Dec 20 17:57 Toolbox-Mac.zip
+OK Sun Dec 20 17:57:32 UTC 2026
