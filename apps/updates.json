@@ -1,38 +1,38 @@
 {
   "Toolbox": {
-    "version": "2.8.2",
+    "version": "2.9.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a1a1cedde81d4159ade38ea0df80a0d200a0c8c292e26eaafa813e8c35b34c48",
-    "notes": "Apple-Design für die Aufgaben-Liste, Design direkt im Aufgaben-Tab wählbar"
+    "sha256": "591397b3c4b757ba1eddbb60a91930b91d68c4f960456538e553f910e5a09626",
+    "notes": "Apple-Design (Design im Menü umschaltbar), eigene Symbole pro Teil unten, Geräte-Details mit Akku"
   },
   "Startseite": {
-    "version": "2.8.2",
+    "version": "2.9.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "1fa36df17750f65401bca596741d9c33e25ddc66722a982cc01a9c607e9ba7aa",
-    "notes": "Installation robuster: Download darf danach weg"
+    "sha256": "f6df18d534c2ac94a9badb9cae628c162859ef818e6a6e9f510726a045cefa74",
+    "notes": "Apple-Design (umschaltbar)"
   },
   "CloudSync": {
-    "version": "2.8.2",
+    "version": "2.9.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "92284b6f8d4e47715e6058ae6e32efdcb2ae7f83e8136bdaa73c000665d3ffa0",
-    "notes": "Installation robuster: Download darf danach weg"
+    "sha256": "7e6a71b4832a8ebfeaa65ac9e24b74011a726eb259096d61eee3049834013a1f",
+    "notes": "Apple-Design (umschaltbar)"
   },
   "AudioPrio": {
-    "version": "2.8.2",
+    "version": "2.9.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "464a371f02818465d650b1af5154aef5b3e641d8ea72298578dfbef279799774",
-    "notes": "Installation robuster: Download darf danach weg"
+    "sha256": "aaf4aa3b7f16e35e7179066326c85787c29e70e7fbf6c14cf97fcfbaff31e786",
+    "notes": "Apple-Design; Rechtsklick auf ein Gerät → „Details & Akku…“"
   },
   "Aufgaben": {
-    "version": "2.8.2",
+    "version": "2.9.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "6cac2975be91684d9cec0c0ccc7ada7ecb441961efa0692957efab8d0bed1c72",
-    "notes": "Neues Apple-Design für die Liste"
+    "sha256": "413c9493871c19ab51fb6a804e14cd7ad9efb92e6098b662f351811d9a733f32",
+    "notes": "Apple-Design (umschaltbar)"
   },
   "LagMonitor": {
-    "version": "2.8.2",
+    "version": "2.9.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "6c198801a0426e514bc205650d7445b33debb0cb0960fae327b7a31b6105301f",
-    "notes": "Installation robuster: Download darf danach weg"
+    "sha256": "dcae57a4d1c55a7e185baedbdae2e8c6af345159b5d424fb88be45c8e518d714",
+    "notes": "Apple-Design (umschaltbar)"
   }
 }
