@@ -1,38 +1,38 @@
 {
   "Toolbox": {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "3bfee718621ae731e5ee8bb0af21f828eac048dedfa6fbf279a112f5fe3f5340",
-    "notes": "Neu: alle fünf Apps in einem Symbol, mit Tabs"
+    "sha256": "d8b1f321d979d48481f70db17faaf50b9c80d924028f2c43e78ce210bbecce8b",
+    "notes": "Menü bleibt offen, wenn du die Aufgaben-Liste einblendest"
   },
   "Startseite": {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "2f4ec82338b85f3456a91ace15f97406d484e86247e3a91349dfa8e9eaf63329",
+    "sha256": "fb585e45287254d865603538aa88023edf777a19f554cb142a7de2b94b796c8c",
     "notes": "Suchleiste mit Strg+Alt+S"
   },
   "CloudSync": {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "95daee8ed065f9d0f1a6510e0fb5ebca511f6d8a3e8682519f3eadbdcdf8f330",
+    "sha256": "18694016d19507a1861e35e938b67d060b7dc3e74ad569dbb987132cd7825df3",
     "notes": "Fortschritt mit MB/s und Restzeit, nur im Heim-WLAN syncen, doppelte Dateien finden"
   },
   "AudioPrio": {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "84957eade153d51470952aba7732c764b6df1c4d10cb467f987b0332a3e6a360",
+    "sha256": "6be24a6cc1220c878d25f500884a6e60a0c16ca1e94eb6cfaabf9617cb3c7548",
     "notes": "Ausgabe pro App, Mikro-Hotkey mit Anzeige, Lautstärke per Mausrad aufs Symbol, Geräte umbenennen"
   },
   "Aufgaben": {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "8b87d24b5f42d1727b00979d66bede2cbf34612002d724372a986494814098bf",
-    "notes": "Schnelleingabe (Strg+Alt+A), mehrere Listen, Kalender-Export"
+    "sha256": "7a87f44b8394de84ee845d618376a27d6c0f63290494f93aefcc37819335007d",
+    "notes": "Desktop-Liste einblenden holt sie nicht mehr nach vorne; dazu Schnelleingabe, mehrere Listen, Kalender-Export"
   },
   "LagMonitor": {
-    "version": "2.7.0",
+    "version": "2.7.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "c068652bfa24ed31c892b605da7994ebf4152281e2588be3f7d9c9cb8228d903",
+    "sha256": "ccf48ae0ebf36a6fe372ce80f3186b2ff9cef3e5fea3a088cac8a6ec702d8172",
     "notes": "Neu: Ping, Verlauf und Lag-Protokoll"
   }
 }
