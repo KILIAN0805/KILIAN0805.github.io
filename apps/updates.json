@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.0.0.3",
+    "version": "3.0.0.4",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "3d5217f8894559f65edcec38b206a6d04677133d340e1d675920644ec6300ca4",
-    "notes": "Dateien auch nur auf dem PC oder als Verknüpfung anhängen"
+    "sha256": "a730d7eaac0155f8018adce7851b2549d35163a31bfcf85e181f1c67067ff208",
+    "notes": "Desktop-Widgets neu, Toolbox-Widget, Aufgaben-Listen einstellbar"
   },
   "Startseite": {
-    "version": "3.0.0.3",
+    "version": "3.0.0.4",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "7347ab5a864d6aaee1fa064e343cedb3fcaa010aabfb445962ece26b2b4665dc",
+    "sha256": "9cd5d2a10f8de4c00a38173c287cf3a4e4254937c7d787135429e6d988ed68dd",
     "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "3.0.0.3",
+    "version": "3.0.0.4",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "daf6a956e1d51ae9b9db914e70d6477cf7bef35f3f1f308a8debcf1cfe4105c5",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "bebb8226054a40fbcc74d59ef04185005e1d177b58b7369a19588a6b909e8cff",
+    "notes": "Klarere Fortschrittsanzeige"
   },
   "AudioPrio": {
-    "version": "3.0.0.3",
+    "version": "3.0.0.4",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "170461b5a479f4de671475b2d1c991321e08fe81aae84ad041ffe522213ab8fa",
+    "sha256": "55d2650808c000fa482c19a9c69b8cbf458a6b492cbf136f7d86b6a031567873",
     "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "3.0.0.3",
+    "version": "3.0.0.4",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "38bcec9e35e85cac9de8c853163542c063788a9fe37d375f6f5dd924b1e51327",
-    "notes": "Dateien auch nur auf dem PC oder als Verknüpfung anhängen"
+    "sha256": "1078e592cf66bb61c3b05cadeff6b54146617776d51584e2369cb95736b7a04d",
+    "notes": "Listen einstellbar: Inhalt, Kategorien, Zeitraum"
   },
   "LagMonitor": {
-    "version": "3.0.0.3",
+    "version": "3.0.0.4",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "7bb29f4c8b7169e3458623de97409fb50959047d2f9bb31e3d1052dd7505c79f",
+    "sha256": "af643312b84e60290664b0565db8987f54cb91b888595e8a5f200ff959059d3f",
     "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.0.0.3",
-    "sha256": "7ecfa4ee1538e9017c667e2c9c36cf7a4ccbfb8376a4420c4ce4f36fece439b4",
-    "notes": "Kleine Verbesserungen"
+    "version": "3.0.0.4",
+    "sha256": "9a4c2a69cd08d4a7c35f7b5024fed2478d2b89c896f23720c3dd60567b726fa4",
+    "notes": "Widgets frei skalierbar, 6 Looks, Farben, Schriften, 7 neue Widgets"
   }
 }
