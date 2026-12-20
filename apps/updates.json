@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.1.0.0",
+    "version": "3.1.0.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "8790817dfc412329e7e91654265c8adff3de11723db6ad162f525cfd2f33aa84",
-    "notes": "Version 3.1: Widgets für jede App, smartes Kopfhörer-Widget, Aussehen-Fenster, Widgets bleiben hinter Fenstern"
+    "sha256": "848362b23cdd04786da8ba2befaeee233a1fa23ba59dc11514afde09cded89e1",
+    "notes": "Version 3.1: dein Desktop-Design hängt jetzt am Konto – auf neuen PCs automatisch da"
   },
   "Startseite": {
-    "version": "3.1.0.0",
+    "version": "3.1.0.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "ec9cfaf6301a549580a85b647ce771b51db926dc7f260892884d17b2e6af9945",
+    "sha256": "8ddc605b90ac1ebfc5d17e9f628d66724c79a1d84e45f386a791cdfff162e794",
     "notes": "Version 3.1"
   },
   "CloudSync": {
-    "version": "3.1.0.0",
+    "version": "3.1.0.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "3141442a9afafab874a8b0c57415be8e8d43c9ba4b75591093f1db6faaafa54d",
+    "sha256": "fa3cfd74cfaf1398939f7126c91065708d0748c0687d820d0fab072616406f16",
     "notes": "Version 3.1"
   },
   "AudioPrio": {
-    "version": "3.1.0.0",
+    "version": "3.1.0.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "4ebade7f733271669a8be4b29d59d0d3745664bd758e3a22b7db579c4024c099",
+    "sha256": "7744cd2f7c59c212f8632821c15f9a74f8dd50cbbd29bbf9b74b8b65ea0ba3fd",
     "notes": "Version 3.1"
   },
   "Aufgaben": {
-    "version": "3.1.0.0",
+    "version": "3.1.0.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "46ff73c04ad4316c6fa9efc095bf4b6ec73f8529dc39acfa2ec17193acedbfa8",
+    "sha256": "6ec87249cf647acbcce4917420c5f846ea7d3f8419a203e952816b7611a11212",
     "notes": "Version 3.1: Ausblende-Knopf blendet auch die Listen aus"
   },
   "LagMonitor": {
-    "version": "3.1.0.0",
+    "version": "3.1.0.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "afac64444d5868e59d3b374ad064e8e90d6f3822f1a667a209ac5f431ec22d19",
+    "sha256": "a5e8dd204cd0268ca1fa123ce454a9018c442647c8a90d0618515d392ac9e0b2",
     "notes": "Version 3.1"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.1.0.0",
-    "sha256": "5a389f2706aebf2710144b3ce63754531401906221e2336d4fa4e85464d05506",
-    "notes": "Version 3.1: Widgets ordnen sich beim Ziehen neu an, Aussehen-Fenster mit Vorschau, Knopf verblasst"
+    "version": "3.1.0.1",
+    "sha256": "0c043b0b933a6d091d0ef4400bb045ff32a590a6c99c4141bf4b9122e28e2010",
+    "notes": "Version 3.1: dein Desktop-Design hängt jetzt am Konto – auf neuen PCs automatisch da"
   }
 }

@@ -129,14 +129,41 @@ final class DesktopModel: ObservableObject {
     private var lastSlot = -1
     static let presets: [(String, String, String)] = [("Sonnenuntergang", "#FF7E5F", "#7B2FF7"), ("Ozean", "#2193B0", "#6DD5ED"), ("Nacht", "#0F2027", "#2C5364"), ("Pfirsich", "#FFDDE1", "#EE9CA7"), ("Wald", "#134E5E", "#71B280"), ("Tahoe", "#1D2B64", "#F8CDDA")]
 
+    static let currentLook = "Aktuell (Mac)"
+    private var fresh = false, applied = false, startSnap = "", pushedSnap: String?
+
+    /// Nur Looks vom Mac (Windows-Looks haben ein anderes Format)
+    var ownLooks: [String] { looks.filter { $0.value.contains("\"widgets\"") }.keys.sorted { ($0 == Self.currentLook ? 0 : 1, $0) < ($1 == Self.currentLook ? 0 : 1, $1) } }
+
+    /// Neuer Mac: sobald angemeldet, das zuletzt benutzte Design übernehmen; danach regelmäßig ins Konto legen.
+    @MainActor func cloudDesign() async {
+        for _ in 0..<60 where !TasksModel.shared.signedIn { try? await Task.sleep(nanoseconds: 30_000_000_000) }
+        guard TasksModel.shared.signedIn else { return }
+        await pullLooks()
+        if fresh && !applied && snapshot() == startSnap, let s = looks[Self.currentLook] { applied = true; apply(look: s) }
+        pushedSnap = looks[Self.currentLook]
+        Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in Task { @MainActor in await DesktopModel.shared.pushCurrent() } }
+    }
+
+    @MainActor func pushCurrent() async {
+        guard TasksModel.shared.signedIn else { return }
+        let s = snapshot()
+        guard s != pushedSnap else { return }
+        await pullLooks()
+        looks[Self.currentLook] = s; UserDefaults.standard.set(looks, forKey: "deskLooks")
+        await pushLooks(); pushedSnap = s
+    }
+
     func start() {
+        fresh = UserDefaults.standard.data(forKey: "deskCfg") == nil
         if let d = UserDefaults.standard.data(forKey: "deskCfg"), let c = try? JSONDecoder().decode(DeskConfig.self, from: d) { cfg = c }
         looks = UserDefaults.standard.dictionary(forKey: "deskLooks") as? [String: String] ?? [:]
         showAll()
         HideButton.shared.apply()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.tick() }
         Task { await weather() }
-        Task { await pullLooks() }
+        startSnap = snapshot()
+        Task { @MainActor in await cloudDesign() }
     }
 
     private func save() { if let d = try? JSONEncoder().encode(cfg) { UserDefaults.standard.set(d, forKey: "deskCfg") } }
@@ -306,9 +333,10 @@ final class DesktopModel: ObservableObject {
     }
     func saveLook(_ name: String) {
         let n = name.isEmpty ? "Look " + Date().formatted(date: .abbreviated, time: .shortened) : name
-        looks[n] = snapshot(); UserDefaults.standard.set(looks, forKey: "deskLooks"); Task { await pushLooks() }
+        let snap = snapshot()
+        Task { @MainActor in await pullLooks(); looks[n] = snap; UserDefaults.standard.set(looks, forKey: "deskLooks"); await pushLooks() }
     }
-    func deleteLook(_ n: String) { looks[n] = nil; UserDefaults.standard.set(looks, forKey: "deskLooks"); Task { await pushLooks() } }
+    func deleteLook(_ n: String) { Task { @MainActor in await pullLooks(); looks[n] = nil; UserDefaults.standard.set(looks, forKey: "deskLooks"); await pushLooks() } }
 
     @MainActor func pullLooks() async {
         let t = TasksModel.shared
@@ -750,7 +778,7 @@ struct DesktopView: View {
                 Section2(title: "Looks") {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack { TextField("Name", text: $lookName).textFieldStyle(.roundedBorder); Button("Speichern") { m.saveLook(lookName); lookName = "" } }
-                        ForEach(m.looks.keys.sorted(), id: \.self) { n in
+                        ForEach(m.ownLooks, id: \.self) { n in
                             HStack { Text(n); Spacer(); Button("Anwenden") { if let v = m.looks[n] { m.apply(look: v) } }.controlSize(.small)
                                 Button { m.deleteLook(n) } label: { Image(systemName: "xmark") }.buttonStyle(.borderless) }
                         }
