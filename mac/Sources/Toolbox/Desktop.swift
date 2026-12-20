@@ -41,8 +41,11 @@ enum WidgetTypes {
         ("clock", "clock", "Uhr"), ("analog", "clock.circle", "Analoguhr"), ("date", "calendar.day.timeline.left", "Datum"), ("weather", "cloud.sun", "Wetter"),
         ("month", "calendar", "Kalender"), ("countdown", "hourglass", "Countdown"), ("worldclock", "globe", "Weltzeit"), ("battery", "battery.75percent", "Akku"),
         ("system", "cpu", "System"), ("note", "note.text", "Notiz"), ("photo", "photo", "Foto"), ("toolbox", "square.grid.2x2", "Toolbox"),
+        ("audio", "speaker.wave.2", "Audio"), ("headphones", "airpodspro", "Kopfhörer (smart)"), ("sync", "arrow.triangle.2.circlepath", "Sync"),
+        ("tasks", "checklist", "Aufgaben"), ("lag", "waveform.path.ecg", "Lag"), ("links", "link", "Links"),
     ]
-    static var available: [(id: String, symbol: String, name: String)] { all.filter { $0.id != "toolbox" || AppConfig.modules.count > 1 } }
+    /// Toolbox- und Sync-Widget nur in der Toolbox (Sync darf nicht doppelt laufen)
+    static var available: [(id: String, symbol: String, name: String)] { all.filter { !["toolbox", "sync"].contains($0.id) || AppConfig.modules.count > 1 } }
     static func name(_ id: String) -> String { all.first { $0.id == id }?.name ?? id }
     static let styles = ["Glas dunkel", "Glas hell", "Hell", "Farbe", "Umriss", "Nur Text"]
     static let colors: [(String, String)] = [("Blau", "#0A84FF"), ("Lila", "#BF5AF2"), ("Pink", "#FF375F"), ("Rot", "#FF453A"), ("Orange", "#FF9F0A"), ("Gelb", "#FFD60A"), ("Grün", "#30D158"), ("Türkis", "#64D2FF"), ("Grau", "#8E8E93")]
@@ -55,6 +58,8 @@ enum WidgetTypes {
         case "analog", "date": return NSSize(width: 150, height: 150)
         case "photo": return NSSize(width: 240, height: 170)
         case "toolbox": return NSSize(width: 280, height: 210)
+        case "sync", "tasks": return NSSize(width: 260, height: 170)
+        case "links": return NSSize(width: 260, height: 140)
         case "note": return NSSize(width: 230, height: 156)
         default: return NSSize(width: 230, height: 126)
         }
@@ -74,6 +79,24 @@ struct DeskConfig: Codable, Equatable {
     var dock: [DockItem] = []
     var city = "Maisach"
     var lat = 48.2167, lon = 11.2667
+    var imageKeys: [String: String] = [:]   // Bildpfad → Ablage im Konto
+
+    init() {}
+    enum CodingKeys: String, CodingKey { case widgets, wallMode, wallImage, color1, color2, angle, timeImages, dockOn, dockPos, dock, city, lat, lon, imageKeys }
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        widgets = try c.decodeIfPresent([WidgetDef].self, forKey: .widgets) ?? []
+        wallMode = try c.decodeIfPresent(Int.self, forKey: .wallMode) ?? 0
+        wallImage = try c.decodeIfPresent(String.self, forKey: .wallImage) ?? ""
+        color1 = try c.decodeIfPresent(String.self, forKey: .color1) ?? "#1D2B64"; color2 = try c.decodeIfPresent(String.self, forKey: .color2) ?? "#F8CDDA"
+        angle = try c.decodeIfPresent(Int.self, forKey: .angle) ?? 135
+        timeImages = try c.decodeIfPresent([String].self, forKey: .timeImages) ?? ["", "", "", ""]
+        dockOn = try c.decodeIfPresent(Bool.self, forKey: .dockOn) ?? false; dockPos = try c.decodeIfPresent(Int.self, forKey: .dockPos) ?? 0
+        dock = try c.decodeIfPresent([DockItem].self, forKey: .dock) ?? []
+        city = try c.decodeIfPresent(String.self, forKey: .city) ?? "Maisach"
+        lat = try c.decodeIfPresent(Double.self, forKey: .lat) ?? 48.2167; lon = try c.decodeIfPresent(Double.self, forKey: .lon) ?? 11.2667
+        imageKeys = try c.decodeIfPresent([String: String].self, forKey: .imageKeys) ?? [:]
+    }
 }
 
 enum Hex {
@@ -108,7 +131,8 @@ final class DesktopModel: ObservableObject {
     func toggleAll() { setAllHidden(!allHidden) }
     func setAllHidden(_ h: Bool) {
         allHidden = h; UserDefaults.standard.set(h, forKey: "deskAllHidden")
-        for (_, p) in panels { if h { p.orderOut(nil) } else { p.orderFront(nil) } }
+        for w in cfg.widgets where w.type != "headphones" { if let p = panels[w.id] { if h { p.orderOut(nil) } else { p.orderFront(nil) } } }
+        smartTick()
         applyDock()
         if hideIcons { Self.finderIcons(!h) }
         // Aufgaben-Widget auf dem Schreibtisch mit aus-/einblenden
@@ -147,6 +171,7 @@ final class DesktopModel: ObservableObject {
 
     @MainActor func pushCurrent() async {
         guard TasksModel.shared.signedIn else { return }
+        var c = cfg; await ImageSync.prepare(&c); if c != cfg { cfg = c }
         let s = snapshot()
         guard s != pushedSnap else { return }
         await pullLooks()
@@ -173,6 +198,7 @@ final class DesktopModel: ObservableObject {
         let sec = Calendar.current.component(.second, from: now)
         if Calendar.current.component(.minute, from: now) % 20 == 0 && sec == 0 { Task { await weather() } }
         if sec % 3 == 0 && cfg.widgets.contains(where: { $0.type == "system" }) { SysStats.shared.update() }
+        if sec % 5 == 0 { smartTick() }
         if cfg.wallMode == 3 { let s = Self.slot(now); if s != lastSlot { lastSlot = s; applyWallpaper() } }
     }
 
@@ -207,7 +233,28 @@ final class DesktopModel: ObservableObject {
         for i in cfg.widgets.indices { cfg.widgets[i].style = src.style; cfg.widgets[i].color = src.color; cfg.widgets[i].font = src.font; cfg.widgets[i].corner = src.corner }
     }
 
+    private var extraStarted: Set<String> = []
+    /// App-Widgets brauchen ihre Daten, auch wenn diese App den Teil sonst nicht hat (einzelne Desktop-App)
+    func ensureData(_ type: String) {
+        switch type {
+        case "audio", "headphones": if !AppConfig.has(.audio) && extraStarted.insert("audio").inserted { AudioModel.shared.start() }
+        case "lag": if !AppConfig.has(.lag) && extraStarted.insert("lag").inserted { LagModel.shared.start() }
+        case "tasks": if !AppConfig.has(.tasks) && extraStarted.insert("tasks").inserted { TasksModel.shared.start() }
+        default: break
+        }
+    }
+
+    /// Kopfhörer-Widget nur zeigen, wenn Kopfhörer das Ausgabegerät sind
+    func smartTick() {
+        for w in cfg.widgets where w.type == "headphones" {
+            guard let p = panels[w.id] else { continue }
+            let show = !allHidden && (w.text2 == "immer" || ToolboxRows.headset() != nil)
+            if show && !p.isVisible { p.orderFront(nil) } else if !show && p.isVisible { p.orderOut(nil) }
+        }
+    }
+
     func show(_ w: WidgetDef) {
+        ensureData(w.type)
         let sz = size(w)
         let p = NSPanel(contentRect: NSRect(x: w.x, y: w.y, width: sz.width, height: sz.height), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = w.style != 5
@@ -219,8 +266,8 @@ final class DesktopModel: ObservableObject {
             guard let self, let i = self.cfg.widgets.firstIndex(where: { $0.id == w.id }) else { return }
             self.cfg.widgets[i].x = p.frame.origin.x; self.cfg.widgets[i].y = p.frame.origin.y
         }
-        p.orderFront(nil)
         panels[w.id] = p
+        if w.type == "headphones" { smartTick() } else if !allHidden { p.orderFront(nil) }
     }
 
     func add(_ type: String) {
@@ -328,13 +375,18 @@ final class DesktopModel: ObservableObject {
     // ---------- Looks übers Konto
     func snapshot() -> String { (try? String(data: JSONEncoder().encode(cfg), encoding: .utf8) ?? "") ?? "" }
     func apply(look s: String) {
-        guard let d = s.data(using: .utf8), let c = try? JSONDecoder().decode(DeskConfig.self, from: d) else { return }
-        cfg = c; showAll(); applyWallpaper(); Task { await weather() }
+        guard let d = s.data(using: .utf8), var c = try? JSONDecoder().decode(DeskConfig.self, from: d) else { return }
+        Task { @MainActor in
+            await ImageSync.resolve(&c)      // Bilder von einem anderen Mac holen
+            cfg = c; showAll(); applyWallpaper(); await weather()
+        }
     }
     func saveLook(_ name: String) {
         let n = name.isEmpty ? "Look " + Date().formatted(date: .abbreviated, time: .shortened) : name
-        let snap = snapshot()
-        Task { @MainActor in await pullLooks(); looks[n] = snap; UserDefaults.standard.set(looks, forKey: "deskLooks"); await pushLooks() }
+        Task { @MainActor in
+            var c = cfg; await ImageSync.prepare(&c); if c != cfg { cfg = c }
+            let snap = snapshot()
+            await pullLooks(); looks[n] = snap; UserDefaults.standard.set(looks, forKey: "deskLooks"); await pushLooks() }
     }
     func deleteLook(_ n: String) { Task { @MainActor in await pullLooks(); looks[n] = nil; UserDefaults.standard.set(looks, forKey: "deskLooks"); await pushLooks() } }
 
@@ -371,6 +423,7 @@ final class DesktopModel: ObservableObject {
 
 struct DeskWidgetView: View {
     let id: String
+    var preview = false
     @ObservedObject var m = DesktopModel.shared
     var body: some View {
         if let w = m.cfg.widgets.first(where: { $0.id == id }) {
@@ -378,150 +431,336 @@ struct DeskWidgetView: View {
                 let b = WidgetTypes.base(w.type)
                 let k = max(0.45, min(4, min(geo.size.width / b.width, geo.size.height / b.height)))
                 let light = w.style == 1 || w.style == 2
-                let ink: Color = light ? .black : .white
-                let sub: Color = light ? .black.opacity(0.55) : .white.opacity(0.75)
-                let accent = Color(nsColor: Hex.color(w.color))
-                let hi: Color = w.style == 3 ? .white : accent
+                let st = WStyle(k: k, ink: light ? .black : .white, sub: light ? .black.opacity(0.55) : .white.opacity(0.75),
+                                hi: w.style == 3 ? .white : Color(nsColor: Hex.color(w.color)), thin: w.font == 1, size: geo.size)
                 ZStack(alignment: .bottomTrailing) {
-                    VStack(alignment: .leading, spacing: 2 * k) { content(w, k, ink, sub, hi) }
-                        .padding(w.type == "photo" ? 0 : 14 * k)
+                    WidgetContent(w: w, st: st)
+                        .padding(w.type == "photo" ? 0 : max(8, min(20, 13 * k)))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                         .shadow(color: w.style == 5 ? .black.opacity(0.5) : .clear, radius: 2, y: 1)
                         .fontDesign(w.font == 2 ? .rounded : w.font == 3 ? .monospaced : .default)
-                    ResizeGrip(id: id).frame(width: 16, height: 16).padding(4)
+                    if !preview { ResizeGrip(id: id).frame(width: 16, height: 16).padding(4) }
                 }
-                .modifier(WidgetBackground(style: w.style, color: accent, radius: [6, 22, 38][max(0, min(2, w.corner))] * min(1.6, k)))
+                .modifier(WidgetBackground(style: w.style, color: Color(nsColor: Hex.color(w.color)), radius: [6, 22, 38][max(0, min(2, w.corner))] * min(1.6, k)))
             }
-            .contextMenu { menu(w) }
+            .onTapGesture(count: 2) { if !preview { AppearanceWindow.open(id) } }
+            .contextMenu { if !preview { menu(w) } }
         }
     }
 
     @ViewBuilder func menu(_ w: WidgetDef) -> some View {
         Text(WidgetTypes.name(w.type))
-        Picker("Größe", selection: Binding(get: { w.w > 0 ? -1 : w.size }, set: { v in if v >= 0 { m.setSize(id, v) } })) {
-            Text("Klein").tag(0); Text("Mittel").tag(1); Text("Groß").tag(2)
-            if w.w > 0 { Text("Frei (Ecke ziehen)").tag(-1) }
-        }
+        Button("Aussehen & Inhalt…") { AppearanceWindow.open(id) }
+        Divider()
         Picker("Look", selection: Binding(get: { w.style }, set: { v in m.update(id) { $0.style = v } })) {
             ForEach(WidgetTypes.styles.indices, id: \.self) { Text(WidgetTypes.styles[$0]).tag($0) }
         }
         Picker("Farbe", selection: Binding(get: { w.color.uppercased() }, set: { v in m.update(id) { $0.color = v } })) {
             ForEach(WidgetTypes.colors, id: \.1) { Text($0.0).tag($0.1) }
         }
-        Picker("Schrift", selection: Binding(get: { w.font }, set: { v in m.update(id) { $0.font = v } })) {
-            ForEach(WidgetTypes.fonts.indices, id: \.self) { Text(WidgetTypes.fonts[$0]).tag($0) }
-        }
-        Picker("Ecken", selection: Binding(get: { w.corner }, set: { v in m.update(id) { $0.corner = v } })) {
-            ForEach(WidgetTypes.corners.indices, id: \.self) { Text(WidgetTypes.corners[$0]).tag($0) }
-        }
         Button("Look auf alle Widgets übertragen") { m.copyLookToAll(w) }
-        Divider()
-        switch w.type {
-        case "note": Button("Text bearbeiten…") { ask("Notiz", w.text) { t in m.update(id) { $0.text = t } } }
-        case "countdown":
-            Button("Titel…") { ask("Titel", w.text) { t in m.update(id) { $0.text = t } } }
-            Button("Datum (JJJJ-MM-TT)…") { ask("Datum, z. B. 2027-03-15", w.text2) { t in m.update(id) { $0.text2 = t } } }
-        case "worldclock":
-            Picker("Stadt", selection: Binding(get: { w.text2 }, set: { v in m.update(id) { $0.text2 = v; $0.text = WidgetTypes.zones.first { $0.1 == v }?.0 ?? "" } })) {
-                ForEach(WidgetTypes.zones, id: \.1) { Text($0.0).tag($0.1) }
-            }
-        case "photo":
-            Button("Foto wählen…") { if let p = m.pickImage() { m.update(id) { $0.text2 = p } } }
-            Button("Beschriftung…") { ask("Beschriftung", w.text) { t in m.update(id) { $0.text = t } } }
-        default: EmptyView()
-        }
         Divider()
         Button("Entfernen", role: .destructive) { m.remove(id) }
     }
+}
 
-    func ask(_ title: String, _ value: String, _ done: @escaping (String) -> Void) {
-        let a = NSAlert(); a.messageText = title
-        let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: title == "Notiz" ? 80 : 24)); f.stringValue = value
-        a.accessoryView = f; a.addButton(withTitle: "OK"); a.addButton(withTitle: "Abbrechen")
-        NSApp.activate(ignoringOtherApps: true)
-        if a.runModal() == .alertFirstButtonReturn { done(f.stringValue.trimmingCharacters(in: .whitespaces)) }
+/// Größen und Farben für den Inhalt eines Widgets.
+struct WStyle {
+    let k: Double; let ink: Color; let sub: Color; let hi: Color; let thin: Bool; let size: CGSize
+    var small: Bool { size.height < 100 || size.width < 150 }
+    var wide: Bool { size.width > size.height * 2.2 }
+    var tall: Bool { size.height > size.width * 1.1 }
+    var line: Double { max(11, min(28, size.height * 0.13)) }
+}
+
+/// Text, der so groß wird, wie Platz da ist.
+struct FitText: View {
+    let text: String; var weight: Font.Weight = .semibold; var color: Color = .primary; var align: Alignment = .leading
+    var body: some View {
+        Text(text).font(.system(size: 400, weight: weight)).minimumScaleFactor(0.01).lineLimit(1).foregroundStyle(color)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: align).monospacedDigit()
     }
+}
 
-    @ViewBuilder func content(_ w: WidgetDef, _ k: Double, _ ink: Color, _ sub: Color, _ hi: Color) -> some View {
-        let de = Locale(identifier: "de_DE")
-        let light = w.font == 1
+struct WidgetContent: View {
+    let w: WidgetDef; let st: WStyle
+    @ObservedObject var m = DesktopModel.shared
+    @ObservedObject var audio = AudioModel.shared
+    @ObservedObject var tasks = TasksModel.shared
+    @ObservedObject var lag = LagModel.shared
+    @ObservedObject var sync = SyncModel.shared
+    let de = Locale(identifier: "de_DE")
+
+    func small(_ t: String, _ c: Color? = nil, bold: Bool = false, align: TextAlignment = .leading) -> some View {
+        Text(t).font(.system(size: st.line * 0.85, weight: bold ? .semibold : .regular)).foregroundStyle(c ?? st.sub).lineLimit(1).minimumScaleFactor(0.6).multilineTextAlignment(align)
+    }
+    var weight: Font.Weight { st.thin ? .light : .semibold }
+
+    var body: some View {
         switch w.type {
         case "clock":
-            Text(m.now, format: .dateTime.hour().minute().locale(de)).font(.system(size: 40 * k, weight: light ? .light : .semibold)).foregroundStyle(ink).monospacedDigit()
-            Text(m.now, format: .dateTime.weekday(.wide).day().month(.wide).locale(de)).font(.system(size: 13 * k)).foregroundStyle(sub)
-        case "analog":
-            AnalogClock(now: m.now, ink: ink, sub: sub, hi: hi).frame(maxWidth: .infinity, maxHeight: .infinity)
-        case "date":
-            VStack(spacing: 0) {
-                Text(m.now, format: .dateTime.weekday(.wide).locale(de)).textCase(.uppercase).font(.system(size: 12 * k, weight: .bold)).foregroundStyle(hi)
-                Text("\(Calendar.current.component(.day, from: m.now))").font(.system(size: 60 * k, weight: light ? .light : .bold)).foregroundStyle(ink)
-                Text(m.now, format: .dateTime.month(.wide).year().locale(de)).font(.system(size: 11 * k)).foregroundStyle(sub)
-            }.frame(maxWidth: .infinity, maxHeight: .infinity)
-        case "weather":
-            HStack(alignment: .top) {
-                Text(m.cfg.city).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
-                Spacer()
-                Image(systemName: DesktopModel.weatherSymbol(m.code)).symbolRenderingMode(.multicolor).font(.system(size: 20 * k))
+            let time = m.now.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute().locale(de))
+            if st.small { FitText(text: time, weight: weight, color: st.ink, align: .center) }
+            else if st.wide {
+                HStack(spacing: 12) {
+                    FitText(text: time, weight: weight, color: st.ink).frame(width: st.size.width * 0.52)
+                    VStack(alignment: .leading, spacing: 2) {
+                        small(m.now.formatted(.dateTime.weekday(.wide).locale(de)), st.hi, bold: true)
+                        small(m.now.formatted(.dateTime.day().month(.wide).locale(de)))
+                    }
+                }
+            } else {
+                VStack(alignment: st.tall ? .center : .leading, spacing: 2) {
+                    FitText(text: time, weight: weight, color: st.ink, align: st.tall ? .center : .leading)
+                    small(m.now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(de)), align: st.tall ? .center : .leading)
+                }
             }
-            Text(m.temp.map { "\(Int($0.rounded()))°" } ?? "–°").font(.system(size: 36 * k, weight: .light)).foregroundStyle(ink)
-            Text(DesktopModel.weatherText(m.code) + (m.tmax.map { "  H:\(Int($0.rounded()))° T:\(Int((m.tmin ?? 0).rounded()))°" } ?? "")).font(.system(size: 11 * k)).foregroundStyle(sub)
+        case "analog":
+            AnalogClock(now: m.now, ink: st.ink, sub: st.sub, hi: st.hi).frame(maxWidth: .infinity, maxHeight: .infinity)
+        case "date":
+            let day = "\(Calendar.current.component(.day, from: m.now))"
+            if st.wide {
+                HStack(spacing: 12) {
+                    FitText(text: day, weight: .bold, color: st.ink, align: .center).frame(width: st.size.height)
+                    VStack(alignment: .leading) { small(m.now.formatted(.dateTime.weekday(.wide).locale(de)).uppercased(), st.hi, bold: true); small(m.now.formatted(.dateTime.month(.wide).year().locale(de))) }
+                }
+            } else {
+                VStack(spacing: 0) {
+                    if !st.small { small(m.now.formatted(.dateTime.weekday(.wide).locale(de)).uppercased(), st.hi, bold: true) }
+                    FitText(text: day, weight: .bold, color: st.ink, align: .center)
+                    if !st.small { small(m.now.formatted(.dateTime.month(.wide).year().locale(de))) }
+                }
+            }
+        case "weather":
+            let temp = m.temp.map { "\(Int($0.rounded()))°" } ?? "–°"
+            let icon = Image(systemName: DesktopModel.weatherSymbol(m.code)).symbolRenderingMode(.multicolor).resizable().scaledToFit()
+            let detail = DesktopModel.weatherText(m.code) + (m.tmax.map { "  H:\(Int($0.rounded()))° T:\(Int((m.tmin ?? 0).rounded()))°" } ?? "")
+            if st.small { HStack { icon.frame(height: st.size.height * 0.5); FitText(text: temp, weight: .light, color: st.ink, align: .trailing) } }
+            else if st.wide {
+                HStack(spacing: 12) {
+                    icon.frame(width: st.size.height * 0.55)
+                    FitText(text: temp, weight: .light, color: st.ink).frame(width: st.size.width * 0.28)
+                    VStack(alignment: .leading, spacing: 3) { small(m.cfg.city, st.ink, bold: true); small(detail) }
+                }
+            } else if st.tall {
+                VStack(spacing: 4) { small(m.cfg.city, st.ink, bold: true); icon.frame(maxHeight: st.size.height * 0.3); FitText(text: temp, weight: .light, color: st.ink, align: .center); small(detail, align: .center) }
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack { small(m.cfg.city, st.ink, bold: true); Spacer(); icon.frame(height: st.line * 1.6) }
+                    FitText(text: temp, weight: .light, color: st.ink)
+                    small(detail)
+                }
+            }
         case "battery":
             let b = m.battery
-            Text("Akku").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
-            Text(b.map { "\($0.0) %" } ?? "Netz").font(.system(size: 32 * k, weight: .semibold)).foregroundStyle(ink)
-            ProgressView(value: Double(b?.0 ?? 100), total: 100).tint((b?.0 ?? 100) <= 20 && !(b?.1 ?? true) ? .red : .green)
+            let pct = b?.0 ?? 100
+            let col: Color = pct <= 20 && !(b?.1 ?? true) ? .red : .green
+            if st.tall || (!st.wide && !st.small && st.size.height > st.size.width * 0.8) { Ring(v: Double(pct) / 100, color: col, value: b.map { "\($0.0)%" } ?? "Netz", label: (b?.1 ?? false) ? "lädt" : "Akku", ink: st.ink, sub: st.sub) }
+            else {
+                VStack(alignment: .leading, spacing: 4) {
+                    if !st.small { small("Akku" + ((b?.1 ?? false) ? " · lädt" : ""), st.ink, bold: true) }
+                    FitText(text: b.map { "\($0.0) %" } ?? "Netz", weight: .bold, color: st.ink)
+                    ProgressView(value: Double(pct), total: 100).tint(col)
+                }
+            }
         case "month":
-            MonthGrid(k: k, ink: ink, sub: sub, hi: hi)
+            MonthGrid(k: st.k, ink: st.ink, sub: st.sub, hi: st.hi)
         case "countdown":
             let f = DateFormatter(); let _ = (f.dateFormat = "yyyy-MM-dd")
-            Text(w.text.isEmpty ? "Countdown" : w.text).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(hi)
             if let d = f.date(from: w.text2) {
                 let days = Calendar.current.dateComponents([.day], from: .today, to: d).day ?? 0
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(days == 0 ? "Heute!" : "\(abs(days))").font(.system(size: 38 * k, weight: .bold)).foregroundStyle(ink)
-                    if days != 0 { Text((abs(days) == 1 ? "Tag" : "Tage") + (days < 0 ? " her" : "")).font(.system(size: 13 * k)).foregroundStyle(sub) }
-                }
-                Text(d, format: .dateTime.weekday(.wide).day().month(.wide).year().locale(de)).font(.system(size: 11 * k)).foregroundStyle(sub)
-            } else { Text("Rechtsklick → Datum").font(.system(size: 12 * k)).foregroundStyle(sub) }
+                BigValue(st: st, title: w.text.isEmpty ? "Countdown" : w.text, value: days == 0 ? "Heute!" : "\(abs(days))",
+                         unit: days == 0 ? "" : (abs(days) == 1 ? "Tag" : "Tage") + (days < 0 ? " her" : ""), bottom: d.formatted(.dateTime.weekday(.wide).day().month(.wide).year().locale(de)))
+            } else { small("Doppelklick → Datum einstellen") }
         case "worldclock":
             let tz = TimeZone(identifier: w.text2.isEmpty ? "America/New_York" : w.text2) ?? .current
-            Text(w.text.isEmpty ? "New York" : w.text).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(hi)
-            Text(m.now.formatted(Date.FormatStyle(timeZone: tz).hour(.twoDigits(amPM: .omitted)).minute().locale(de))).font(.system(size: 38 * k, weight: light ? .light : .semibold)).foregroundStyle(ink).monospacedDigit()
             let diff = (tz.secondsFromGMT(for: m.now) - TimeZone.current.secondsFromGMT(for: m.now)) / 3600
-            Text((diff >= 0 ? "+" : "") + "\(diff) Std.").font(.system(size: 11 * k)).foregroundStyle(sub)
+            BigValue(st: st, title: w.text.isEmpty ? "New York" : w.text, value: m.now.formatted(Date.FormatStyle(timeZone: tz).hour(.twoDigits(amPM: .omitted)).minute().locale(de)), unit: "", bottom: (diff >= 0 ? "+" : "") + "\(diff) Std.")
         case "system":
-            let st = SysStats.shared
-            Text("System").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
-            ForEach([("CPU", st.cpu), ("RAM", st.ram), ("Speicher", st.disk)], id: \.0) { r in
-                HStack { Text(r.0).foregroundStyle(sub); Spacer(); Text(r.1 < 0 ? "–" : "\(r.1) %").foregroundStyle(ink) }.font(.system(size: 11 * k))
-                ProgressView(value: Double(max(0, r.1)), total: 100).tint(r.1 >= 90 ? .red : hi)
+            let s = SysStats.shared
+            let rows = [("CPU", s.cpu), ("RAM", s.ram), ("Speicher", s.disk)]
+            if st.wide || st.small {
+                HStack { ForEach(rows, id: \.0) { r in Ring(v: Double(max(0, r.1)) / 100, color: r.1 >= 90 ? .red : st.hi, value: r.1 < 0 ? "–" : "\(r.1)%", label: r.0, ink: st.ink, sub: st.sub) } }
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    small("System", st.ink, bold: true)
+                    ForEach(rows, id: \.0) { r in
+                        HStack { small(r.0); Spacer(); small(r.1 < 0 ? "–" : "\(r.1) %", st.ink) }
+                        ProgressView(value: Double(max(0, r.1)), total: 100).tint(r.1 >= 90 ? .red : st.hi)
+                    }
+                }
             }
         case "photo":
             if let img = NSImage(contentsOfFile: w.text2) {
                 ZStack(alignment: .bottomLeading) {
                     GeometryReader { g in Image(nsImage: img).resizable().scaledToFill().frame(width: g.size.width, height: g.size.height).clipped() }
                     if !w.text.isEmpty {
-                        Text(w.text).font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(.white).padding(10 * k)
+                        Text(w.text).font(.system(size: st.line, weight: .semibold)).foregroundStyle(.white).padding(10)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom))
                     }
                 }
-            } else { Text("Rechtsklick → Foto wählen").font(.system(size: 12 * k)).foregroundStyle(sub).frame(maxWidth: .infinity, maxHeight: .infinity) }
+            } else { small("Doppelklick → Foto wählen").frame(maxWidth: .infinity, maxHeight: .infinity) }
         case "toolbox":
-            Text("Toolbox").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(ink)
-            ForEach(ToolboxRows.rows(), id: \.title) { r in
-                Button { ToolboxRows.open(r.tab) } label: {
-                    HStack(spacing: 8 * k) {
-                        Image(systemName: r.symbol).foregroundStyle(r.state == 2 ? .red : r.state == 1 ? hi : .green).frame(width: 18 * k)
-                        Text(r.title).foregroundStyle(sub)
-                        Spacer()
-                        Text(r.value).foregroundStyle(ink).lineLimit(1)
-                    }.font(.system(size: 11.5 * k)).contentShape(Rectangle())
-                }.buttonStyle(.plain)
+            ListWidget(st: st, title: "Toolbox", rows: ToolboxRows.rows().map { ($0.symbol, $0.title, $0.value, $0.state, $0.tab) })
+        case "audio", "headphones":
+            audioView
+        case "sync":
+            let list = sync.pairs.map { p -> (String, String, String, Int, String) in
+                let name = URL(fileURLWithPath: p.left).lastPathComponent + " ↔ " + URL(fileURLWithPath: p.right).lastPathComponent
+                let busy = sync.busy.contains(p.id)
+                return ("circle.fill", name, busy ? "Synchronisiert…" : (sync.status[p.id] ?? (p.lastRun.map { "Zuletzt " + $0.formatted(date: .omitted, time: .shortened) } ?? "Bereit")), busy ? 1 : 0, "sync")
+            }
+            ListWidget(st: st, title: "Sync", rows: list, empty: "Keine Aufträge")
+        case "tasks":
+            let open = tasks.open
+            let due = open.filter { ($0.days ?? 1) <= 0 }.count
+            if st.small || (st.wide && st.size.height < 110) {
+                BigValue(st: st, title: "Aufgaben", value: "\(due > 0 ? due : open.count)", unit: due > 0 ? "fällig" : "offen", bottom: due > 0 ? "\(open.count) offen" : "")
+            } else {
+                ListWidget(st: st, title: "Aufgaben · \(due > 0 ? "\(due) fällig · " : "")\(open.count) offen",
+                           rows: open.prefix(12).map { ("circle", $0.title, $0.dueText, ($0.days ?? 1) < 0 ? 2 : 0, "tasks") }, empty: "Alles erledigt 🎉")
+            }
+        case "lag":
+            let last = lag.samples.last
+            let ms = last.map { $0.net < 0 ? ($0.net == -1 ? "weg" : "…") : "\($0.net) ms" } ?? "…"
+            let col: Color = (last?.net ?? 0) == -1 || (last?.net ?? 0) > 150 ? .red : (last?.net ?? 0) > 60 ? .orange : .green
+            let vals = lag.samples.suffix(30).map { $0.net < 0 ? 200 : $0.net }
+            if st.wide {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading) { small("Ping", bold: true); FitText(text: ms, weight: .bold, color: col) }.frame(width: st.size.width * 0.3)
+                    Spark(values: vals, color: st.hi)
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    FitText(text: ms, weight: .bold, color: col).frame(maxHeight: st.small ? .infinity : st.size.height * 0.4)
+                    if !st.small { Spark(values: vals, color: st.hi) }
+                }
+            }
+        case "links":
+            let cols = max(1, min(Site.links.count, Int(st.size.width / max(64, st.line * 5.5))))
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: cols), spacing: 6) {
+                ForEach(Site.links) { l in
+                    Button { Site.open(l.url) } label: {
+                        VStack(spacing: 3) {
+                            Image(systemName: l.symbol).font(.system(size: st.line * 1.2)).foregroundStyle(st.hi)
+                            if st.size.height / CGFloat((Site.links.count + cols - 1) / cols) > st.line * 2.6 { Text(l.name).font(.system(size: st.line * 0.75)).lineLimit(1).foregroundStyle(st.ink) }
+                        }.frame(maxWidth: .infinity, minHeight: st.line * 2.2).background(st.ink.opacity(0.08), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    }.buttonStyle(.plain)
+                }
             }
         default:
-            Text("Notiz").font(.system(size: 13 * k, weight: .semibold)).foregroundStyle(w.style == 3 ? ink : .yellow)
-            Text(w.text.isEmpty ? "Rechtsklick → Text bearbeiten" : w.text).font(.system(size: 13 * k)).foregroundStyle(ink)
+            VStack(alignment: .leading, spacing: 4) {
+                if !st.small { small(w.text2.isEmpty ? "Notiz" : w.text2, w.style == 3 ? st.ink : .yellow, bold: true) }
+                Text(w.text.isEmpty ? "Doppelklick → Text bearbeiten" : w.text).font(.system(size: 200)).minimumScaleFactor(0.05).foregroundStyle(st.ink)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            }
+        }
+    }
+
+    @ViewBuilder var audioView: some View {
+        let hp = w.type == "headphones"
+        let cur = audio.defaultOut.flatMap { audio.dev($0) }
+        let name = cur.map { audio.name($0.uid, $0.name) } ?? "Kein Gerät"
+        let bat = cur.flatMap { audio.batteryText($0.uid) }.flatMap { Int($0.filter(\.isNumber).prefix(3)) }
+        let vol = Int(audio.volume * 100)
+        let big = hp ? (bat.map { "\($0) %" } ?? "–") : "\(vol) %"
+        if hp && (st.tall || (!st.wide && !st.small && st.size.height > st.size.width * 0.8)) {
+            VStack(spacing: 4) {
+                Ring(v: Double(bat ?? 0) / 100, color: (bat ?? 100) <= 20 ? .red : .green, value: bat.map { "\($0)%" } ?? "–", label: "Akku", ink: st.ink, sub: st.sub)
+                small(name, st.ink, bold: true, align: .center)
+            }
+        } else if st.small {
+            HStack { Image(systemName: hp ? "airpodspro" : "speaker.wave.2.fill").resizable().scaledToFit().foregroundStyle(st.hi).frame(width: st.size.height * 0.45); FitText(text: big, weight: .bold, color: st.ink, align: .trailing) }
+        } else {
+            HStack(spacing: 10) {
+                Image(systemName: hp ? "airpodspro" : "speaker.wave.2.fill").resizable().scaledToFit().foregroundStyle(st.hi).frame(width: min(st.size.height * 0.4, st.size.width * 0.22))
+                VStack(alignment: .leading, spacing: 3) {
+                    small(name, st.ink, bold: true)
+                    FitText(text: big, weight: .bold, color: st.ink)
+                    ProgressView(value: Double(hp ? (bat ?? 0) : vol), total: 100).tint(hp ? ((bat ?? 100) <= 20 ? .red : .green) : st.hi)
+                    small(hp ? "Lautstärke \(vol) %" : (audio.micMuted ? "Mikro stumm" : (bat.map { "Akku \($0) %" } ?? "")), audio.micMuted && !hp ? .red : nil)
+                }
+            }
+        }
+    }
+}
+
+/// Große Zahl mit Titel und Zeile darunter – ordnet sich je nach Breite/Höhe an.
+struct BigValue: View {
+    let st: WStyle; let title: String; let value: String; let unit: String; let bottom: String
+    var body: some View {
+        if st.wide {
+            HStack(spacing: 12) {
+                FitText(text: value, weight: .bold, color: st.ink).frame(width: st.size.width * 0.45)
+                VStack(alignment: .leading, spacing: 3) { line(title, st.hi, true); if !unit.isEmpty { line(unit, st.sub) }; if !bottom.isEmpty { line(bottom, st.sub) } }
+            }
+        } else {
+            VStack(alignment: st.tall ? .center : .leading, spacing: 2) {
+                if !st.small { line(title, st.hi, true) }
+                HStack(alignment: .lastTextBaseline, spacing: 4) {
+                    FitText(text: value, weight: .bold, color: st.ink, align: st.tall ? .center : .leading)
+                    if !unit.isEmpty && !st.tall { line(unit, st.sub) }
+                }
+                if !unit.isEmpty && st.tall { line(unit, st.sub) }
+                if !st.small && !bottom.isEmpty { line(bottom, st.sub) }
+            }
+        }
+    }
+    func line(_ t: String, _ c: Color, _ b: Bool = false) -> some View { Text(t).font(.system(size: st.line * 0.85, weight: b ? .semibold : .regular)).foregroundStyle(c).lineLimit(1).minimumScaleFactor(0.6) }
+}
+
+/// Liste mit Überschrift: so viele Zeilen wie Platz ist.
+struct ListWidget: View {
+    let st: WStyle; let title: String; let rows: [(String, String, String, Int, String)]; var empty = ""
+    var body: some View {
+        let rh = max(st.line * 1.6, 18)
+        let n = max(1, Int((st.size.height - st.line * 2.4) / rh))
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.system(size: st.line * 0.9, weight: .semibold)).foregroundStyle(st.ink).lineLimit(1)
+            if rows.isEmpty { Text(empty).font(.system(size: st.line * 0.85)).foregroundStyle(st.sub) }
+            ForEach(Array(rows.prefix(n).enumerated()), id: \.offset) { _, r in
+                Button { ToolboxRows.open(r.4) } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: r.0).font(.system(size: st.line * 0.75)).foregroundStyle(r.3 == 2 ? .red : r.3 == 1 ? st.hi : .green).frame(width: st.line)
+                        Text(r.1).foregroundStyle(st.ink).lineLimit(1)
+                        Spacer(minLength: 4)
+                        Text(r.2).foregroundStyle(r.3 == 2 ? .red : st.sub).lineLimit(1)
+                    }.font(.system(size: st.line * 0.8)).frame(height: rh).contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+struct Ring: View {
+    let v: Double; let color: Color; let value: String; let label: String; let ink: Color; let sub: Color
+    var body: some View {
+        GeometryReader { g in
+            let d = min(g.size.width, g.size.height) * 0.92, lw = max(3, d * 0.1)
+            ZStack {
+                Circle().stroke(ink.opacity(0.2), lineWidth: lw)
+                Circle().trim(from: 0, to: max(0.001, min(1, v))).stroke(color, style: StrokeStyle(lineWidth: lw, lineCap: .round)).rotationEffect(.degrees(-90))
+                VStack(spacing: 0) {
+                    Text(value).font(.system(size: d * 0.26, weight: .bold)).foregroundStyle(ink).minimumScaleFactor(0.3).lineLimit(1)
+                    Text(label).font(.system(size: d * 0.12)).foregroundStyle(sub).lineLimit(1)
+                }.padding(lw * 1.6)
+            }.frame(width: d, height: d).frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+}
+
+struct Spark: View {
+    let values: [Int]; let color: Color
+    var body: some View {
+        GeometryReader { g in
+            let mx = Double(max(60, values.max() ?? 60))
+            let pts = values.enumerated().map { CGPoint(x: g.size.width * CGFloat($0.offset) / CGFloat(max(1, values.count - 1)), y: g.size.height * (1 - CGFloat(min(1, Double($0.element) / mx)))) }
+            ZStack {
+                Path { p in guard let f = pts.first else { return }; p.move(to: CGPoint(x: f.x, y: g.size.height)); pts.forEach { p.addLine(to: $0) }; p.addLine(to: CGPoint(x: pts.last!.x, y: g.size.height)) }
+                    .fill(LinearGradient(colors: [color.opacity(0.35), color.opacity(0)], startPoint: .top, endPoint: .bottom))
+                Path { p in guard let f = pts.first else { return }; p.move(to: f); pts.dropFirst().forEach { p.addLine(to: $0) } }.stroke(color, lineWidth: 1.6)
+            }
         }
     }
 }
@@ -529,6 +768,15 @@ struct DeskWidgetView: View {
 /// Kurzinfos aller Teile fürs Toolbox-Widget.
 enum ToolboxRows {
     struct R { let symbol, title, value, tab: String; let state: Int }
+    /// Name und Akku, wenn gerade Kopfhörer das Ausgabegerät sind
+    static func headset() -> (String, Int?)? {
+        let a = AudioModel.shared
+        guard let uid = a.defaultOut, let d = a.dev(uid) else { return nil }
+        let n = d.name.lowercased()
+        let isHp = d.bluetooth || ["airpods", "kopfhörer", "headphone", "headset", "buds", "beats"].contains { n.contains($0) }
+        guard isHp else { return nil }
+        return (a.name(uid, d.name), a.batteryText(uid).flatMap { Int($0.filter(\.isNumber).prefix(3)) })
+    }
     static func rows() -> [R] {
         var out: [R] = []
         if AppConfig.has(.audio) {
@@ -551,10 +799,9 @@ enum ToolboxRows {
         }
         return out
     }
+    /// Beim nächsten Öffnen der Menüleiste ist dieser Tab offen (macOS lässt das Menüleisten-Fenster nicht von außen öffnen).
     static func open(_ tab: String) {
         UserDefaults.standard.set(tab, forKey: "tab")
-        // Menüleisten-Fenster öffnen
-        if let item = NSApp.windows.first(where: { $0.className.contains("StatusBar") }) { _ = item }
         NSApp.activate(ignoringOtherApps: true)
     }
 }
