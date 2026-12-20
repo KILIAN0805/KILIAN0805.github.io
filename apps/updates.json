@@ -1,26 +1,26 @@
 {
   "AudioPrio": {
-    "version": "2.5.0",
+    "version": "2.6.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "ee69516a8a5365b33363993fa21b6798e11842332b62e93ebeb6014cb37c7a64",
-    "notes": "Alle Apps jetzt Version 2.5"
+    "sha256": "1899297c08b23fe32b5d30860fa20ec3715f1987c20d7d3b06274520eae6c65d",
+    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
   },
   "CloudSync": {
-    "version": "2.5.0",
+    "version": "2.6.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "7d82fc5aa0946c613b62f2a7ed5bdd04763e11481acb724e9029b515faa3dfb3",
-    "notes": "Neues Konfliktfenster: beide Versionen nebeneinander, Knöpfe immer sichtbar"
+    "sha256": "c434d0cd20feb50762e67e0c60f96d7a392e69759ec7affcf59392ff6f942157",
+    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
   },
   "Aufgaben": {
-    "version": "2.5.0",
+    "version": "2.6.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "d92c8b6aa052bb031f811261d0fe91c22ab6aad476a16caaecb492a60e1d809e",
-    "notes": "Alle Apps jetzt Version 2.5"
+    "sha256": "fa3190bea8e5ed000a0d2c74b9106c31c41f0d39e9b9a49e9e0283b5405cb70b",
+    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
   },
   "Startseite": {
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "version": "2.5.0",
-    "sha256": "f8971cd44644a74c54ba39bd49ffb38415c6d43590d73cdb0130af99f9aa5b61",
-    "notes": "Tray-App wie die anderen: Klick öffnet die Startseite, Rechtsklick zeigt alle Seiten"
+    "version": "2.6.0",
+    "sha256": "0687ca57ccb796bb5b6edf4e65b1802550a28f1689dc398c3eaea68fc1746e6b",
+    "notes": "Bugfixes: kein Absturz mehr nach Tagen Laufzeit, Popups stapeln sich, flüssiger"
   }
 }
