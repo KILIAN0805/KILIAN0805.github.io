@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.8",
+    "version": "2.9.9",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "7749c0c16ec985fcd8ec6362014f92c7bf82e278dc2a4fc0bc31041c16be9e8d",
-    "notes": "Eigene Einstellungen (Zahnrad): Design, eigene Symbole in der Taskleiste, Updates"
+    "sha256": "ad95c8cf4c6a77920a96705e595d3b616bd4ac7bf4841e89d0cce12fbdb57bcc",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   },
   "Startseite": {
-    "version": "2.9.8",
+    "version": "2.9.9",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "3b574497ee289f5b0d557e3aa11cf60418a5bd38bbd447d16e2a8128f8d16fdd",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "a95f36a301e7ba9e89b93ce15294b94f39bad3bf3a26e78cfdc1058573085f1d",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   },
   "CloudSync": {
-    "version": "2.9.8",
+    "version": "2.9.9",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "b47d94f4bf836843aa56361aa3facde1c074b7f1bc4b709b9d5b6fd6617bccbe",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "f188316389f17dc1ab3bbf27b2112d26f3010c15704954128f333a7c4f9ad287",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   },
   "AudioPrio": {
-    "version": "2.9.8",
+    "version": "2.9.9",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "cf1f4606cc98c9e3149dafe152414b8cab4e9c17c92db3122c21c041e1415ea5",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "a99860e618a976164df6520975293548be8d26be7289b507b9f420879ef6981e",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   },
   "Aufgaben": {
-    "version": "2.9.8",
+    "version": "2.9.9",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "444a5bb6224b15ab02391ddb41bab5683ad9f1f2ded287e90669a725f04874b9",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "42e2bcc8e4a2055fd4d94cd3a14e6fae1f40e91c242e0816d51df11e600354a1",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   },
   "LagMonitor": {
-    "version": "2.9.8",
+    "version": "2.9.9",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "4a508943be8c45b24a0bfae3c9dbe701636ff9076c4b524242561057433fd8e8",
-    "notes": "Kleine Verbesserungen"
+    "sha256": "d337499e7b2ed5dad31b90244f69d5c97a10ff36f8a555738afd245e19efb059",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.8",
-    "sha256": "f0577f0b2a9d9787b245e7b3c20fcde7b6fa9be5d6b4bbdc49c1ad156363d013",
-    "notes": "Kleine Verbesserungen"
+    "version": "2.9.9",
+    "sha256": "9b44aa00ce9e32920b081e554f8a56d50e5b913e4a41fc3444cf107e65ed6bef",
+    "notes": "Startmenü-Eintrag wird wiederhergestellt, falls er fehlt"
   }
 }
