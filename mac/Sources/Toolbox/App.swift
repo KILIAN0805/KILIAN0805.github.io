@@ -59,6 +59,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct ToolboxApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
+    // Eigene Symbole in der Menüleiste für einzelne Teile (nur in der Toolbox)
+    @AppStorage("own_links") var ownLinks = false
+    @AppStorage("own_sync") var ownSync = false
+    @AppStorage("own_audio") var ownAudio = false
+    @AppStorage("own_tasks") var ownTasks = false
+    @AppStorage("own_lag") var ownLag = false
+    @AppStorage("own_desktop") var ownDesktop = false
+
+    func own(_ m: Module, _ b: Binding<Bool>) -> Binding<Bool> {
+        Binding(get: { AppConfig.modules.count > 1 && AppConfig.has(m) && b.wrappedValue }, set: { b.wrappedValue = $0 })
+    }
+
     var body: some Scene {
         MenuBarExtra {
             RootView()
@@ -66,24 +78,37 @@ struct ToolboxApp: App {
             Image(systemName: AppConfig.modules.count > 1 ? "square.grid.2x2" : AppConfig.modules[0].symbol)
         }
         .menuBarExtraStyle(.window)
+        MenuBarExtra(isInserted: own(.links, $ownLinks)) { RootView(fixed: .links) } label: { Image(systemName: Module.links.symbol) }.menuBarExtraStyle(.window)
+        MenuBarExtra(isInserted: own(.sync, $ownSync)) { RootView(fixed: .sync) } label: { Image(systemName: Module.sync.symbol) }.menuBarExtraStyle(.window)
+        MenuBarExtra(isInserted: own(.audio, $ownAudio)) { RootView(fixed: .audio) } label: { Image(systemName: Module.audio.symbol) }.menuBarExtraStyle(.window)
+        MenuBarExtra(isInserted: own(.tasks, $ownTasks)) { RootView(fixed: .tasks) } label: { Image(systemName: Module.tasks.symbol) }.menuBarExtraStyle(.window)
+        MenuBarExtra(isInserted: own(.lag, $ownLag)) { RootView(fixed: .lag) } label: { Image(systemName: Module.lag.symbol) }.menuBarExtraStyle(.window)
+        MenuBarExtra(isInserted: own(.desktop, $ownDesktop)) { RootView(fixed: .desktop) } label: { Image(systemName: Module.desktop.symbol) }.menuBarExtraStyle(.window)
     }
 }
 
 struct RootView: View {
+    var fixed: Module? = nil
     @AppStorage("tab") private var tab: String = AppConfig.modules[0].rawValue
+    @AppStorage("winDesign") private var win = false
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
     @ObservedObject private var upd = MacUpdater.shared
 
-    var current: Module { Module(rawValue: tab).flatMap { AppConfig.has($0) ? $0 : nil } ?? AppConfig.modules[0] }
+    var current: Module { if let fixed { return fixed }; return Module(rawValue: tab).flatMap { AppConfig.has($0) ? $0 : nil } ?? AppConfig.modules[0] }
 
     var body: some View {
         VStack(spacing: 12) {
-            if AppConfig.modules.count > 1 {
-                TabBar(selection: $tab)
+            if AppConfig.modules.count > 1 && fixed == nil {
+                HStack(spacing: 6) {
+                    TabBar(selection: $tab)
+                    Button { SettingsWindow.open() } label: { Image(systemName: "gearshape").font(.system(size: 15)) }
+                        .buttonStyle(.borderless).help("Einstellungen")
+                }
             } else {
                 HStack {
-                    Text(AppConfig.name).font(.title3.weight(.semibold))
+                    Text(fixed?.title ?? AppConfig.name).font(.title3.weight(.semibold))
                     Spacer()
+                    Button { SettingsWindow.open() } label: { Image(systemName: "gearshape") }.buttonStyle(.borderless).help("Einstellungen")
                 }
             }
             Group {
