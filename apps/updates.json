@@ -1,38 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.1",
+    "version": "2.9.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "da8662234e2f34c72906ede14ccb30af0ad41311f921b49f41e3c67561515312",
-    "notes": "iCloud-Termine in der Liste (Kalender wählbar, einzelne oder ganze Serien ausblenden), Apple-Design"
+    "sha256": "81a7bfbd89cd5e49029e8a74803ec2415e9896696d51b6cdb7156b5ced51936c",
+    "notes": "Neuer Tab Desktop (Widgets, Hintergründe, Leiste, Looks); Konto fest eingebaut"
   },
   "Startseite": {
-    "version": "2.9.1",
+    "version": "2.9.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "648b44aa0e211e1bc91d449a9c5a9c50e2724f7918816c5332ab8e54c44c5915",
-    "notes": "Apple-Design (umschaltbar)"
+    "sha256": "848f79a730416ccd59c6be46f78c82608656bb6b2cbcc53aa1764dde68bdf217",
+    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
   },
   "CloudSync": {
-    "version": "2.9.1",
+    "version": "2.9.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "30d0bc0571a46792ca674e735f83034295bb924316e69cf7ed629794412e03fe",
-    "notes": "Apple-Design (umschaltbar)"
+    "sha256": "2143d2fcc055a0c92a47b0e9365695fe3618ad6d105b02f409bf164fc7625ec3",
+    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
   },
   "AudioPrio": {
-    "version": "2.9.1",
+    "version": "2.9.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "3123a75d6ca329cd8d572b9f13f11dc4a6001c057be795ec78a4993621bba1c8",
-    "notes": "Apple-Design; Rechtsklick auf ein Gerät → „Details & Akku…“"
+    "sha256": "4d4e67b9957105ceabaf8a64817af153397bbfb47869f73522f4143e2253163d",
+    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
   },
   "Aufgaben": {
-    "version": "2.9.1",
+    "version": "2.9.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "4c62f9a7cc00515a838c03e3233dc2bbccc414e1ba14e909ad83aca86d4620a1",
-    "notes": "iCloud-Termine in der Liste (Kalender wählbar, einzelne oder ganze Serien ausblenden), Apple-Design"
+    "sha256": "95c15035cf72e8602330a365fd4df756fe8dd5d5f209ca724c6638fcc75a256a",
+    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
   },
   "LagMonitor": {
-    "version": "2.9.1",
+    "version": "2.9.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "199f852e731e344440ae2ea1b9ed4926090a81a2a9a55d4583f294bd91a00a62",
-    "notes": "Apple-Design (umschaltbar)"
+    "sha256": "e89598ffd323410717571b422ea3387a27c7ffcc38e70437c37767506b3b8da5",
+    "notes": "Konto fest eingebaut: nur noch E-Mail und Passwort"
+  },
+  "Desktop": {
+    "url": "https://kilian0805.github.io/apps/Desktop.exe",
+    "version": "2.9.2",
+    "sha256": "1bee57a6c50f2b840bdc939e0d1fc2378ffecd231ad3a8e02880928cf1469366",
+    "notes": "Neu: Widgets, Hintergründe, Leiste und Looks übers Konto"
   }
 }
