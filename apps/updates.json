@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "2.9.3",
+    "version": "2.9.4",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "002b2e061badef0dc0a34b1df5a5ab2e8c0caca6552c1c9a8ee545d636cc3130",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "sha256": "ee541fb3788c905e9368cbda632012cc060930457130e48efaeb53ba60a11af5",
+    "notes": "Apple Kalender am Konto, Liste nicht kopierter Dateien, Wetter Standard Maisach"
   },
   "Startseite": {
-    "version": "2.9.3",
+    "version": "2.9.4",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "7eeda74f86a54bed9861fea67568c4c8909c38d351af8e779d2a1ef804765bd0",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "sha256": "c5760a81e2957917fce55bca1025092ae6fa7bc174c4c9d44a17001d2dd286ff",
+    "notes": "Kleine Verbesserungen"
   },
   "CloudSync": {
-    "version": "2.9.3",
+    "version": "2.9.4",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "d38ebd99030b5c9a13eda83f046544f2a9bf66d25345f51914cd3571fdd173b8",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "sha256": "912d652057d95db9096b30583f01a4164fa1bfa016e066329f2d21179b47d621",
+    "notes": "Nicht kopierte Dateien mit Grund: zeigen, ignorieren, nochmal versuchen"
   },
   "AudioPrio": {
-    "version": "2.9.3",
+    "version": "2.9.4",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "ece46111adc3440d47ca96f6dd5634dbf0531b0667ce39d1d17981df60496295",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "sha256": "55c80018a14f42dc7c17c29e7451fe767b4231f98688d6c1a3ef503e027cd684",
+    "notes": "Kleine Verbesserungen"
   },
   "Aufgaben": {
-    "version": "2.9.3",
+    "version": "2.9.4",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "a6e7c78bdaac899c9ffb9fd094e83647108ad48bd5f6a51486d351d7727fe34a",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "sha256": "0aad9d71d82c42e21ea1af3eef63a3f37a9dcddb25f9a22262ac9e32eaee0f3b",
+    "notes": "Apple Kalender hängt am Konto – einmal verbinden, gilt auf allen Geräten"
   },
   "LagMonitor": {
-    "version": "2.9.3",
+    "version": "2.9.4",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "78cba94735df213dd8cda460e5f3e1ea9d7415635bb9f17599a5d1eedb3d21c1",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "sha256": "56c55743c913743b46ca3965851d95fd271e24ae1709f4efc98967ffed855d25",
+    "notes": "Kleine Verbesserungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "2.9.3",
-    "sha256": "913454e2d4ed7966aa04b8ca4854ca6f936e394761d1417f092f7e4dcab60bf6",
-    "notes": "Einstellungen ohne leere Lücken, Listen so hoch wie ihr Inhalt"
+    "version": "2.9.4",
+    "sha256": "7d9e4b21f447f4a8b94b0d20852efd9df44085df592d5efcd83e1175bcd33cdb",
+    "notes": "Wetter standardmäßig Maisach"
   }
 }
