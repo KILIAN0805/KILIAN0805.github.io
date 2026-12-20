@@ -1,38 +1,38 @@
 {
   "Toolbox": {
-    "version": "2.8.1",
+    "version": "2.8.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "32f6f39da6fbcf0dcd2878be1ad5023fe966e42ed40578e6ea3e90e2edc8f710",
-    "notes": "Läuft sicher aus dem Programme-Ordner (Download darf weg); Apple-Kalender-Status im Menü"
+    "sha256": "a1a1cedde81d4159ade38ea0df80a0d200a0c8c292e26eaafa813e8c35b34c48",
+    "notes": "Apple-Design für die Aufgaben-Liste, Design direkt im Aufgaben-Tab wählbar"
   },
   "Startseite": {
-    "version": "2.8.1",
+    "version": "2.8.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "9c13e36ab0b70c52d2b7c94a086e9aa6d4b24cfa8397aeba27f8d3cac3f28f3d",
+    "sha256": "1fa36df17750f65401bca596741d9c33e25ddc66722a982cc01a9c607e9ba7aa",
     "notes": "Installation robuster: Download darf danach weg"
   },
   "CloudSync": {
-    "version": "2.8.1",
+    "version": "2.8.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "a4298ff53736b96a82737853dfb50db2cf12b6d0658da25c9e2394951c563a5d",
+    "sha256": "92284b6f8d4e47715e6058ae6e32efdcb2ae7f83e8136bdaa73c000665d3ffa0",
     "notes": "Installation robuster: Download darf danach weg"
   },
   "AudioPrio": {
-    "version": "2.8.1",
+    "version": "2.8.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "d36bf00dbd360810dbbe58df9ec61327b23139c80006abc5c2a872bd105f7956",
+    "sha256": "464a371f02818465d650b1af5154aef5b3e641d8ea72298578dfbef279799774",
     "notes": "Installation robuster: Download darf danach weg"
   },
   "Aufgaben": {
-    "version": "2.8.1",
+    "version": "2.8.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "f3d9288b01a8f46511fedf6d07aee6eee6b52c487e02c91a8f5e191473dae096",
-    "notes": "Läuft sicher aus dem Programme-Ordner (Download darf weg); Apple-Kalender-Status im Menü"
+    "sha256": "6cac2975be91684d9cec0c0ccc7ada7ecb441961efa0692957efab8d0bed1c72",
+    "notes": "Neues Apple-Design für die Liste"
   },
   "LagMonitor": {
-    "version": "2.8.1",
+    "version": "2.8.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "08d8320677c90302a1cb3d008b3f023adbb9eace14fa9fe88cfafeaf57cf9ab2",
+    "sha256": "6c198801a0426e514bc205650d7445b33debb0cb0960fae327b7a31b6105301f",
     "notes": "Installation robuster: Download darf danach weg"
   }
 }
