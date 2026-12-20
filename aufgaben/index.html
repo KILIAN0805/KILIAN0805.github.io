@@ -24,9 +24,9 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 <body>
 <style>
 .wrap{max-width:640px;margin:auto;padding:0 16px 120px}
-header{display:flex;align-items:center;gap:10px;padding:22px 0 14px;position:sticky;top:0;background:var(--bg);z-index:2}
+header{display:flex;align-items:center;gap:8px;padding:18px 0 10px;position:sticky;top:0;background:var(--bg);z-index:2}
 h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
-.cnt{color:var(--sub);font-size:15px;margin-top:8px}
+.cnt{color:var(--sub);font-size:15px;align-self:flex-end;padding-bottom:4px}
 .sp{flex:1}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--sub)}.dot.ok{background:#6ccb5f}.dot.err{background:var(--amber)}
 .ib{width:44px;height:44px;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;font-size:20px}
@@ -41,7 +41,7 @@ h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
 </header>
 
 <style>
-.grp{margin:18px 0 6px;font-size:13px;font-weight:600;color:var(--sub)}
+.grp{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--sub)}
 .grp.red{color:var(--red)}.grp.amb{color:var(--amber)}
 .list{display:grid;gap:6px}
 .t{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px 8px 10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;position:relative;cursor:pointer}
@@ -57,8 +57,8 @@ h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:-.01em}
 .due{flex:none;font-size:13px;font-weight:600;color:var(--sub)}
 .due.red{color:var(--red)}.due.amb{color:var(--amber)}
 .empty{padding:60px 0;text-align:center;color:var(--sub)}
-.fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:var(--acc);color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 24px rgba(98,70,234,.4);z-index:3}
-.foot{margin-top:40px;text-align:center}
+.fab{position:fixed;right:max(20px,env(safe-area-inset-right),calc((100vw - 640px) / 2 + 16px));bottom:max(24px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:18px;border:0;background:var(--acc);color:#fff;font-size:30px;line-height:1;box-shadow:0 8px 24px rgba(98,70,234,.4);z-index:3}
+.foot{margin-top:24px;text-align:center}
 .qadd{margin:0 0 14px}
 .qadd input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--ink)}
 .qadd input:focus{outline:2px solid var(--acc);outline-offset:1px}
@@ -132,7 +132,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--sub)}
 .star input{width:22px;height:22px;accent-color:#f0b414}
 .ta{min-height:80px;padding:10px 12px;resize:vertical}
 .tx .st{color:#f0b414;margin-right:4px}
-.menu{position:fixed;top:64px;right:16px;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:8;padding:6px;display:none;min-width:200px}
+.menu{position:fixed;top:64px;right:16px;transform-origin:top right;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:8;padding:6px;display:none;min-width:200px}
 .menu.show{display:grid}
 .menu button{min-height:44px;border:0;background:transparent;text-align:left;padding:0 12px;border-radius:8px}
 .menu button:hover{background:var(--hov)}
@@ -299,7 +299,8 @@ $('qAdd').onsubmit=e=>{
 };
 
 /* ---------- Menü ---------- */
-$('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('show')};
+$('bMenu').onclick=e=>{e.stopPropagation();const m=$('menu'),r=e.currentTarget.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';m.classList.toggle('show')};
+addEventListener('resize',()=>$('menu').classList.remove('show'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').classList.remove('show')});
 $('mSync').onclick=()=>{$('menu').classList.remove('show');if(ref)ref.once('value').then(s=>{tasks=s.val()||{};render();setDot('ok')})};
 $('mOut').onclick=()=>{$('menu').classList.remove('show');if(mode==='demo'){ls.set('aufg-mode',null);location.reload();return}firebase.auth().signOut()};
