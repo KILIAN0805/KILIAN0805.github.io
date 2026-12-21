@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.2.1",
+    "version": "3.2.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "f2f810661233e000bfe1d55e0430420fbb2b02a4c796ccb8b9083b064e0f1f9f",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "sha256": "6885c543874d2ccd059db76742ecc3f6d8cb5f745303c857aabfebafd02a9576",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   },
   "Startseite": {
-    "version": "3.2.1",
+    "version": "3.2.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "4934f62e69f1c2be567b660e4622e1bcb4daa089f0da0dfad69b95453a48d96f",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "sha256": "24c923fea78f96027802eb5b8c5bf8eb4813a4e492ae4006f1c65a53dd432555",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   },
   "CloudSync": {
-    "version": "3.2.1",
+    "version": "3.2.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "9f138761975e76d8ea129fb396d97ec4d71c51f88c7e2ca5cbeec7d291d6fbac",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "sha256": "8ded7888a1787b07485818395bff1476e65581437110792dd03ef4d5be5dc891",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   },
   "AudioPrio": {
-    "version": "3.2.1",
+    "version": "3.2.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "a31aabf1f20f6da1562c9f02ea3828c2fbe8a90faac0b12284bfaecf7ce7323a",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "sha256": "f0bcdf498ac618e0099cc79d1329eb7d24b15e205a23719a18d75f941784ccac",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   },
   "Aufgaben": {
-    "version": "3.2.1",
+    "version": "3.2.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "3dc2e867dd7f355a9c13d50aee28315a46e94057f2c72d52915058c14017156f",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "sha256": "03004e9309f24d2749c48b309a0862a25cad4c5f6d53dae16789e807b9fdaf4c",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   },
   "LagMonitor": {
-    "version": "3.2.1",
+    "version": "3.2.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "51e0d7a4a9e412d1470eb5940c4d8f870f282195bd937829492ecc0aa195acda",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "sha256": "8d5b08e61ece7b56e3321e4fdbe8102f7e7a3939730db447cac92a2ec38c909a",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.2.1",
-    "sha256": "940f692a73bd7ac52553179250f797c11fc62ed7fac12373544fff24d2749077",
-    "notes": "Fenster ohne Lücken und abgeschnittene Teile, Aufräumen: hinzufügen, stoppen, löschen"
+    "version": "3.2.2",
+    "sha256": "05d8bf810e45790cd9323bfacaeaf3dd9f70b3bafb28e9120617d3b93d6ea723",
+    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
   }
 }
