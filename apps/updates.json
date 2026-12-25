@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.2.3",
+    "version": "3.2.4",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "bb49bcb290592cac9d27fc0b9ab33fb3837452e23857b3a8aa25a0320a76bcb2",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "sha256": "893503e639b79d33f63e5b8cba5be7b41cc318674061bab413d23ffa001d2fe9",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   },
   "Startseite": {
-    "version": "3.2.3",
+    "version": "3.2.4",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "856bddd65184f3ec48962fe2854844d3c94845a7c23fa22d64a50b2832c04de5",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "sha256": "7e18e506366615fed01158d0e1f966e94bfd21d73a3e6656d94126c422469866",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   },
   "CloudSync": {
-    "version": "3.2.3",
+    "version": "3.2.4",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "ff67bdbb1a2c3c908be31d8cf16eabc70d7bc3c194c021eef2a752576b634f7c",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "sha256": "481a7a50d1c86d6c90099c186f687f871c8db6fbf637a072d9169e8630fbee2e",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   },
   "AudioPrio": {
-    "version": "3.2.3",
+    "version": "3.2.4",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "283667531dbd368c0bdd03663a0ed5064a962a2a7a99ffd46ee7df32e41d6596",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "sha256": "071850ddb1701cbf17dd8c3211a1bbf886e40c09461ad774be62c05b8614e2e3",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   },
   "Aufgaben": {
-    "version": "3.2.3",
+    "version": "3.2.4",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "0010c654dd2f0e8df7628b222b8a0b6e23cf9157f0df8e4747c830a8d9f4e64a",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "sha256": "3f83966b23c6d1a660d2fd416cf4efe099bfa464b2f5b1ca3d149d3b1737a419",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   },
   "LagMonitor": {
-    "version": "3.2.3",
+    "version": "3.2.4",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "6d49d2d56f845aac01737bc15b32b0ef4c6b9814d19fd7f9bf43a24d0386b5b3",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "sha256": "f3df6e4f916f4e7b703db7e2f5f499d55bb288ffd4c0dd95b9af29d92da177b2",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.2.3",
-    "sha256": "9dc4873a5279edc3b6689304671ec9dc8d122c3bfb9c99afd9826468d6627536",
-    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
+    "version": "3.2.4",
+    "sha256": "bc58ab15eb5d40c1c740c6fa79b0966f38d396d71e301aa61f5a08d616e3f7e7",
+    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
   }
 }
