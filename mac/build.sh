@@ -2,7 +2,7 @@
 # Baut die Toolbox und alle Einzel-Apps für macOS aus einem Swift-Paket.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-3.2.1}"
+VERSION="${VERSION:-3.3.0}"
 BUILD="${BUILD:-$VERSION}"   # gleich wie VERSION (Regel: x.y.Z klein, x.Y.0 mittel, X.0.0 groß)
 # Neuestes Xcode nehmen (für das macOS-27-SDK)
 echo "Verfügbare Xcodes:"; ls -d /Applications/Xcode*.app 2>/dev/null || true

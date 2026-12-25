@@ -140,6 +140,12 @@ final class AudioModel: ObservableObject {
     @Published var battery: [String: String] = [:]
     @AppStorage("audioAsk") var ask = true
     @AppStorage("audioFallback") var fallback = true
+    // Zuletzt verbundenes Gerät hat Vorrang; newestOnly: nur Geräte aus newestSet, sonst alle außer diesen
+    @AppStorage("audioNewest") var newest = false
+    @AppStorage("audioNewestOnly") var newestOnly = false
+    @Published var newestSet: Set<String> = [] { didSet { UserDefaults.standard.set(Array(newestSet), forKey: "audioNewestSet") } }
+    private var connectedAt: [String: Double] = [:]
+    func allowed(_ uid: String) -> Bool { newestOnly ? newestSet.contains(uid) : !newestSet.contains(uid) }
     private var known = Set<String>()
     private var timer: Timer?
 
@@ -148,6 +154,8 @@ final class AudioModel: ObservableObject {
         if let x = d.data(forKey: "prioOut"), let v = try? JSONDecoder().decode([KnownDev].self, from: x) { prioOut = v }
         if let x = d.data(forKey: "prioIn"), let v = try? JSONDecoder().decode([KnownDev].self, from: x) { prioIn = v }
         if let x = d.dictionary(forKey: "audioAlias") as? [String: String] { alias = x }
+        newestSet = Set(d.stringArray(forKey: "audioNewestSet") ?? [])
+        connectedAt = (d.dictionary(forKey: "audioConnectedAt") as? [String: Double]) ?? [:]
         refresh(initial: true)
         for sel in [kAudioHardwarePropertyDevices, kAudioHardwarePropertyDefaultOutputDevice, kAudioHardwarePropertyDefaultInputDevice] {
             var a = CA.addr(sel)
@@ -193,8 +201,19 @@ final class AudioModel: ObservableObject {
         if let i = defaultIn, let id = dev(i)?.objectID { micMuted = CA.muted(id) }
         if initial { known = now; return }
 
+        let fresh = now.subtracting(before)
+        for uid in fresh { connectedAt[uid] = Date().timeIntervalSince1970 }
+        if !fresh.isEmpty { UserDefaults.standard.set(connectedAt, forKey: "audioConnectedAt") }
+        // Modus „zuletzt verbunden“: jedes neue erlaubte Gerät anbieten
+        if newest {
+            for uid in fresh where allowed(uid) {
+                guard let d = dev(uid) else { continue }
+                if d.hasOutput, defaultOut != uid { offerSwitch(uid, output: true) }
+                if d.hasInput, defaultIn != uid { offerSwitch(uid, output: false) }
+            }
+        }
         // Neu verbunden und weiter oben in der Liste → fragen oder wechseln
-        for uid in now.subtracting(before) {
+        for uid in fresh where !newest {
             for output in [true, false] {
                 let list = output ? prioOut : prioIn
                 let cur = output ? defaultOut : defaultIn
@@ -215,6 +234,10 @@ final class AudioModel: ObservableObject {
     }
 
     func best(output: Bool) {
+        if newest, let n = devices.filter({ (output ? $0.hasOutput : $0.hasInput) && allowed($0.uid) })
+            .max(by: { (connectedAt[$0.uid] ?? 0) < (connectedAt[$1.uid] ?? 0) }) {
+            setDefault(n.uid, output: output); return
+        }
         let list = output ? prioOut : prioIn
         if let b = list.first(where: { k in devices.contains { $0.uid == k.uid && (output ? $0.hasOutput : $0.hasInput) } }) { setDefault(b.uid, output: output) }
     }
@@ -321,6 +344,12 @@ struct AudioView: View {
                             Button("Nach oben") { m.move(k.uid, output: output, by: -1) }.disabled(i == 0)
                             Button("Nach unten") { m.move(k.uid, output: output, by: 1) }.disabled(i == list.count - 1)
                             Button("Umbenennen…") { m.rename(k.uid, current: m.name(k.uid, k.name)) }
+                            if m.newest {
+                                let inSet = m.newestSet.contains(k.uid)
+                                Button(m.newestOnly ? (inSet ? "Nicht mehr vorziehen" : "Vorziehen, wenn verbunden") : (inSet ? "Wieder vorziehen" : "Nicht vorziehen")) {
+                                    if inSet { m.newestSet.remove(k.uid) } else { m.newestSet.insert(k.uid) }
+                                }
+                            }
                             Divider()
                             Button("Aus der Liste entfernen", role: .destructive) { m.remove(k.uid, output: output) }
                         } label: { Image(systemName: "ellipsis.circle") }
@@ -333,6 +362,13 @@ struct AudioView: View {
             VStack(spacing: 4) {
                 Toggle("Beim Verbinden fragen", isOn: $m.ask).toggleStyle(.switch)
                 Toggle("Bei Trennung zum nächsten wechseln", isOn: $m.fallback).toggleStyle(.switch)
+                Toggle("Zuletzt verbundenes Gerät hat Vorrang", isOn: $m.newest).toggleStyle(.switch)
+                if m.newest {
+                    Picker("Gilt für", selection: $m.newestOnly) {
+                        Text("Alle außer …").tag(false); Text("Nur …").tag(true)
+                    }.pickerStyle(.segmented)
+                    Text(m.newestOnly ? "Geräte über ··· auswählen" : "Ausnahmen über ··· festlegen").font(.caption).foregroundStyle(.secondary)
+                }
             }.controlSize(.small)
         }
         .onAppear { m.readBattery() }
