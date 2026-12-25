@@ -113,6 +113,7 @@ a{color:inherit}
 .cbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;background:#fffdf8;border:1.5px solid #22303a;border-radius:10px;box-shadow:2px 2px 0 #22303a;padding:8px 16px;font-weight:800;font-size:16px;transition:transform .1s,box-shadow .1s}
 .chem:hover .cbtn{transform:translate(-1px,-1px);box-shadow:3px 3px 0 #22303a;background:#ffe3d6}
 .molecule{position:absolute;right:-10px;bottom:-14px;width:190px;height:190px;z-index:-1;opacity:.9}
+@media(min-width:721px) and (max-width:980px){.molecule{right:8px;bottom:46px;width:120px;height:120px}}
 
 /* Sallust – violetter Verlauf, weiße Pille */
 .sal{background:linear-gradient(120deg,#6d4fd6,#b05cd8 60%,#e8749a);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 10px 30px -12px rgba(109,79,214,.7)}
@@ -152,6 +153,7 @@ a{color:inherit}
 .auf p{color:light-dark(#66666e,#a3a3ad)}
 .alist{position:absolute;right:22px;bottom:22px;width:210px;display:grid;gap:6px;z-index:-1;opacity:.95;rotate:-2deg}
 @media(max-width:520px){.alist{width:160px;right:-44px;bottom:78px;opacity:.45}}
+@media(min-width:721px) and (max-width:980px){.alist{width:190px;bottom:52px}.alist span:nth-child(3){display:none}}
 .alist span{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px;border-radius:10px;background:light-dark(#fff,#222228);border:1px solid light-dark(#e2e2e6,#34343a);font-size:14px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .alist span::before{content:"";position:absolute;left:4px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--c)}
 .alist i{width:16px;height:16px;border-radius:50%;border:2px solid light-dark(#9a9aa3,#7c7c86);flex:none}

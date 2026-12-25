@@ -7,7 +7,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Aufgaben">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Aufgaben</title>
 <meta name="claude:search" content="Handy-Ansicht einer universellen Merk- und Aufgabenliste, die mit einer Windows-Desktop-App über Firebase synchron bleibt. Man trägt Einträge mit Kategorie, Farbe, optionalem Datum, Erinnerung, Wiederholung, Stern, Notiz und Unteraufgaben ein und hakt sie ab. Hat einen Demo-Modus ohne Konto. Ähnlich einer To-do-App.">
 <style>
@@ -425,7 +427,11 @@ function loadFirebase(){
   return fbLoaded;
 }
 async function startFirebase(cfg){
-  mode='fb';show('login');$('lErr').textContent='…';
+  mode='fb';show('login');
+  // Offline angelegte Aufgaben wären nach dem Schließen weg, deshalb erst mit Internet starten
+  $('login').inert=!navigator.onLine;
+  if(!navigator.onLine){$('lErr').textContent='Offline – geht weiter, sobald Internet da ist';addEventListener('online',()=>startFirebase(cfg),{once:true});return}
+  $('lErr').textContent='…';
   try{await loadFirebase()}catch(e){$('lErr').textContent=e.message;return}
   $('lErr').textContent='';
   if(!firebase.apps.length)firebase.initializeApp({apiKey:cfg.key,databaseURL:cfg.url});
@@ -459,6 +465,7 @@ const DEFAULT_CFG={url:'https://aufgaben-snyc-default-rtdb.europe-west1.firebase
 startFirebase(ls.get('aufg-config',null)||DEFAULT_CFG);
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
