@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apps</title>
 <meta name="claude:search" content="Download-Seite für Kilians Windows-Apps: Toolbox (alle in einem Symbol), Startseite, CloudSync (iCloud Drive ↔ OneDrive), AudioPrio (Audio-Prioritäten, Ausgabe pro App, Mikro-Hotkey), Aufgaben (Merkliste auf dem Desktop mit Schnelleingabe) und Lag-Monitor (Ping und Lag-Spitzen protokollieren). Dazu ein Abschnitt, wie man Aufgaben und Startseite auf dem Mac als Web-App ins Dock legt.">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Apps">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0f1115);--card:light-dark(#ffffff,#1b1d22);--bd:light-dark(#dde2ea,#2b2e35);--ink:light-dark(#15171b,#f2f3f5);--sub:light-dark(#5d6470,#a2a8b3);--acc:light-dark(#005fb8,#60cdff);--acc-ink:light-dark(#fff,#001a2b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -152,5 +159,6 @@ footer .v{opacity:.35;font-size:12px}
   fetch('updates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(draw).catch(()=>{});
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
