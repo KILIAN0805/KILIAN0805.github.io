@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.2.4",
+    "version": "3.3.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "893503e639b79d33f63e5b8cba5be7b41cc318674061bab413d23ffa001d2fe9",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "sha256": "a23941956c048f23dc289711660941818c64e3bb8c0276a28801f9f9dfc751dd",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   },
   "Startseite": {
-    "version": "3.2.4",
+    "version": "3.3.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "7e18e506366615fed01158d0e1f966e94bfd21d73a3e6656d94126c422469866",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "sha256": "403c924036f5166b1049a8a214d08f4ab16b6ebf0e0b7c8a205693715cde492b",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   },
   "CloudSync": {
-    "version": "3.2.4",
+    "version": "3.3.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "481a7a50d1c86d6c90099c186f687f871c8db6fbf637a072d9169e8630fbee2e",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "sha256": "ffb00912094db1ba6a24347f96b502146e398d79ad797a532f597d0d7905a5bc",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   },
   "AudioPrio": {
-    "version": "3.2.4",
+    "version": "3.3.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "071850ddb1701cbf17dd8c3211a1bbf886e40c09461ad774be62c05b8614e2e3",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "sha256": "29a00d8362cf53b14fb785619d32f4aca34bdaf779c2567508dd9a22da822018",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   },
   "Aufgaben": {
-    "version": "3.2.4",
+    "version": "3.3.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "3f83966b23c6d1a660d2fd416cf4efe099bfa464b2f5b1ca3d149d3b1737a419",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "sha256": "41b2b43198fa4c516469f44b0fc53044ca4a0cd750da7bd8b5f659231a3ee0bf",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   },
   "LagMonitor": {
-    "version": "3.2.4",
+    "version": "3.3.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "f3df6e4f916f4e7b703db7e2f5f499d55bb288ffd4c0dd95b9af29d92da177b2",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "sha256": "416396a6b8322a16cb2283d6c3d0a50988e46d5418371fc3f97056e1fd59e0c2",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.2.4",
-    "sha256": "bc58ab15eb5d40c1c740c6fa79b0966f38d396d71e301aa61f5a08d616e3f7e7",
-    "notes": "Uhr-Widget verliert seine Schrift nicht mehr"
+    "version": "3.3.0",
+    "sha256": "d994352511972d85e1de7b94c7375452eab3a04b9ebce2bf3ecb537fc50f7249",
+    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
   }
 }
