@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.2.2",
+    "version": "3.2.3",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "6885c543874d2ccd059db76742ecc3f6d8cb5f745303c857aabfebafd02a9576",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "sha256": "bb49bcb290592cac9d27fc0b9ab33fb3837452e23857b3a8aa25a0320a76bcb2",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   },
   "Startseite": {
-    "version": "3.2.2",
+    "version": "3.2.3",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "24c923fea78f96027802eb5b8c5bf8eb4813a4e492ae4006f1c65a53dd432555",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "sha256": "856bddd65184f3ec48962fe2854844d3c94845a7c23fa22d64a50b2832c04de5",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   },
   "CloudSync": {
-    "version": "3.2.2",
+    "version": "3.2.3",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "8ded7888a1787b07485818395bff1476e65581437110792dd03ef4d5be5dc891",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "sha256": "ff67bdbb1a2c3c908be31d8cf16eabc70d7bc3c194c021eef2a752576b634f7c",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   },
   "AudioPrio": {
-    "version": "3.2.2",
+    "version": "3.2.3",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "f0bcdf498ac618e0099cc79d1329eb7d24b15e205a23719a18d75f941784ccac",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "sha256": "283667531dbd368c0bdd03663a0ed5064a962a2a7a99ffd46ee7df32e41d6596",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   },
   "Aufgaben": {
-    "version": "3.2.2",
+    "version": "3.2.3",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "03004e9309f24d2749c48b309a0862a25cad4c5f6d53dae16789e807b9fdaf4c",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "sha256": "0010c654dd2f0e8df7628b222b8a0b6e23cf9157f0df8e4747c830a8d9f4e64a",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   },
   "LagMonitor": {
-    "version": "3.2.2",
+    "version": "3.2.3",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "8d5b08e61ece7b56e3321e4fdbe8102f7e7a3939730db447cac92a2ec38c909a",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "sha256": "6d49d2d56f845aac01737bc15b32b0ef4c6b9814d19fd7f9bf43a24d0386b5b3",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.2.2",
-    "sha256": "05d8bf810e45790cd9323bfacaeaf3dd9f70b3bafb28e9120617d3b93d6ea723",
-    "notes": "Widgets bleiben hinter der Toolbox und den Einstellungen"
+    "version": "3.2.3",
+    "sha256": "9dc4873a5279edc3b6689304671ec9dc8d122c3bfb9c99afd9826468d6627536",
+    "notes": "Umschalt-Taste funktioniert beim Eintippen wieder, Aufgaben beginnen groß"
   }
 }
