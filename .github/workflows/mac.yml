@@ -1,5 +1,6 @@
 name: Mac-Apps bauen
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['mac/**', '.github/workflows/mac.yml']
