@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.3.1",
+    "version": "3.3.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "29f2ed0c5ed3bede871c71e4a5cc7e82490f1405d3d3178e03fdfcd89311df51",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "sha256": "0aa3cde21536455a8685e5dd050472649ab15169248c91f8f13c61629a0911ff",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   },
   "Startseite": {
-    "version": "3.3.1",
+    "version": "3.3.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "28a8920710855832eede3ca58305240cc5fffea7996b20c17263104d0b62d0e8",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "sha256": "259902ca384f6150ab1a0e0243fd77860901a0c984a3572f070b1609772b1f4c",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   },
   "CloudSync": {
-    "version": "3.3.1",
+    "version": "3.3.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "a104edca0df3c25aa211176fbe63bf5bd697d75ef75af7294ebdd639b1cbc5f9",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "sha256": "6059c1eb1063918936d698f58d744068fe5b32e524304df9d002f497c8aad7b5",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   },
   "AudioPrio": {
-    "version": "3.3.1",
+    "version": "3.3.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "f1f61a6e0fdaf4544821074727852a20a0c72a58b92d265619d621368101d95a",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "sha256": "16b384cf2b9bfe87bb1f4a7fa2ec564ec54400ca6dcec49f1cc662338eb3b5ca",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   },
   "Aufgaben": {
-    "version": "3.3.1",
+    "version": "3.3.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "27f8b7203cb7c84e09c00ce41b2544af5a885702e583e12593aea0b54801a7b3",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "sha256": "a94efdab76f2c2328176e97c5f8536c8ae172d851c6c7da2279ff8045c577ccc",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   },
   "LagMonitor": {
-    "version": "3.3.1",
+    "version": "3.3.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "a9aaba779a6f843b0cbadfa3d90fb0fb1de8ce8545282a340a216f3f64c2a3df",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "sha256": "e2395c4eae4b256c36cd9053c6f1940823087ae098f3a957a17f054b16ae0c67",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.3.1",
-    "sha256": "0a7725b650f3115506a2b9664f02707f33dc84557749a4a2b4c98d783d578cac",
-    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
+    "version": "3.3.2",
+    "sha256": "d961248d9e5af696c2475972dd8b1b20ce16667665b670190be8ddb4c4b76ba5",
+    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
   }
 }
