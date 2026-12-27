@@ -146,6 +146,14 @@ final class AudioModel: ObservableObject {
     @Published var newestSet: Set<String> = [] { didSet { UserDefaults.standard.set(Array(newestSet), forKey: "audioNewestSet") } }
     private var connectedAt: [String: Double] = [:]
     func allowed(_ uid: String) -> Bool { newestOnly ? newestSet.contains(uid) : !newestSet.contains(uid) }
+    /// Standard für neue Geräte wechseln, ohne das ⚡ der bekannten zu ändern
+    func setNewestOnly(_ only: Bool) {
+        guard only != newestOnly else { return }
+        let known = Set(prioOut.map(\.uid) + prioIn.map(\.uid))
+        let boosted = known.filter(allowed)
+        newestOnly = only
+        newestSet = only ? boosted : known.subtracting(boosted)
+    }
     private var known = Set<String>()
     private var timer: Timer?
 
@@ -323,6 +331,10 @@ struct AudioView: View {
                 }.toggleStyle(.switch)
             }
 
+            if m.newest {
+                Text("⚡ an: gewinnt, sobald es verbunden wird (das neueste zuerst). Ohne ⚡ zählt die Reihenfolge.")
+                    .font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
+            }
             Section2(title: "Reihenfolge") {
                 ForEach(Array(list.enumerated()), id: \.element.uid) { i, k in
                     let connected = m.dev(k.uid) != nil
@@ -339,17 +351,19 @@ struct AudioView: View {
                         }
                         Spacer()
                         if active { Image(systemName: "checkmark").foregroundStyle(Color.accentColor).fontWeight(.semibold) }
+                        if m.newest {
+                            let on = m.allowed(k.uid)
+                            Button {
+                                // die Menge hält je nach Einstellung Ausnahmen oder Auswahl – umdrehen passt für beide
+                                if m.newestSet.contains(k.uid) { m.newestSet.remove(k.uid) } else { m.newestSet.insert(k.uid) }
+                            } label: { Image(systemName: on ? "bolt.fill" : "bolt").foregroundStyle(on ? Color.accentColor : .secondary) }
+                            .buttonStyle(.plain).help(on ? "Wird beim Verbinden vorgezogen" : "Wird nicht vorgezogen")
+                        }
                         Menu {
                             Button("Verwenden") { m.setDefault(k.uid, output: output) }.disabled(!connected)
                             Button("Nach oben") { m.move(k.uid, output: output, by: -1) }.disabled(i == 0)
                             Button("Nach unten") { m.move(k.uid, output: output, by: 1) }.disabled(i == list.count - 1)
                             Button("Umbenennen…") { m.rename(k.uid, current: m.name(k.uid, k.name)) }
-                            if m.newest {
-                                let inSet = m.newestSet.contains(k.uid)
-                                Button(m.newestOnly ? (inSet ? "Nicht mehr vorziehen" : "Vorziehen, wenn verbunden") : (inSet ? "Wieder vorziehen" : "Nicht vorziehen")) {
-                                    if inSet { m.newestSet.remove(k.uid) } else { m.newestSet.insert(k.uid) }
-                                }
-                            }
                             Divider()
                             Button("Aus der Liste entfernen", role: .destructive) { m.remove(k.uid, output: output) }
                         } label: { Image(systemName: "ellipsis.circle") }
@@ -364,10 +378,9 @@ struct AudioView: View {
                 Toggle("Bei Trennung zum nächsten wechseln", isOn: $m.fallback).toggleStyle(.switch)
                 Toggle("Zuletzt verbundenes Gerät hat Vorrang", isOn: $m.newest).toggleStyle(.switch)
                 if m.newest {
-                    Picker("Gilt für", selection: $m.newestOnly) {
-                        Text("Alle außer …").tag(false); Text("Nur …").tag(true)
+                    Picker("Neue Geräte", selection: Binding(get: { m.newestOnly }, set: { m.setNewestOnly($0) })) {
+                        Text("mit ⚡").tag(false); Text("ohne ⚡").tag(true)
                     }.pickerStyle(.segmented)
-                    Text(m.newestOnly ? "Geräte über ··· auswählen" : "Ausnahmen über ··· festlegen").font(.caption).foregroundStyle(.secondary)
                 }
             }.controlSize(.small)
         }

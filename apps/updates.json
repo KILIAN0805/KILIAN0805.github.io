@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.3.0",
+    "version": "3.3.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a23941956c048f23dc289711660941818c64e3bb8c0276a28801f9f9dfc751dd",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "sha256": "29f2ed0c5ed3bede871c71e4a5cc7e82490f1405d3d3178e03fdfcd89311df51",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   },
   "Startseite": {
-    "version": "3.3.0",
+    "version": "3.3.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "403c924036f5166b1049a8a214d08f4ab16b6ebf0e0b7c8a205693715cde492b",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "sha256": "28a8920710855832eede3ca58305240cc5fffea7996b20c17263104d0b62d0e8",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   },
   "CloudSync": {
-    "version": "3.3.0",
+    "version": "3.3.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "ffb00912094db1ba6a24347f96b502146e398d79ad797a532f597d0d7905a5bc",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "sha256": "a104edca0df3c25aa211176fbe63bf5bd697d75ef75af7294ebdd639b1cbc5f9",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   },
   "AudioPrio": {
-    "version": "3.3.0",
+    "version": "3.3.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "29a00d8362cf53b14fb785619d32f4aca34bdaf779c2567508dd9a22da822018",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "sha256": "f1f61a6e0fdaf4544821074727852a20a0c72a58b92d265619d621368101d95a",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   },
   "Aufgaben": {
-    "version": "3.3.0",
+    "version": "3.3.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "41b2b43198fa4c516469f44b0fc53044ca4a0cd750da7bd8b5f659231a3ee0bf",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "sha256": "27f8b7203cb7c84e09c00ce41b2544af5a885702e583e12593aea0b54801a7b3",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   },
   "LagMonitor": {
-    "version": "3.3.0",
+    "version": "3.3.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "416396a6b8322a16cb2283d6c3d0a50988e46d5418371fc3f97056e1fd59e0c2",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "sha256": "a9aaba779a6f843b0cbadfa3d90fb0fb1de8ce8545282a340a216f3f64c2a3df",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.3.0",
-    "sha256": "d994352511972d85e1de7b94c7375452eab3a04b9ebce2bf3ecb537fc50f7249",
-    "notes": "Audio: zuletzt verbundenes Gerät kann Vorrang haben (mit Ausnahmen oder nur ausgewählte)"
+    "version": "3.3.1",
+    "sha256": "0a7725b650f3115506a2b9664f02707f33dc84557749a4a2b4c98d783d578cac",
+    "notes": "Audio: ⚡ direkt in der Liste, Reihenfolge per Ziehen bleibt"
   }
 }
