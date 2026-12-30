@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.4",
+    "version": "3.4.5",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "361e1b846865b725df3404a06b6a40e25618cfa105bbc1a1933e319355c3c83c",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "sha256": "a1619aa46dcca11d7a9b15c243066071c17d8d7c5f320b7f79282df8159a9f08",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   },
   "Startseite": {
-    "version": "3.4.4",
+    "version": "3.4.5",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "f0c8c96b5b8c535751b30859785ad60725f12fe533bfb35026898e756bc18fb3",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "sha256": "71428fbaa60474529956d8dc3864b0b4bfceb526f589af0dd08859f20f544d93",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   },
   "CloudSync": {
-    "version": "3.4.4",
+    "version": "3.4.5",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "8c9a0e973fd17cdcc7a9d756d9a9221d87e02b5335bda3138da031e12baf5070",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "sha256": "f1c07e7b818033aeb3de394517b8e1f356b68a66ec44046f83f36fcbd4d4f811",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   },
   "AudioPrio": {
-    "version": "3.4.4",
+    "version": "3.4.5",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "31a18c1f692d849676d61484675f7028993ac41554e8461dcccede919cad9224",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "sha256": "216d6890255b190b9566092c8f26c751d6567110454b1fca5d928e5cddb4357a",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   },
   "Aufgaben": {
-    "version": "3.4.4",
+    "version": "3.4.5",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "f4a978b81a1f5088e373d9c06baf84bb8b40a00448b0999fb35174dcaa6b124a",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "sha256": "137d8cb234d78565a8b190925731957543715780fb7423b32a5d692223af0b4d",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   },
   "LagMonitor": {
-    "version": "3.4.4",
+    "version": "3.4.5",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "06668ebfa41c9531a60dc2c185f821e2b5628f6b6f0ea0a869d73c8fa44ea816",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "sha256": "9fe67bd7d5b451c669231b2804f2fad2f4f7dcfaa560b032f3510d2cf16a10bf",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.4",
-    "sha256": "8d94d9702c2acf0026357f1876f67d3bbb827a907f23e3f4db2577e0d82632f6",
-    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
+    "version": "3.4.5",
+    "sha256": "7238bbf2f0460d8c530c59eb276f566b2df9999daca2b369525359c875028e88",
+    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
   }
 }
