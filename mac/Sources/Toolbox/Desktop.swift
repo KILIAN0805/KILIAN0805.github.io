@@ -644,7 +644,7 @@ struct WidgetContent: View {
                 ForEach(Site.links) { l in
                     Button { Site.open(l.url) } label: {
                         VStack(spacing: 3) {
-                            Image(systemName: l.symbol).font(.system(size: st.line * 1.2)).foregroundStyle(st.hi)
+                            SiteIcon(link: l, size: st.line * 1.3)
                             if st.size.height / CGFloat((Site.links.count + cols - 1) / cols) > st.line * 2.6 { Text(l.name).font(.system(size: st.line * 0.75)).lineLimit(1).foregroundStyle(st.ink) }
                         }.frame(maxWidth: .infinity, minHeight: st.line * 2.2).background(st.ink.opacity(0.08), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }.buttonStyle(.plain)

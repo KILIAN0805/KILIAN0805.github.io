@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.6",
+    "version": "3.4.7",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "31d677a00897dea1b15d473d41f3f47ee656e9b3ed5070b5468d393b64ecff4f",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "sha256": "37f154333c6737c60f9e10f9cda0922f7bb62144c1200e2b6e60695146c402ee",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   },
   "Startseite": {
-    "version": "3.4.6",
+    "version": "3.4.7",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "53fe1b05a44df3e9a81cc5ae898b72a3c9ef71adf0290d9ad34448a123494d86",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "sha256": "ea41692fca6814bf32204ce8886679dda9effd54bde4fcd7c28c9474a75f6355",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   },
   "CloudSync": {
-    "version": "3.4.6",
+    "version": "3.4.7",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "70b127259e97d7ce8743bbe82fa497bce28757b21e72fd34d1c1ad2438ff903d",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "sha256": "1e4a8257a9ae52713cec01417f76500c18c318b689d6264a0b5cffb4b82bf3e8",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   },
   "AudioPrio": {
-    "version": "3.4.6",
+    "version": "3.4.7",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "828c5028c3a334bfd7f5e8129cc90273eb0da675f0d8a65d9852a07887300ebe",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "sha256": "ebb2692ea6672e6b2a874aa21a6e1ab7741716a91ab99ac3e80f57c92cb87e16",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   },
   "Aufgaben": {
-    "version": "3.4.6",
+    "version": "3.4.7",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "5fb93f93dbde4c0ca16203154cff877b69465db17de95f1085cf719bde8d520c",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "sha256": "aed0f3dfb549f57c4fc2d0910d46ca1681e0c4f7b78edd09db41b65446608fcf",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   },
   "LagMonitor": {
-    "version": "3.4.6",
+    "version": "3.4.7",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "843f89ed0d41ebd42b1acb0574858d401d11ce7c2f321f50b702a37fed384d58",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "sha256": "c62a65f7699fc0a66585441b8c261e70ade4b3c47148d9da9e83689b1ec86a9d",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.6",
-    "sha256": "6e718daff550733e00dea7a0592c529fdad73102a9743b75a4267418cf137683",
-    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
+    "version": "3.4.7",
+    "sha256": "37bae4697c90835e6f5843bca536c1ff4e9c6ad8982c83408d6e93922217abb3",
+    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
   }
 }

@@ -4,17 +4,70 @@ import Carbon.HIToolbox
 
 struct SiteLink: Identifiable { let id = UUID(); let name: String; let url: String; let symbol: String }
 
+/// Links kommen von den Kacheln der Startseite – neue Kachel auf der Website = neuer Link, in derselben Reihenfolge.
+final class SiteStore: ObservableObject {
+    static let shared = SiteStore()
+    @Published var links: [SiteLink] = []
+    private var last = Date.distantPast
+
+    init() {
+        let saved = UserDefaults.standard.array(forKey: "siteLinks") as? [[String]] ?? []
+        links = saved.filter { $0.count == 2 }.map { SiteLink(name: $0[0], url: $0[1], symbol: "globe") }
+        if links.isEmpty { links = [SiteLink(name: "Aufgaben", url: Site.home + "aufgaben/", symbol: "checklist"), SiteLink(name: "Apps", url: Site.home + "apps/", symbol: "square.grid.2x2")] }
+        refresh(force: true)
+    }
+
+    func refresh(force: Bool = false) {
+        guard force || Date().timeIntervalSince(last) > 1200, let u = URL(string: Site.home + "?t=\(Int(Date().timeIntervalSince1970))") else { return }
+        last = Date()
+        URLSession.shared.dataTask(with: u) { data, _, _ in
+            guard let data, let html = String(data: data, encoding: .utf8) else { return }
+            let found = Self.parse(html)
+            guard !found.isEmpty else { return }
+            DispatchQueue.main.async {
+                if found.map(\.url) != self.links.map(\.url) || found.map(\.name) != self.links.map(\.name) {
+                    self.links = found
+                    UserDefaults.standard.set(found.map { [$0.name, $0.url] }, forKey: "siteLinks")
+                }
+            }
+        }.resume()
+    }
+
+    static func parse(_ html: String) -> [SiteLink] {
+        let ns = html as NSString
+        guard let tile = try? NSRegularExpression(pattern: #"<a\s+class="tile\b[^"]*"[^>]*\bhref="([^"]+)"[^>]*>(.*?)</a>"#, options: [.dotMatchesLineSeparators, .caseInsensitive]),
+              let h2 = try? NSRegularExpression(pattern: #"<h2[^>]*>(.*?)</h2>"#, options: [.dotMatchesLineSeparators, .caseInsensitive]) else { return [] }
+        var res: [SiteLink] = []
+        for m in tile.matches(in: html, range: NSRange(location: 0, length: ns.length)) {
+            let url = ns.substring(with: m.range(at: 1)), body = ns.substring(with: m.range(at: 2)) as NSString
+            guard url.hasPrefix("http"), let h = h2.firstMatch(in: body as String, range: NSRange(location: 0, length: body.length)) else { continue }
+            var name = body.substring(with: h.range(at: 1))
+            name = name.replacingOccurrences(of: #"<small[^>]*>.*?</small>"#, with: "", options: .regularExpression)
+            name = name.replacingOccurrences(of: #"<[^>]+>"#, with: "", options: .regularExpression)
+                .replacingOccurrences(of: "&amp;", with: "&").trimmingCharacters(in: .whitespacesAndNewlines)
+            if !name.isEmpty, !res.contains(where: { $0.url == url }) { res.append(SiteLink(name: name, url: url, symbol: "globe")) }
+        }
+        return res
+    }
+}
+
+/// Icon der Seite (dasselbe, das das iPad für die Web-App nimmt), sonst ein Symbol.
+struct SiteIcon: View {
+    let link: SiteLink
+    var size: CGFloat = 18
+    var body: some View {
+        if link.symbol == "globe", let u = URL(string: (link.url.hasSuffix("/") ? link.url : link.url + "/") + "apple-touch-icon.png") {
+            AsyncImage(url: u) { img in img.resizable().scaledToFit() } placeholder: { Image(systemName: "globe").foregroundStyle(Color.accentColor) }
+                .frame(width: size, height: size).clipShape(RoundedRectangle(cornerRadius: size * 0.22))
+        } else {
+            Image(systemName: link.symbol).frame(width: size).foregroundStyle(Color.accentColor)
+        }
+    }
+}
+
 enum Site {
     static let home = "https://kilian0805.github.io/"
-    static let links: [SiteLink] = [
-        SiteLink(name: "Startseite", url: home, symbol: "house"),
-        SiteLink(name: "Webshooter", url: home + "webshooter/", symbol: "hand.raised"),
-        SiteLink(name: "Aufgaben", url: home + "aufgaben/", symbol: "checklist"),
-        SiteLink(name: "Physik-Quiz", url: home + "physik/", symbol: "atom"),
-        SiteLink(name: "Apps", url: home + "apps/", symbol: "square.grid.2x2"),
-        SiteLink(name: "Sallust Lern-Arena", url: home + "sallust/", symbol: "book"),
-        SiteLink(name: "Chemie 8B", url: home + "Philipp-Chemie-schulaufgabe/", symbol: "flask"),
-    ]
+    static var links: [SiteLink] { [SiteLink(name: "Startseite", url: home, symbol: "house")] + SiteStore.shared.links }
     static func open(_ s: String) { if let u = URL(string: s) { NSWorkspace.shared.open(u) } }
 
     static func results(_ q: String) -> [SiteLink] {
@@ -32,6 +85,7 @@ enum Site {
 
 struct LinksView: View {
     @State private var q = ""
+    @ObservedObject private var store = SiteStore.shared
     var body: some View {
         VStack(spacing: 10) {
             SearchField(text: $q) { if let f = Site.results(q).first { Site.open(f.url) } }
@@ -40,7 +94,7 @@ struct LinksView: View {
                 ForEach(Array(items.enumerated()), id: \.element.id) { i, l in
                     Button { Site.open(l.url) } label: {
                         Row(last: i == items.count - 1) {
-                            Image(systemName: l.symbol).frame(width: 20).foregroundStyle(Color.accentColor)
+                            SiteIcon(link: l, size: 20)
                             Text(l.name).lineLimit(1)
                             Spacer()
                             Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.tertiary)
@@ -50,6 +104,7 @@ struct LinksView: View {
             }
             Text("Suche überall: ⌃⌥S").font(.caption).foregroundStyle(.secondary)
         }
+        .onAppear { store.refresh() }
     }
 }
 
