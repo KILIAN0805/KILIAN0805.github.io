@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.0",
+    "version": "3.4.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "2a2d055befd0b720ebb02cab7e56ae197b584e6a60cd00a96d846b984a3e1d86",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "sha256": "20a9473c9bc4100ba7f305027eebb6244f013686b2e632c78ed2e89e4783f397",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   },
   "Startseite": {
-    "version": "3.4.0",
+    "version": "3.4.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "16f5e98a7d7abb32bd944f8caae2f85d758559aa75d2c01afafc5ba7f283a2ef",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "sha256": "a695addafe9792bb7923a619aae76fa896687dc9fcdb86fd3099915a1cb87e71",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   },
   "CloudSync": {
-    "version": "3.4.0",
+    "version": "3.4.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "4e1ebbfeeda05abc7ec91ad30b4874ada9e6d4c3195993562ce01a1f18964158",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "sha256": "931dd0d340aa8e7d4565862a93966854e42f2d83a2d5e73b3ebf904dc194cc1a",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   },
   "AudioPrio": {
-    "version": "3.4.0",
+    "version": "3.4.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "49e7551c64411f5493a156b6753594861f5bf86795c2a5abacbe3f72135c738a",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "sha256": "4879ad0f7f041ef7008c6f616b9c3b33e9e5df72ae395305423c544c95f7488d",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   },
   "Aufgaben": {
-    "version": "3.4.0",
+    "version": "3.4.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "29a04f98e0d75b85e2306436605dfce656032899ebca936cdbea761d9c3e9f7c",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "sha256": "2c69ae6e651f149ad5c7741fb353b04165fdfa865b6a2ebfa18fd13782d5d162",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   },
   "LagMonitor": {
-    "version": "3.4.0",
+    "version": "3.4.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "2e5cd756f2429b464d5523362b2ba869c8f1f0fc3005d1385426e4dadb849402",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "sha256": "169f1959fd902ec089752fe95e5334f3f185f88b13e99c5fdd2c83c041ed2bc4",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.0",
-    "sha256": "bfd70273b10c57b2c8503dad3b9224c43eb276ae361629d6cfa7efb18e798b49",
-    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
+    "version": "3.4.1",
+    "sha256": "f1deb94a150cb5754f07e4ca36a43800009309176b244ce40c2f10873e82b2d3",
+    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
   }
 }
