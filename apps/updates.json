@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.5",
+    "version": "3.4.6",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a1619aa46dcca11d7a9b15c243066071c17d8d7c5f320b7f79282df8159a9f08",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "sha256": "31d677a00897dea1b15d473d41f3f47ee656e9b3ed5070b5468d393b64ecff4f",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   },
   "Startseite": {
-    "version": "3.4.5",
+    "version": "3.4.6",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "71428fbaa60474529956d8dc3864b0b4bfceb526f589af0dd08859f20f544d93",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "sha256": "53fe1b05a44df3e9a81cc5ae898b72a3c9ef71adf0290d9ad34448a123494d86",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   },
   "CloudSync": {
-    "version": "3.4.5",
+    "version": "3.4.6",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "f1c07e7b818033aeb3de394517b8e1f356b68a66ec44046f83f36fcbd4d4f811",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "sha256": "70b127259e97d7ce8743bbe82fa497bce28757b21e72fd34d1c1ad2438ff903d",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   },
   "AudioPrio": {
-    "version": "3.4.5",
+    "version": "3.4.6",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "216d6890255b190b9566092c8f26c751d6567110454b1fca5d928e5cddb4357a",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "sha256": "828c5028c3a334bfd7f5e8129cc90273eb0da675f0d8a65d9852a07887300ebe",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   },
   "Aufgaben": {
-    "version": "3.4.5",
+    "version": "3.4.6",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "137d8cb234d78565a8b190925731957543715780fb7423b32a5d692223af0b4d",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "sha256": "5fb93f93dbde4c0ca16203154cff877b69465db17de95f1085cf719bde8d520c",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   },
   "LagMonitor": {
-    "version": "3.4.5",
+    "version": "3.4.6",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "9fe67bd7d5b451c669231b2804f2fad2f4f7dcfaa560b032f3510d2cf16a10bf",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "sha256": "843f89ed0d41ebd42b1acb0574858d401d11ce7c2f321f50b702a37fed384d58",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.5",
-    "sha256": "7238bbf2f0460d8c530c59eb276f566b2df9999daca2b369525359c875028e88",
-    "notes": "Toolbox wieder schmal, wächst bei ausgeblendeter Taskleiste nach unten"
+    "version": "3.4.6",
+    "sha256": "6e718daff550733e00dea7a0592c529fdad73102a9743b75a4267418cf137683",
+    "notes": "Toolbox springt nicht mehr hoch, alle 6 Tabs passen in die normale Breite"
   }
 }
