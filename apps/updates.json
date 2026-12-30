@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.1",
+    "version": "3.4.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "20a9473c9bc4100ba7f305027eebb6244f013686b2e632c78ed2e89e4783f397",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "sha256": "fdae8df9d9d520c50df2b3b8ecd13fe53d1d9e7794b79b29b937a7ccd6ad98c4",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   },
   "Startseite": {
-    "version": "3.4.1",
+    "version": "3.4.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "a695addafe9792bb7923a619aae76fa896687dc9fcdb86fd3099915a1cb87e71",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "sha256": "2006c542851f9a0a7fc16d930f29ffe7eec997b21072f9ae964b540bb2b636c3",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   },
   "CloudSync": {
-    "version": "3.4.1",
+    "version": "3.4.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "931dd0d340aa8e7d4565862a93966854e42f2d83a2d5e73b3ebf904dc194cc1a",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "sha256": "942a0e446449d54664194fe6cf335042b2d992d47b58c4d4b0164dfeec55cce2",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   },
   "AudioPrio": {
-    "version": "3.4.1",
+    "version": "3.4.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "4879ad0f7f041ef7008c6f616b9c3b33e9e5df72ae395305423c544c95f7488d",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "sha256": "6df460a6eaafdc522e341954b861f4048ff636f4ae9e4610ec925a8a9a6a2bfa",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   },
   "Aufgaben": {
-    "version": "3.4.1",
+    "version": "3.4.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "2c69ae6e651f149ad5c7741fb353b04165fdfa865b6a2ebfa18fd13782d5d162",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "sha256": "ca588024f339ee3eb921ea60220d25566b4ad55d6d239cd1085bc5e9bb02c657",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   },
   "LagMonitor": {
-    "version": "3.4.1",
+    "version": "3.4.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "169f1959fd902ec089752fe95e5334f3f185f88b13e99c5fdd2c83c041ed2bc4",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "sha256": "73e8f6194f433e5895e9e440abc6526e2fac5118eba142b1ace9d0a23daefc80",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.1",
-    "sha256": "f1deb94a150cb5754f07e4ca36a43800009309176b244ce40c2f10873e82b2d3",
-    "notes": "Putzmodus schließt Lenovo Vantage, roter Punkt nur noch bei stummem Mikro"
+    "version": "3.4.2",
+    "sha256": "367d8684f08897f6a152f747d80dd248dec549819990f50c69b3c6e60e22fbf4",
+    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
   }
 }
