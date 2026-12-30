@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.2",
+    "version": "3.4.3",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "fdae8df9d9d520c50df2b3b8ecd13fe53d1d9e7794b79b29b937a7ccd6ad98c4",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "sha256": "3a2da0a981cdc06fdccb0092069556c46306fd769589fdadd0da43a8a0522d56",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   },
   "Startseite": {
-    "version": "3.4.2",
+    "version": "3.4.3",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "2006c542851f9a0a7fc16d930f29ffe7eec997b21072f9ae964b540bb2b636c3",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "sha256": "e19fbeccef1429df260ef3162141906d41f5624b823529bb6849bce4ae7c7017",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   },
   "CloudSync": {
-    "version": "3.4.2",
+    "version": "3.4.3",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "942a0e446449d54664194fe6cf335042b2d992d47b58c4d4b0164dfeec55cce2",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "sha256": "332e100b006ae5c444e78fcc4709bf7ac9ede1ac53093011df3296b3d3135bcd",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   },
   "AudioPrio": {
-    "version": "3.4.2",
+    "version": "3.4.3",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "6df460a6eaafdc522e341954b861f4048ff636f4ae9e4610ec925a8a9a6a2bfa",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "sha256": "eb1af3a258adcfdaa4c6b6bde2a69b862a9e06c8b5fb8818a6e94171bce9fbec",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   },
   "Aufgaben": {
-    "version": "3.4.2",
+    "version": "3.4.3",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "ca588024f339ee3eb921ea60220d25566b4ad55d6d239cd1085bc5e9bb02c657",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "sha256": "6ed3b3c35cf3140b709baa16f85efc544a663d61b9882e2720cf8092631877b5",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   },
   "LagMonitor": {
-    "version": "3.4.2",
+    "version": "3.4.3",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "73e8f6194f433e5895e9e440abc6526e2fac5118eba142b1ace9d0a23daefc80",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "sha256": "e8d2bd51308849e3a03404e58cafb3ead849bfea2778c1dbf682d9a136b2f239",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.2",
-    "sha256": "367d8684f08897f6a152f747d80dd248dec549819990f50c69b3c6e60e22fbf4",
-    "notes": "Putzmodus hält Helligkeit und Ton fest, WLANs wie Hotspots als Ort ausschließen, roter Punkt abschaltbar"
+    "version": "3.4.3",
+    "sha256": "bf81cb118f1b91bc3e7a8bd7267407813041d45b6f091bff8e10844afdf2b735",
+    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
   }
 }
