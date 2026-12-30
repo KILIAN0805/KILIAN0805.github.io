@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.3",
+    "version": "3.4.4",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "3a2da0a981cdc06fdccb0092069556c46306fd769589fdadd0da43a8a0522d56",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "sha256": "361e1b846865b725df3404a06b6a40e25618cfa105bbc1a1933e319355c3c83c",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   },
   "Startseite": {
-    "version": "3.4.3",
+    "version": "3.4.4",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "e19fbeccef1429df260ef3162141906d41f5624b823529bb6849bce4ae7c7017",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "sha256": "f0c8c96b5b8c535751b30859785ad60725f12fe533bfb35026898e756bc18fb3",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   },
   "CloudSync": {
-    "version": "3.4.3",
+    "version": "3.4.4",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "332e100b006ae5c444e78fcc4709bf7ac9ede1ac53093011df3296b3d3135bcd",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "sha256": "8c9a0e973fd17cdcc7a9d756d9a9221d87e02b5335bda3138da031e12baf5070",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   },
   "AudioPrio": {
-    "version": "3.4.3",
+    "version": "3.4.4",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "eb1af3a258adcfdaa4c6b6bde2a69b862a9e06c8b5fb8818a6e94171bce9fbec",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "sha256": "31a18c1f692d849676d61484675f7028993ac41554e8461dcccede919cad9224",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   },
   "Aufgaben": {
-    "version": "3.4.3",
+    "version": "3.4.4",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "6ed3b3c35cf3140b709baa16f85efc544a663d61b9882e2720cf8092631877b5",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "sha256": "f4a978b81a1f5088e373d9c06baf84bb8b40a00448b0999fb35174dcaa6b124a",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   },
   "LagMonitor": {
-    "version": "3.4.3",
+    "version": "3.4.4",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "e8d2bd51308849e3a03404e58cafb3ead849bfea2778c1dbf682d9a136b2f239",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "sha256": "06668ebfa41c9531a60dc2c185f821e2b5628f6b6f0ea0a869d73c8fa44ea816",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.3",
-    "sha256": "bf81cb118f1b91bc3e7a8bd7267407813041d45b6f091bff8e10844afdf2b735",
-    "notes": "Lag-Monitor: bei neuem Ort wieder „Später“"
+    "version": "3.4.4",
+    "sha256": "8d94d9702c2acf0026357f1876f67d3bbb827a907f23e3f4db2577e0d82632f6",
+    "notes": "Toolbox folgt der ausgeblendeten Taskleiste, Tab-Namen nicht mehr abgeschnitten, Putzmodus direkt startbar"
   }
 }
