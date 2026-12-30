@@ -101,6 +101,8 @@ struct RootView: View {
             if AppConfig.modules.count > 1 && fixed == nil {
                 HStack(spacing: 6) {
                     TabBar(selection: $tab)
+                    Button { CleanWindow.open() } label: { Image(systemName: "lock.fill").font(.system(size: 14)) }
+                        .buttonStyle(.borderless).help("Putzmodus: Tastatur und Trackpad sperren")
                     Button { SettingsWindow.open() } label: { Image(systemName: "gearshape").font(.system(size: 15)) }
                         .buttonStyle(.borderless).help("Einstellungen")
                 }
@@ -108,6 +110,7 @@ struct RootView: View {
                 HStack {
                     Text(fixed?.title ?? AppConfig.name).font(.title3.weight(.semibold))
                     Spacer()
+                    Button { CleanWindow.open() } label: { Image(systemName: "lock.fill") }.buttonStyle(.borderless).help("Putzmodus")
                     Button { SettingsWindow.open() } label: { Image(systemName: "gearshape") }.buttonStyle(.borderless).help("Einstellungen")
                 }
             }

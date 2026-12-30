@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.3.2",
+    "version": "3.4.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "0aa3cde21536455a8685e5dd050472649ab15169248c91f8f13c61629a0911ff",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "sha256": "2a2d055befd0b720ebb02cab7e56ae197b584e6a60cd00a96d846b984a3e1d86",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   },
   "Startseite": {
-    "version": "3.3.2",
+    "version": "3.4.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "259902ca384f6150ab1a0e0243fd77860901a0c984a3572f070b1609772b1f4c",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "sha256": "16f5e98a7d7abb32bd944f8caae2f85d758559aa75d2c01afafc5ba7f283a2ef",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   },
   "CloudSync": {
-    "version": "3.3.2",
+    "version": "3.4.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "6059c1eb1063918936d698f58d744068fe5b32e524304df9d002f497c8aad7b5",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "sha256": "4e1ebbfeeda05abc7ec91ad30b4874ada9e6d4c3195993562ce01a1f18964158",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   },
   "AudioPrio": {
-    "version": "3.3.2",
+    "version": "3.4.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "16b384cf2b9bfe87bb1f4a7fa2ec564ec54400ca6dcec49f1cc662338eb3b5ca",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "sha256": "49e7551c64411f5493a156b6753594861f5bf86795c2a5abacbe3f72135c738a",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   },
   "Aufgaben": {
-    "version": "3.3.2",
+    "version": "3.4.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "a94efdab76f2c2328176e97c5f8536c8ae172d851c6c7da2279ff8045c577ccc",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "sha256": "29a04f98e0d75b85e2306436605dfce656032899ebca936cdbea761d9c3e9f7c",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   },
   "LagMonitor": {
-    "version": "3.3.2",
+    "version": "3.4.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "e2395c4eae4b256c36cd9053c6f1940823087ae098f3a957a17f054b16ae0c67",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "sha256": "2e5cd756f2429b464d5523362b2ba869c8f1f0fc3005d1385426e4dadb849402",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.3.2",
-    "sha256": "d961248d9e5af696c2475972dd8b1b20ce16667665b670190be8ddb4c4b76ba5",
-    "notes": "Audio passt ohne Scrollen auf den Bildschirm"
+    "version": "3.4.0",
+    "sha256": "bfd70273b10c57b2c8503dad3b9224c43eb276ae361629d6cfa7efb18e798b49",
+    "notes": "Putzmodus in der Toolbox: Tastatur, Trackpad und Klicks sperren"
   }
 }
