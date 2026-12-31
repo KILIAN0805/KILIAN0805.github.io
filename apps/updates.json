@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.5.2",
+    "version": "3.6.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a9a8d91ae872c3536d8c3842c8d363c9d5bdc46883e6e0df9703a8e900be9a69",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "sha256": "6fb2eb832cb86d70032634759106734335d2f873cfd7c33240faaa2a4ae9519d",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   },
   "Startseite": {
-    "version": "3.5.2",
+    "version": "3.6.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "fef4b5b9a4f6e94cc92669248d37b38bbdbd6a6a865ef9c3076f7895f93b04bd",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "sha256": "83a44706475fd8fe29372fa9a57f5104f2941b4e8c02472147df7dde81958d3e",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   },
   "CloudSync": {
-    "version": "3.5.2",
+    "version": "3.6.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "9a01461d9df6d043d66b7cf2e104318375cf891fe75402dc8998737bbbbd69d6",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "sha256": "5af563739a831b23800caff5ec61e982ff192b4d25f9a7ef9051884897bdf971",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   },
   "AudioPrio": {
-    "version": "3.5.2",
+    "version": "3.6.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "97d722944d60332b7d2ce5800f989cad1037487456b263a9a014887664e2f693",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "sha256": "b9476d4e9f97b44a1a6722a36912f6f6d31df58977f708f82b6c09c7dde1def6",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   },
   "Aufgaben": {
-    "version": "3.5.2",
+    "version": "3.6.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "0cc50d20fc4bb8d5a625106496f1337c138ff346949ff55679c02f0cad556bb9",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "sha256": "3e5eb006c42d8d6d2bd19779c08365ea24337be21a7096ab3f244cf793b47858",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   },
   "LagMonitor": {
-    "version": "3.5.2",
+    "version": "3.6.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "b406dc5b284dc20368636dd4df8df2c5f7431d339427ba6e86a5ba709f084a72",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "sha256": "c99ab9404220df4966f49dcaec4ba345f2deb8717bd51ba85bf75895d9e98948",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.5.2",
-    "sha256": "e4a036ac07594d9571a8fdcab7cc33d0015d458f2451b2be67f6b83246fe0131",
-    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
+    "version": "3.6.0",
+    "sha256": "30c35fc7634e4b95550e914bb5d2875916d3de5a7173a510e7aed8192cbfebfb",
+    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
   }
 }

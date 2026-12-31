@@ -1,6 +1,7 @@
 import SwiftUI
 import AppKit
 import Carbon.HIToolbox
+import ApplicationServices
 
 struct SiteLink: Identifiable { let id = UUID(); let name: String; let url: String; let symbol: String }
 
@@ -83,6 +84,81 @@ enum Site {
     }
 }
 
+/// Ein Eintrag in der Suchleiste: Seite oder Befehl (Audio wechseln, Aufgabe anlegen …).
+struct PaletteItem: Identifiable {
+    let id = UUID(); let name: String; let symbol: String; var hint = ""; var link: SiteLink? = nil; let run: () -> Void
+}
+
+enum Palette {
+    static func commands(_ q: String) -> [(item: PaletteItem, words: String, always: Bool)] {
+        var c: [(PaletteItem, String, Bool)] = []
+        if AppConfig.has(.audio) {
+            let a = AudioModel.shared
+            for d in a.devices {
+                if d.hasOutput, a.defaultOut != d.uid { c.append((PaletteItem(name: a.name(d.uid, d.name), symbol: "speaker.wave.2", hint: "Ton hierauf") { a.setDefault(d.uid, output: true) }, "audio ton lautsprecher kopfhörer wechseln", false)) }
+                if d.hasInput, a.defaultIn != d.uid { c.append((PaletteItem(name: a.name(d.uid, d.name), symbol: "mic", hint: "Mikro hierauf") { a.setDefault(d.uid, output: false) }, "audio mikro mikrofon wechseln", false)) }
+            }
+            c.append((PaletteItem(name: a.micMuted ? "Mikro einschalten" : "Mikro stumm", symbol: "mic.slash") { a.toggleMicWithHUD() }, "mute mikrofon stumm", false))
+        }
+        if AppConfig.has(.tasks) {
+            let t = q.trimmingCharacters(in: .whitespaces)
+            if t.count > 1 {
+                let r = QuickParse.parse(t, cats: TasksModel.shared.cats)
+                let when = r.due.map { " · " + $0.formatted(.dateTime.weekday(.abbreviated).day().month()) } ?? ""
+                c.append((PaletteItem(name: "Aufgabe: " + (r.cat.isEmpty ? "" : r.cat + " · ") + r.text + when, symbol: "plus.circle", hint: "Anlegen") { TasksModel.shared.quickAdd(t) }, "*", true))
+            }
+        }
+        if AppConfig.has(.sync) { c.append((PaletteItem(name: "Jetzt synchronisieren", symbol: "arrow.triangle.2.circlepath") { SyncModel.shared.runAll() }, "sync icloud onedrive", false)) }
+        if AppConfig.has(.lag) {
+            c.append((PaletteItem(name: "Lag-Verlauf", symbol: "waveform.path.ecg") { LagWindows.history() }, "lag ping internet protokoll verlauf", false))
+            c.append((PaletteItem(name: "Räume verwalten", symbol: "house") { LagWindows.rooms() }, "lag räume orte wlan zimmer", false))
+            c.append((PaletteItem(name: "Speedtest", symbol: "speedometer") { LagWindows.speed() }, "lag internet geschwindigkeit speed test", false))
+        }
+        if AppConfig.has(.desktop) { c.append((PaletteItem(name: "Widgets aus/ein", symbol: "rectangle.on.rectangle") { DesktopModel.shared.toggleAll() }, "desktop widgets ausblenden", false)) }
+        c.append((PaletteItem(name: "Putzmodus starten", symbol: "lock.fill") { CleanMode.shared.start() }, "putzen sperren tastatur trackpad reinigen", false))
+        c.append((PaletteItem(name: "Einstellungen", symbol: "gearshape") { SettingsWindow.open() }, "einstellungen optionen", false))
+        return c
+    }
+
+    static func items(_ q: String) -> [PaletteItem] {
+        let t = q.trimmingCharacters(in: .whitespaces).lowercased()
+        let links = Site.results(q).map { l in PaletteItem(name: l.name, symbol: l.symbol, link: l) { Site.open(l.url) } }
+        guard !t.isEmpty else { return links }
+        let cmds = commands(q)
+        let hits = cmds.filter { !$0.always && ($0.item.name.lowercased().contains(t) || $0.words.contains(t)) }.prefix(6).map(\.item)
+        let adds = cmds.filter(\.always).map(\.item)
+        // Seiten, dann „Aufgabe anlegen“, dann Websuche (die steht bei Site.results ganz hinten)
+        let pages = links.filter { $0.link?.symbol != "magnifyingglass" }, web = links.filter { $0.link?.symbol == "magnifyingglass" }
+        return Array(hits) + pages + adds + web
+    }
+}
+
+/// Zweimal kurz ⌃ drücken öffnet die Suchleiste (braucht die Bedienungshilfen-Freigabe wie der Putzmodus).
+final class DoubleControl {
+    static let shared = DoubleControl()
+    private var down = false, dirty = false
+    private var lastUp = Date.distantPast
+    private var monitors: [Any] = []
+    func start() {
+        guard monitors.isEmpty else { return }
+        let h: (NSEvent) -> Void = { [weak self] e in self?.handle(e) }
+        if let g = NSEvent.addGlobalMonitorForEvents(matching: [.flagsChanged, .keyDown], handler: h) { monitors.append(g) }
+        if let l = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown], handler: { h($0); return $0 }) { monitors.append(l) }
+    }
+    private func handle(_ e: NSEvent) {
+        if e.type == .keyDown { dirty = true; lastUp = .distantPast; return }
+        let ctrl = e.modifierFlags.intersection(.deviceIndependentFlagsMask) == .control
+        let none = e.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty
+        if ctrl && !down {
+            down = true
+            if !dirty && Date().timeIntervalSince(lastUp) < 0.4 { lastUp = .distantPast; DispatchQueue.main.async { Hotkey.shared.toggle() } }
+            dirty = false
+        } else if none && down {
+            down = false; lastUp = dirty ? .distantPast : Date(); dirty = false
+        } else if !ctrl && !none { dirty = true }
+    }
+}
+
 struct LinksView: View {
     @State private var q = ""
     @ObservedObject private var store = SiteStore.shared
@@ -102,7 +178,7 @@ struct LinksView: View {
                     }.buttonStyle(.plain)
                 }
             }
-            Text("Suche überall: ⌃⌥S").font(.caption).foregroundStyle(.secondary)
+            Text("Suche überall: ⌃ zweimal drücken oder ⌃⌥S").font(.caption).foregroundStyle(.secondary)
         }
         .onAppear { store.refresh() }
     }
@@ -141,6 +217,7 @@ final class Hotkey {
         if AppConfig.has(.links) {
             RegisterEventHotKey(UInt32(kVK_ANSI_S), UInt32(controlKey | optionKey), EventHotKeyID(signature: OSType(0x6B303835), id: 1), GetApplicationEventTarget(), 0, &ref)
         }
+        if AppConfig.has(.links), AXIsProcessTrusted() { DoubleControl.shared.start() }
         if AppConfig.has(.audio) {
             RegisterEventHotKey(UInt32(kVK_ANSI_M), UInt32(controlKey | optionKey), EventHotKeyID(signature: OSType(0x6B303835), id: 2), GetApplicationEventTarget(), 0, &micRef)
         }
@@ -174,12 +251,12 @@ struct SpotlightView: View {
     @State private var sel = 0
     @FocusState private var focus: Bool
     var body: some View {
-        let items = Site.results(q)
+        let items = Palette.items(q)
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").font(.title2).foregroundStyle(.secondary)
-                TextField("Suchen", text: $q).textFieldStyle(.plain).font(.title2).focused($focus)
-                    .onSubmit { if items.indices.contains(sel) { Site.open(items[sel].url); close() } }
+                TextField("Suchen, Befehl oder Aufgabe", text: $q).textFieldStyle(.plain).font(.title2).focused($focus)
+                    .onSubmit { if items.indices.contains(sel) { close(); items[sel].run() } }
                     .onChange(of: q) { _, _ in sel = 0 }
             }
             .padding(16)
@@ -188,15 +265,17 @@ struct SpotlightView: View {
                 VStack(spacing: 2) {
                     ForEach(Array(items.enumerated()), id: \.element.id) { i, l in
                         HStack(spacing: 10) {
-                            Image(systemName: l.symbol).frame(width: 22).foregroundStyle(i == sel ? .white : .accentColor)
+                            if let link = l.link, link.symbol == "globe" { SiteIcon(link: link, size: 22) }
+                            else { Image(systemName: l.symbol).frame(width: 22).foregroundStyle(i == sel ? .white : .accentColor) }
                             Text(l.name).lineLimit(1)
                             Spacer()
+                            if !l.hint.isEmpty { Text(l.hint).font(.caption).foregroundStyle(i == sel ? .white.opacity(0.8) : .secondary) }
                         }
                         .padding(.horizontal, 12).padding(.vertical, 8)
                         .foregroundStyle(i == sel ? .white : .primary)
                         .background(i == sel ? Color.accentColor : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .contentShape(Rectangle())
-                        .onTapGesture { Site.open(l.url); close() }
+                        .onTapGesture { close(); l.run() }
                     }
                 }.padding(8)
             }

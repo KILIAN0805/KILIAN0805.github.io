@@ -4,8 +4,81 @@ import Charts
 import CoreWLAN
 import CoreLocation
 
-struct LagSample: Identifiable { let id = UUID(); let t: Date; let net: Int; let gw: Int } // ms, -1 = weg, -2 = unbekannt
-struct LagIncident: Identifiable { let id = UUID(); var start: Date; var end: Date; var maxMs = 0; var lost = 0; var router = false; var place = "" }
+struct LagSample: Identifiable { let id = UUID(); let t: Date; let net: Int; let gw: Int; var ap = -2 } // ms, -1 = weg, -2 = unbekannt
+
+struct LagIncident: Identifiable {
+    let id = UUID()
+    var start: Date; var end: Date
+    var maxMs = 0; var lost = 0; var router = false; var place = ""
+    // für die Ursachen-Suche (siehe LagDiagnosis)
+    var samples = 0, apSamples = 0, apBad = 0, gwBad = 0, netBad = 0, signal = -1, crowd = -1
+    var apKnown = false, direct = false, wired = false, roamed = false, onBattery = false
+    var traffic = 0.0
+    var diag: String? = nil, tip: String? = nil
+    var cause: String { diag ?? (router ? "Router/WLAN" : "Internet") }
+    var seconds: Double { max(1, end.timeIntervalSince(start)) }
+}
+
+/// Eine Minute im Verlauf. Fehlt eine Minute, lief die Messung nicht.
+struct LagMinute { var t: Date; var avg = -1, maxMs = 0, lost = 0, count = 0; var offline = false; var place = "" }
+
+enum LagFiles {
+    static var dir: URL {
+        let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Toolbox/Lag", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }
+    static var csv: URL { dir.appendingPathComponent("lags.csv") }
+    static func history(_ d: Date) -> URL { dir.appendingPathComponent("verlauf-\(Self.month.string(from: d)).csv") }
+    static let month: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
+    static let stamp: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm:ss"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
+    static let minute: DateFormatter = { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm"; f.locale = Locale(identifier: "en_US_POSIX"); return f }()
+
+    static func append(_ url: URL, _ line: String) {
+        let data = Data(line.utf8)
+        if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(data); try? h.close() }
+        else { try? data.write(to: url) }
+    }
+    static func clean(_ s: String?) -> String { (s ?? "").replacingOccurrences(of: ";", with: ",").replacingOccurrences(of: "\n", with: " ") }
+
+    static func save(_ i: LagIncident) {
+        if !FileManager.default.fileExists(atPath: csv.path) { append(csv, "Start;Ende;Sekunden;Max ms;Verloren;Ursache;WLAN %;Ort;Diagnose;Tipp\n") }
+        append(csv, "\(stamp.string(from: i.start));\(stamp.string(from: i.end));\(Int(i.seconds));\(i.maxMs);\(i.lost);\(i.router ? "Router / WLAN" : "Internet");\(i.signal >= 0 ? String(i.signal) : "");\(i.place);\(clean(i.diag));\(clean(i.tip))\n")
+    }
+
+    static func loadAll() -> [LagIncident] {
+        guard let text = try? String(contentsOf: csv, encoding: .utf8) else { return [] }
+        var res: [LagIncident] = []
+        for line in text.split(separator: "\n").dropFirst() {
+            let p = line.split(separator: ";", omittingEmptySubsequences: false).map(String.init)
+            guard p.count >= 6, let st = stamp.date(from: p[0]) else { continue }
+            var i = LagIncident(start: st, end: st.addingTimeInterval(Double(p[2]) ?? 1))
+            i.maxMs = Int(p[3]) ?? 0; i.lost = Int(p[4]) ?? 0; i.router = p[5].hasPrefix("Router")
+            if p.count > 6 { i.signal = Int(p[6]) ?? -1 }
+            if p.count > 7 { i.place = p[7] }
+            if p.count > 8, !p[8].isEmpty { i.diag = p[8] }
+            if p.count > 9, !p[9].isEmpty { i.tip = p[9] }
+            res.append(i)
+        }
+        return res
+    }
+
+    static func minutes(from: Date, to: Date) -> [LagMinute] {
+        var res: [LagMinute] = []
+        var m = Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: from))!
+        while m <= to {
+            if let text = try? String(contentsOf: history(m), encoding: .utf8) {
+                for line in text.split(separator: "\n") {
+                    let p = line.split(separator: ";", omittingEmptySubsequences: false).map(String.init)
+                    guard p.count >= 6, let t = minute.date(from: p[0]), t >= from, t < to else { continue }
+                    res.append(LagMinute(t: t, avg: Int(p[1]) ?? -1, maxMs: Int(p[2]) ?? 0, lost: Int(p[3]) ?? 0, count: Int(p[4]) ?? 0, offline: p[5] == "1", place: p.count > 6 ? p[6] : ""))
+                }
+            }
+            m = Calendar.current.date(byAdding: .month, value: 1, to: m)!
+        }
+        return res
+    }
+}
 
 final class LagModel: ObservableObject {
     static let shared = LagModel()
@@ -21,28 +94,53 @@ final class LagModel: ObservableObject {
     // ---------- Orte: jeder WLAN-Sender (Router, Repeater, Powerline) hat eine eigene Kennung (BSSID).
     // macOS gibt sie nur mit Standortfreigabe heraus.
     @Published var bssid: String?
+    @Published var ssid: String?
+    @Published var signal = -1
     @Published var placeNames: [String: String] = UserDefaults.standard.dictionary(forKey: "lagPlaces") as? [String: String] ?? [:] { didSet { UserDefaults.standard.set(placeNames, forKey: "lagPlaces") } }
     var placeSeconds: [String: Double] = UserDefaults.standard.dictionary(forKey: "lagPlaceTime") as? [String: Double] ?? [:]
+    var placeReset: [String: Double] = UserDefaults.standard.dictionary(forKey: "lagPlaceReset") as? [String: Double] ?? [:]
+    @Published var excluded: [String] = UserDefaults.standard.stringArray(forKey: "lagExcluded") ?? [] { didSet { UserDefaults.standard.set(excluded, forKey: "lagExcluded") } }
     private let loc = CLLocationManager()
     private var tickCount = 0
+    var apIP: String?
+    var apIsGateway = false
+    private var traffic = 0.0
+    private var lastBytes: UInt64 = 0
+    private var lastBytesT = Date()
+    private var crowd = -1
+    private var crowdT = Date.distantPast
+    private var onBattery = false
+
+    init() {
+        incidents = Array(LagFiles.loadAll().suffix(50).reversed())
+        // angefangene Minute beim Beenden (auch fürs Update) noch speichern
+        NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification, object: nil, queue: .main) { _ in LagModel.shared.flushMinute() }
+    }
+
+    var placeKey: String {
+        if let s = ssid, excluded.contains(s) { return "" }
+        if let b = bssid { return b }
+        return ssid == nil && gateway != nil ? "kabel" : ""
+    }
 
     func placeName(_ key: String) -> String {
         if key.isEmpty { return "" }
         if let n = placeNames[key] { return n }
+        if key == "kabel" { return "Kabel" }
         return "Sender " + key.split(separator: ":").suffix(2).joined().uppercased()
     }
     func readWifi() {
-        let b = CWWiFiClient.shared().interface()?.bssid()?.lowercased()
-        DispatchQueue.main.async { self.bssid = b }
+        let i = CWWiFiClient.shared().interface()
+        let b = i?.bssid()?.lowercased(), s = i?.ssid()
+        // RSSI (dBm) grob in Prozent wie bei Windows: -100 dBm = 0 %, -50 dBm = 100 %
+        let sig = i.map { max(0, min(100, 2 * ($0.rssiValue() + 100))) } ?? -1
+        DispatchQueue.main.async { self.bssid = b; self.ssid = s; self.signal = s == nil ? -1 : sig }
     }
     func askLocation() { loc.requestWhenInUseAuthorization() }
 
-    /// Lags pro Stunde je Ort (Orte mit mind. 10 Min. Messzeit)
+    /// Lags pro Stunde je Raum (Räume mit mind. 10 Min. Messzeit)
     var placeStats: [(name: String, perHour: Double, count: Int)] {
-        placeSeconds.filter { $0.value >= 600 }.map { kv in
-            let n = incidents.filter { $0.place == kv.key }.count
-            return (placeName(kv.key), Double(n) / (kv.value / 3600), n)
-        }.sorted { $0.perHour > $1.perHour }
+        rooms().filter { $0.seconds >= 600 }.map { ($0.name, $0.perHour, $0.count) }.sorted { $0.perHour > $1.perHour }
     }
 
     func start() {
@@ -53,15 +151,22 @@ final class LagModel: ObservableObject {
         var n = 0
         while true {
             let t0 = Date()
-            if n % 30 == 0 { let g = Self.findGateway(); DispatchQueue.main.async { self.gateway = g } }
+            if n % 30 == 0 {
+                let g = Self.findGateway()
+                DispatchQueue.main.async { self.gateway = g }
+                findAp(gateway: g)
+                onBattery = Self.batteryPowered()
+            }
             if n % 10 == 0 { readWifi() }
+            measureTraffic()
             n += 1
             let group = DispatchGroup()
-            var net = -1, gw = -2
+            var net = -1, gw = -2, ap = -2
             group.enter(); DispatchQueue.global().async { net = Self.ping(self.target); group.leave() }
             if let g = gateway { group.enter(); DispatchQueue.global().async { gw = Self.ping(g); group.leave() } }
+            if let a = apIP { group.enter(); DispatchQueue.global().async { ap = Self.ping(a); group.leave() } }
             group.wait()
-            let s = LagSample(t: t0, net: net, gw: gw)
+            let s = LagSample(t: t0, net: net, gw: gw, ap: ap)
             DispatchQueue.main.async { self.add(s) }
             let wait = 1 - Date().timeIntervalSince(t0)
             if wait > 0 { Thread.sleep(forTimeInterval: wait) }
@@ -69,52 +174,227 @@ final class LagModel: ObservableObject {
     }
 
     private func add(_ s: LagSample) {
-        if let b = bssid {
-            placeSeconds[b, default: 0] += 1
+        let key = placeKey
+        if !key.isEmpty {
+            placeSeconds[key, default: 0] += 1
             tickCount += 1
             if tickCount % 60 == 0 { UserDefaults.standard.set(placeSeconds, forKey: "lagPlaceTime") }
         }
+        minute(s, key)
         samples.append(s)
         if samples.count > 180 { samples.removeFirst(samples.count - 180) }
+        let offline = s.net == -1 && s.gw < 0 && gateway == nil
+        if offline { return }
         let bad = s.net < 0 || s.net > threshold
+        let lim = max(30, threshold / 2)
         if bad {
             good = 0
-            if open == nil { open = LagIncident(start: s.t, end: s.t, place: bssid ?? "") }
+            if open == nil {
+                open = LagIncident(start: s.t, end: s.t, place: key)
+                open!.apKnown = apIP != nil; open!.direct = apIsGateway; open!.wired = ssid == nil && gateway != nil; open!.signal = signal
+            }
             open!.end = s.t.addingTimeInterval(1)
+            open!.samples += 1
             if s.net < 0 { open!.lost += 1 } else { open!.maxMs = max(open!.maxMs, s.net) }
-            if s.gw == -1 || s.gw > max(30, threshold / 2) { open!.router = true }
-        } else if let o = open {
+            if s.gw == -1 || s.gw > lim { open!.router = true; open!.gwBad += 1 }
+            if s.ap != -2 { open!.apSamples += 1; if s.ap < 0 || s.ap > lim { open!.apBad += 1 } }
+            open!.netBad += 1
+            if key != open!.place { open!.roamed = true }
+            open!.traffic = max(open!.traffic, traffic)
+            if onBattery { open!.onBattery = true }
+            if signal >= 0 { open!.signal = open!.signal < 0 ? signal : min(open!.signal, signal) }
+        } else if var o = open {
             good += 1
-            if good >= 3 { incidents.insert(o, at: 0); if incidents.count > 50 { incidents.removeLast() }; open = nil }
+            if good >= 3 {
+                o.crowd = crowdedChannel()
+                LagDiagnosis.apply(&o)
+                incidents.insert(o, at: 0); if incidents.count > 50 { incidents.removeLast() }
+                LagFiles.save(o)
+                open = nil
+            }
         }
     }
 
     var inLag: Bool { open != nil }
 
-    static func ping(_ host: String) -> Int {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/sbin/ping")
-        p.arguments = ["-c", "1", "-t", "1", host]
+    // ---------- Verlauf: pro Minute eine Zeile
+    private var minStart = Date.distantPast
+    private var mCount = 0, mSum = 0, mOk = 0, mMax = 0, mLost = 0, mOff = 0
+    private var mPlace = ""
+    private func minute(_ s: LagSample, _ key: String) {
+        let m = Date(timeIntervalSince1970: floor(s.t.timeIntervalSince1970 / 60) * 60)
+        if m != minStart {
+            flushMinute()
+            minStart = m; mCount = 0; mSum = 0; mOk = 0; mMax = 0; mLost = 0; mOff = 0
+        }
+        mCount += 1
+        if s.net == -1 && gateway == nil { mOff += 1 } else if s.net < 0 { mLost += 1 } else { mSum += s.net; mOk += 1; mMax = max(mMax, s.net) }
+        mPlace = key
+    }
+    func flushMinute() {
+        guard mCount > 0 else { return }
+        LagFiles.append(LagFiles.history(minStart), "\(LagFiles.minute.string(from: minStart));\(mOk > 0 ? mSum / mOk : -1);\(mMax);\(mLost);\(mCount);\(mOff * 2 > mCount ? 1 : 0);\(mPlace)\n")
+        mCount = 0
+    }
+
+    // ---------- Sender anpingen: Gerät in der ARP-Tabelle mit fast gleicher Kennung wie der WLAN-Sender
+    private func findAp(gateway g: String?) {
+        guard let b = bssid else { apIP = nil; apIsGateway = false; return }
+        let out = Self.run("/usr/sbin/arp", ["-an"])
+        let prefix = Self.macPrefix(b)
+        var best: String?; var isGw = false
+        guard let re = try? NSRegularExpression(pattern: #"\((\d+\.\d+\.\d+\.\d+)\) at ([0-9a-fA-F:]+)"#) else { return }
+        for m in re.matches(in: out, range: NSRange(out.startIndex..., in: out)) {
+            guard let ipR = Range(m.range(at: 1), in: out), let macR = Range(m.range(at: 2), in: out) else { continue }
+            let mac = Self.normMac(String(out[macR]))
+            guard Self.macPrefix(mac) == prefix else { continue }
+            let ip = String(out[ipR])
+            if ip == g { isGw = true } else if best == nil { best = ip }
+        }
+        apIsGateway = isGw && best == nil
+        apIP = apIsGateway ? nil : best
+    }
+    // macOS kürzt führende Nullen (a:b:c…), deshalb erst auf zwei Stellen bringen
+    static func normMac(_ m: String) -> String { m.lowercased().split(separator: ":").map { $0.count == 1 ? "0" + $0 : String($0) }.joined(separator: ":") }
+    static func macPrefix(_ mac: String) -> String {
+        let p = normMac(mac).split(separator: ":").map(String.init)
+        guard p.count == 6 else { return mac }
+        return p.prefix(4).joined(separator: ":") + ":" + String(p[4].prefix(1))
+    }
+
+    private func measureTraffic() {
+        var total: UInt64 = 0
+        var ifa: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&ifa) == 0, let first = ifa else { return }
+        var p: UnsafeMutablePointer<ifaddrs>? = first
+        while let cur = p {
+            if let addr = cur.pointee.ifa_addr, addr.pointee.sa_family == UInt8(AF_LINK), let data = cur.pointee.ifa_data {
+                let name = String(cString: cur.pointee.ifa_name)
+                if name.hasPrefix("en") {
+                    let d = data.assumingMemoryBound(to: if_data.self).pointee
+                    total += UInt64(d.ifi_ibytes) + UInt64(d.ifi_obytes)
+                }
+            }
+            p = cur.pointee.ifa_next
+        }
+        freeifaddrs(ifa)
+        let now = Date()
+        if lastBytes > 0, total >= lastBytes { traffic = Double(total - lastBytes) * 8 / 1e6 / max(0.2, now.timeIntervalSince(lastBytesT)) }
+        lastBytes = total; lastBytesT = now
+    }
+
+    private func crowdedChannel() -> Int {
+        guard ssid != nil else { return -1 }
+        if Date().timeIntervalSince(crowdT) > 300 {
+            crowdT = Date()
+            DispatchQueue.global(qos: .utility).async {
+                guard let i = CWWiFiClient.shared().interface(), let mine = i.wlanChannel()?.channelNumber,
+                      let nets = try? i.scanForNetworks(withSSID: nil) else { return }
+                let n = nets.filter { $0.wlanChannel?.channelNumber == mine && $0.rssiValue > -80 }.count
+                DispatchQueue.main.async { self.crowd = max(0, n - 1) }
+            }
+        }
+        return crowd
+    }
+
+    static func batteryPowered() -> Bool { run("/usr/bin/pmset", ["-g", "batt"]).contains("'Battery Power'") }
+
+    // ---------- Räume
+    struct Room: Identifiable { var id: String { name }; var name: String; var keys: [String]; var seconds: Double; var count: Int; var here: Bool
+        var perHour: Double { seconds < 60 ? 0 : Double(count) / (seconds / 3600) } }
+
+    func counts(_ i: LagIncident, _ key: String) -> Bool { i.place == key && i.start.timeIntervalSince1970 > (placeReset[key] ?? 0) }
+
+    func rooms(all: [LagIncident]? = nil) -> [Room] {
+        let incs = all ?? incidents
+        var keys = Set(placeSeconds.keys); keys.formUnion(placeNames.keys)
+        var res: [String: Room] = [:]
+        for k in keys {
+            let n = placeName(k)
+            var r = res[n] ?? Room(name: n, keys: [], seconds: 0, count: 0, here: false)
+            r.keys.append(k); r.seconds += placeSeconds[k] ?? 0
+            r.count += incs.filter { counts($0, k) }.count
+            if k == placeKey { r.here = true }
+            res[n] = r
+        }
+        return res.values.sorted { ($0.here ? 1 : 0, $0.seconds) > ($1.here ? 1 : 0, $1.seconds) }
+    }
+    func rename(_ r: Room, _ name: String) {
+        let v = name.trimmingCharacters(in: .whitespaces); guard !v.isEmpty else { return }
+        for k in r.keys { placeNames[k] = v }
+    }
+    func detach(_ key: String) { placeNames[key] = nil }
+    func delete(_ r: Room, keepName: Bool = false) {
+        let now = Date().timeIntervalSince1970
+        for k in r.keys { if !keepName { placeNames[k] = nil }; placeSeconds[k] = nil; placeReset[k] = now }
+        UserDefaults.standard.set(placeSeconds, forKey: "lagPlaceTime"); UserDefaults.standard.set(placeReset, forKey: "lagPlaceReset")
+        objectWillChange.send()
+    }
+
+    static func run(_ path: String, _ args: [String]) -> String {
+        let p = Process(); p.executableURL = URL(fileURLWithPath: path); p.arguments = args
         let pipe = Pipe(); p.standardOutput = pipe; p.standardError = Pipe()
-        do { try p.run() } catch { return -1 }
+        do { try p.run() } catch { return "" }
         let out = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
         p.waitUntilExit()
+        return out
+    }
+
+    static func ping(_ host: String) -> Int {
+        let out = run("/sbin/ping", ["-c", "1", "-t", "1", host])
         guard let r = out.range(of: #"time=([\d.]+)"#, options: .regularExpression) else { return -1 }
         return max(1, Int((Double(out[r].dropFirst(5)) ?? 0).rounded()))
     }
 
     static func findGateway() -> String? {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/sbin/route")
-        p.arguments = ["-n", "get", "default"]
-        let pipe = Pipe(); p.standardOutput = pipe; p.standardError = Pipe()
-        do { try p.run() } catch { return nil }
-        let out = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        p.waitUntilExit()
+        let out = run("/sbin/route", ["-n", "get", "default"])
         for line in out.split(separator: "\n") where line.contains("gateway:") {
             return line.split(separator: ":").last.map { $0.trimmingCharacters(in: .whitespaces) }
         }
         return nil
+    }
+}
+
+/// Woran lag der Lag? Gleiche Regeln wie unter Windows.
+enum LagDiagnosis {
+    static func apply(_ i: inout LagIncident) { let (d, t) = find(i); i.diag = d; i.tip = t }
+
+    static func find(_ i: LagIncident) -> (String, String) {
+        let n = Double(max(1, i.samples))
+        let ap = i.apSamples == 0 ? -1 : Double(i.apBad) / Double(i.apSamples), gw = Double(i.gwBad) / n
+        let weak = i.signal >= 0 && i.signal < 45, veryWeak = i.signal >= 0 && i.signal < 30
+        if i.roamed { return ("Senderwechsel", "Der Mac ist während des Lags zwischen FRITZ!Box, Repeater oder Powerline-WLAN gesprungen. Steht er genau zwischen zwei Sendern, hilft es, einen etwas zu versetzen.") }
+        if i.traffic > 15 { return ("Eigener Datenverkehr", "Gerade liefen etwa \(Int(i.traffic)) Mbit/s über diesen Mac (Updates, iCloud, Downloads, Streams). Das füllt die Leitung.") }
+        if i.wired {
+            if gw >= 0.5 { return ("Kabel oder FRITZ!Box", "Schon die FRITZ!Box antwortet langsam, obwohl du per Kabel dran bist. Kabel/Switch prüfen oder die FRITZ!Box neu starten.") }
+            return internet(i)
+        }
+        if i.apKnown {
+            if ap >= 0.5 {
+                if veryWeak { return ("Sehr schwaches WLAN", "Nur \(i.signal) % Signal zum Sender im Raum. Näher ran, Tür auf oder den Sender höher stellen.") }
+                if weak { return ("Schwaches WLAN zum Sender", "\(i.signal) % Signal zum Repeater/Powerline-WLAN. Schon wenige Meter oder eine Wand weniger helfen.") }
+                if i.crowd >= 6 { return ("Überfüllter WLAN-Kanal", "\(i.crowd) andere WLANs auf demselben Kanal. In der FRITZ!Box automatische Kanalwahl einschalten oder 5 GHz nutzen.") }
+                if i.onBattery { return ("WLAN-Energiesparen", "Im Akkubetrieb spart macOS am WLAN. Mac einstecken.") }
+                return ("Störung im WLAN zum Sender", "Das Signal ist eigentlich gut, trotzdem hakt das WLAN zum Sender im Raum. Oft stören Mikrowelle, Bluetooth oder Nachbar-WLANs.")
+            }
+            if gw >= 0.5 { return ("Powerline / Verbindung zur FRITZ!Box", "Zum Sender im Raum ist alles schnell, erst auf dem Weg vom Sender zur FRITZ!Box hakt es. Bei Powerline: Adapter direkt in die Wandsteckdose (keine Mehrfachsteckdose), Ladegeräte daneben abziehen, Adapter neu koppeln.") }
+            return internet(i)
+        }
+        if gw >= 0.5 {
+            let wo = i.direct ? "zur FRITZ!Box" : "zum Sender"
+            if veryWeak { return ("Sehr schwaches WLAN", "Nur \(i.signal) % Signal \(wo). Näher ran oder einen Repeater/Powerline-Adapter in den Raum.") }
+            if weak { return ("Schwaches WLAN", "\(i.signal) % Signal \(wo). Etwas näher ran oder 5 GHz statt 2,4 GHz nutzen.") }
+            if i.crowd >= 6 { return ("Überfüllter WLAN-Kanal", "\(i.crowd) andere WLANs auf demselben Kanal. Automatische Kanalwahl in der FRITZ!Box einschalten.") }
+            if i.onBattery { return ("WLAN-Energiesparen", "Im Akkubetrieb spart macOS am WLAN. Mac einstecken.") }
+            if i.direct { return ("WLAN oder FRITZ!Box", "Schon die FRITZ!Box antwortet langsam. Entweder stört etwas im WLAN, oder die Box ist gerade ausgelastet.") }
+            return ("WLAN oder Powerline", "Schon die FRITZ!Box antwortet langsam. Ob es am WLAN im Raum oder an der Powerline-Strecke liegt, ließ sich nicht trennen, weil der Sender nicht antwortet.")
+        }
+        return internet(i)
+    }
+
+    static func internet(_ i: LagIncident) -> (String, String) {
+        if i.lost * 2 > i.samples { return ("Internet bricht ab", "Im Heimnetz ist alles schnell, aber Pakete ins Internet gehen verloren. In der FRITZ!Box unter „DSL-Informationen“ auf Fehler schauen, bei Häufung Telekom-Störung melden.") }
+        return ("Internet langsam", "Bis zur FRITZ!Box ist alles schnell, erst danach (DSL / Telekom) wird es langsam. Passiert das abends öfter, ist die Leitung im Viertel ausgelastet.")
     }
 }
 
@@ -153,10 +433,11 @@ struct LagView: View {
                     Row(last: i == min(4, m.incidents.count - 1)) {
                         Circle().fill(x.router ? AppleColor.orange : AppleColor.blue).frame(width: 8, height: 8)
                         Text(x.start.formatted(date: .omitted, time: .standard)).monospacedDigit()
-                        Text("\(Int(max(1, x.end.timeIntervalSince(x.start)))) s" + (x.maxMs > 0 ? " · max \(x.maxMs) ms" : "") + (x.place.isEmpty ? "" : " · " + m.placeName(x.place))).foregroundStyle(.secondary).lineLimit(1)
+                        Text("\(Int(x.seconds)) s" + (x.maxMs > 0 ? " · max \(x.maxMs) ms" : "") + (x.place.isEmpty ? "" : " · " + m.placeName(x.place))).foregroundStyle(.secondary).lineLimit(1)
                         Spacer()
-                        Text(x.router ? "Router/WLAN" : "Internet").font(.caption.weight(.semibold)).foregroundStyle(x.router ? AppleColor.orange : .primary)
+                        Text(x.cause).font(.caption.weight(.semibold)).foregroundStyle(x.router ? AppleColor.orange : .primary).lineLimit(1)
                     }
+                    .help(x.tip ?? "")
                 }
             }
             let stats = m.placeStats
@@ -175,12 +456,24 @@ struct LagView: View {
                 if let b = m.bssid {
                     Image(systemName: "wifi").foregroundStyle(.secondary)
                     Text(m.placeName(b)).lineLimit(1)
-                    Button("Benennen…") { namePlace(b) }.buttonStyle(.link)
+                    Menu("Ort") {
+                        Button("Benennen…") { namePlace(b) }
+                        ForEach(m.rooms().filter { !$0.keys.contains(b) && !$0.name.hasPrefix("Sender ") && $0.name != "Kabel" }) { r in
+                            Button("Gehört zu „\(r.name)“") { m.placeNames[b] = r.name }
+                        }
+                        if let s = m.ssid { Button("„\(s)“ ist kein Ort (z. B. Hotspot)") { m.excluded.append(s) } }
+                    }.menuStyle(.borderlessButton).fixedSize()
                 } else {
                     Button("Ort erkennen (braucht Standortfreigabe)") { m.askLocation() }.buttonStyle(.link)
                 }
                 Spacer()
             }.font(.callout)
+            HStack {
+                Button("Verlauf") { LagWindows.history() }
+                Button("Speedtest") { LagWindows.speed() }
+                Button("Räume") { LagWindows.rooms() }
+                Spacer()
+            }.controlSize(.small)
             Picker("Lag ab", selection: $m.threshold) {
                 Text("50 ms").tag(50); Text("100 ms").tag(100); Text("150 ms").tag(150); Text("200 ms").tag(200)
             }.pickerStyle(.segmented).controlSize(.small)
@@ -188,11 +481,7 @@ struct LagView: View {
     }
 
     func namePlace(_ key: String) {
-        let a = NSAlert(); a.messageText = "Wo bist du gerade?"; a.informativeText = "z. B. Zimmer oben, Wohnzimmer"
-        let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24)); f.stringValue = m.placeNames[key] ?? ""
-        a.accessoryView = f; a.addButton(withTitle: "OK"); a.addButton(withTitle: "Abbrechen")
-        NSApp.activate(ignoringOtherApps: true)
-        if a.runModal() == .alertFirstButtonReturn { let v = f.stringValue.trimmingCharacters(in: .whitespaces); if v.isEmpty { m.placeNames[key] = nil } else { m.placeNames[key] = v } }
+        if let v = LagWindows.ask("Wo bist du gerade?", m.placeNames[key] ?? "") { m.placeNames[key] = v.isEmpty ? nil : v }
     }
 
     func big(_ label: String, _ v: Int) -> some View {
