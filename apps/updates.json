@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.1.2",
+    "version": "4.2.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "74d582340a51b94620e71c15ad4db8be3204eefbce4b67e5641b9e8c36e03c53",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "sha256": "09af696bed4397fc837e2b21a2c1d01720405430cdbdfd13e54ffaa8e4e0b9a0",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   },
   "Startseite": {
-    "version": "4.1.2",
+    "version": "4.2.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "d0b9e38ffdb1fdaf3e8a7aa8ab739bf5352bb70de3a2ab3badcaa229946d9f0b",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "sha256": "e36e364377da8ea9a3c1d7ed249413b80d2e72918f0798c95d6201468a4a5a67",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   },
   "CloudSync": {
-    "version": "4.1.2",
+    "version": "4.2.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "f51502195bb6cd5510d2c0f3c4dace94d390f5f17f1ec10d8ee31ec515fbc07b",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "sha256": "9d3a4095d15274ae3b2465e7362d3e20a81996619707822cd4c75791425dfef2",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   },
   "AudioPrio": {
-    "version": "4.1.2",
+    "version": "4.2.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "e523ba52684e3faf6ca0631c9925c43a7daf7bcc56374819b4d094a4d8f704a2",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "sha256": "f5f8003696999ff93628e793f6b5ee54efec6fcf0f5e019bf42b48eb364e6fcf",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   },
   "Aufgaben": {
-    "version": "4.1.2",
+    "version": "4.2.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "9213aecb187de2f650b87fd96e948210c437024434905d07f4c4bac74fd6840b",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "sha256": "460ffc6f229cd6e3d04ffdd3955156f601ecd0aa599ca18fb8e60e2644e16775",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   },
   "LagMonitor": {
-    "version": "4.1.2",
+    "version": "4.2.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "aa5e573e233697a1dd97674ec4df44626306a83d216c48813a64158370b2975c",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "sha256": "615a224ba571c3915163cc8fd96ea687c6e8a1416c2875907ebf306419cd6c77",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.1.2",
-    "sha256": "063cd84dd9178c70fd42df50e8935c4b0c88bf331b4eb5d19930678be1e75875",
-    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
+    "version": "4.2.0",
+    "sha256": "2270d9a58a05d8463ff9aa40dfa8ce3ff1028d4d31b6a7f9d4f6afa250c0a8b1",
+    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
   }
 }
