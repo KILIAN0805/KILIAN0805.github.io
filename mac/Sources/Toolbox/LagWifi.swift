@@ -165,7 +165,7 @@ enum MacBand {
                 guard let pw = keychainPassword(ssid) else { return "macOS lässt den Wechsel ohne Freigabe nicht zu." }
                 do { try i.associate(to: best, password: pw) } catch { return "Wechsel hat nicht geklappt." }
             }
-            Thread.sleep(forTimeInterval: 2)
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
             LagModel.shared.readWifi()
             return nil
         }.value

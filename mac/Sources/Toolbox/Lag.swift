@@ -434,70 +434,15 @@ struct LagView: View {
     func color(_ ms: Int) -> Color { ms < 0 ? AppleColor.red : ms > m.threshold ? AppleColor.red : ms > m.threshold / 2 ? AppleColor.orange : AppleColor.green }
 
     var body: some View {
-        let last = m.samples.last
         VStack(spacing: 10) {
             HStack(spacing: 8) {
-                big("Internet", last?.net ?? -2)
-                big("Router", last?.gw ?? -2)
+                big("Internet", m.samples.last?.net ?? -2)
+                big("Router", m.samples.last?.gw ?? -2)
             }
-            Chart {
-                RuleMark(y: .value("Grenze", m.threshold)).foregroundStyle(AppleColor.red.opacity(0.4)).lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                ForEach(m.samples.suffix(120).filter { $0.gw >= 0 }) { s in
-                    LineMark(x: .value("Zeit", s.t), y: .value("ms", s.gw), series: .value("Linie", "Router")).foregroundStyle(.gray)
-                }
-                ForEach(m.samples.suffix(120).filter { $0.net >= 0 }) { s in
-                    LineMark(x: .value("Zeit", s.t), y: .value("ms", s.net), series: .value("Linie", "Internet")).foregroundStyle(AppleColor.blue)
-                }
-            }
-            .chartXAxis(.hidden)
-            .chartYAxis { AxisMarks(position: .leading) }
-            .frame(height: 120)
-            .padding(10)
-            .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-
-            Section2(title: "Lags (\(m.incidents.filter { Calendar.current.isDateInToday($0.start) }.count) heute)") {
-                if m.incidents.isEmpty {
-                    Text("Noch keine").foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.vertical, 12)
-                }
-                ForEach(Array(m.incidents.prefix(5).enumerated()), id: \.element.id) { i, x in
-                    Row(last: i == min(4, m.incidents.count - 1)) {
-                        Circle().fill(x.router ? AppleColor.orange : AppleColor.blue).frame(width: 8, height: 8)
-                        Text(x.start.formatted(date: .omitted, time: .standard)).monospacedDigit()
-                        Text("\(Int(x.seconds)) s" + (x.maxMs > 0 ? " · max \(x.maxMs) ms" : "") + (x.place.isEmpty ? "" : " · " + m.placeName(x.place)) + (x.band.isEmpty ? "" : " · " + x.band)).foregroundStyle(.secondary).lineLimit(1)
-                        Spacer()
-                        Text(x.cause).font(.caption.weight(.semibold)).foregroundStyle(x.router ? AppleColor.orange : .primary).lineLimit(1)
-                    }
-                    .help(x.tip ?? "")
-                }
-            }
-            let stats = m.placeStats
-            if stats.count > 1 || stats.first.map({ $0.count > 0 }) == true {
-                Section2(title: "Nach Ort") {
-                    ForEach(Array(stats.prefix(3).enumerated()), id: \.offset) { i, p in
-                        Row(last: i == min(2, stats.count - 1)) {
-                            Text(p.name).lineLimit(1)
-                            Spacer()
-                            Text(String(format: "%.1f / Std.", p.perHour)).foregroundStyle(p.perHour >= 2 ? AppleColor.red : p.perHour >= 0.5 ? AppleColor.orange : AppleColor.green).monospacedDigit()
-                        }
-                    }
-                }
-            }
-            HStack {
-                if let b = m.bssid {
-                    Image(systemName: "wifi").foregroundStyle(.secondary)
-                    Text(m.placeName(b) + (m.band.isEmpty ? "" : " · " + m.band)).lineLimit(1)
-                    Menu("Ort") {
-                        Button("Benennen…") { namePlace(b) }
-                        ForEach(m.rooms().filter { !$0.keys.contains(b) && !$0.name.hasPrefix("Sender ") && $0.name != "Kabel" }) { r in
-                            Button("Gehört zu „\(r.name)“") { m.placeNames[b] = r.name }
-                        }
-                        if let s = m.ssid { Button("„\(s)“ ist kein Ort (z. B. Hotspot)") { m.excluded.append(s) } }
-                    }.menuStyle(.borderlessButton).fixedSize()
-                } else {
-                    Button("Ort erkennen (braucht Standortfreigabe)") { m.askLocation() }.buttonStyle(.link)
-                }
-                Spacer()
-            }.font(.callout)
+            chart
+            lagList
+            places
+            placeRow
             HStack {
                 Button("Verlauf") { LagWindows.history() }
                 Button("Speedtest") { LagWindows.speed() }
@@ -509,6 +454,95 @@ struct LagView: View {
                 Text("50 ms").tag(50); Text("100 ms").tag(100); Text("150 ms").tag(150); Text("200 ms").tag(200)
             }.pickerStyle(.segmented).controlSize(.small)
         }
+    }
+
+    // In Teile zerlegt, weil der Swift-Compiler den ganzen Block sonst nicht in vertretbarer Zeit prüft
+    var chart: some View {
+        let recent: [LagSample] = Array(m.samples.suffix(120))
+        let gw = recent.filter { $0.gw >= 0 }, net = recent.filter { $0.net >= 0 }
+        return Chart {
+            RuleMark(y: .value("Grenze", m.threshold)).foregroundStyle(AppleColor.red.opacity(0.4)).lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+            ForEach(gw) { s in
+                LineMark(x: .value("Zeit", s.t), y: .value("ms", s.gw), series: .value("Linie", "Router")).foregroundStyle(.gray)
+            }
+            ForEach(net) { s in
+                LineMark(x: .value("Zeit", s.t), y: .value("ms", s.net), series: .value("Linie", "Internet")).foregroundStyle(AppleColor.blue)
+            }
+        }
+        .chartXAxis(.hidden)
+        .chartYAxis { AxisMarks(position: .leading) }
+        .frame(height: 120)
+        .padding(10)
+        .background(Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    func detail(_ x: LagIncident) -> String {
+        var t = "\(Int(x.seconds)) s"
+        if x.maxMs > 0 { t += " · max \(x.maxMs) ms" }
+        if !x.place.isEmpty { t += " · " + m.placeName(x.place) }
+        if !x.band.isEmpty { t += " · " + x.band }
+        return t
+    }
+
+    var lagList: some View {
+        let today = m.incidents.filter { Calendar.current.isDateInToday($0.start) }.count
+        let shown: [LagIncident] = Array(m.incidents.prefix(5))
+        return Section2(title: "Lags (\(today) heute)") {
+            if m.incidents.isEmpty {
+                Text("Noch keine").foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.vertical, 12)
+            }
+            ForEach(Array(shown.enumerated()), id: \.element.id) { i, x in
+                incidentRow(x, last: i == shown.count - 1)
+            }
+        }
+    }
+
+    func incidentRow(_ x: LagIncident, last: Bool) -> some View {
+        let col: Color = x.router ? AppleColor.orange : AppleColor.blue
+        return Row(last: last) {
+            Circle().fill(col).frame(width: 8, height: 8)
+            Text(x.start.formatted(date: .omitted, time: .standard)).monospacedDigit()
+            Text(detail(x)).foregroundStyle(.secondary).lineLimit(1)
+            Spacer()
+            Text(x.cause).font(.caption.weight(.semibold)).foregroundStyle(x.router ? AppleColor.orange : Color.primary).lineLimit(1)
+        }
+        .help(x.tip ?? "")
+    }
+
+    @ViewBuilder var places: some View {
+        let stats = m.placeStats
+        if stats.count > 1 || stats.first.map({ $0.count > 0 }) == true {
+            Section2(title: "Nach Ort") {
+                ForEach(Array(stats.prefix(3).enumerated()), id: \.offset) { i, p in
+                    Row(last: i == min(2, stats.count - 1)) {
+                        Text(p.name).lineLimit(1)
+                        Spacer()
+                        Text(String(format: "%.1f / Std.", p.perHour)).foregroundStyle(rateColor(p.perHour)).monospacedDigit()
+                    }
+                }
+            }
+        }
+    }
+
+    func rateColor(_ r: Double) -> Color { r >= 2 ? AppleColor.red : r >= 0.5 ? AppleColor.orange : AppleColor.green }
+
+    var placeRow: some View {
+        HStack {
+            if let b = m.bssid {
+                Image(systemName: "wifi").foregroundStyle(.secondary)
+                Text(m.placeName(b) + (m.band.isEmpty ? "" : " · " + m.band)).lineLimit(1)
+                Menu("Ort") {
+                    Button("Benennen…") { namePlace(b) }
+                    ForEach(m.rooms().filter { !$0.keys.contains(b) && !$0.name.hasPrefix("Sender ") && $0.name != "Kabel" }) { r in
+                        Button("Gehört zu „\(r.name)“") { m.placeNames[b] = r.name }
+                    }
+                    if let s = m.ssid { Button("„\(s)“ ist kein Ort (z. B. Hotspot)") { m.excluded.append(s) } }
+                }.menuStyle(.borderlessButton).fixedSize()
+            } else {
+                Button("Ort erkennen (braucht Standortfreigabe)") { m.askLocation() }.buttonStyle(.link)
+            }
+            Spacer()
+        }.font(.callout)
     }
 
     func namePlace(_ key: String) {
