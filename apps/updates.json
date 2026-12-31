@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.5.1",
+    "version": "3.5.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "9923c242c285617f8300877846147ec7a3c8bac5238bc3e36299ea3d6e67327f",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "sha256": "a9a8d91ae872c3536d8c3842c8d363c9d5bdc46883e6e0df9703a8e900be9a69",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   },
   "Startseite": {
-    "version": "3.5.1",
+    "version": "3.5.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "e66c4a453f4a1267fe6efe30add3870d859dbcc7ee0b584496742c66da20009c",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "sha256": "fef4b5b9a4f6e94cc92669248d37b38bbdbd6a6a865ef9c3076f7895f93b04bd",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   },
   "CloudSync": {
-    "version": "3.5.1",
+    "version": "3.5.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "bbb1c5bf1980ea7e818ba44572cb068411cc0b2c403dc4afe5659963342bea4a",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "sha256": "9a01461d9df6d043d66b7cf2e104318375cf891fe75402dc8998737bbbbd69d6",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   },
   "AudioPrio": {
-    "version": "3.5.1",
+    "version": "3.5.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "1d504b7c98d5137859958cf0117a7e8e38af08d032f28dce8bd58d7ad72e217e",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "sha256": "97d722944d60332b7d2ce5800f989cad1037487456b263a9a014887664e2f693",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   },
   "Aufgaben": {
-    "version": "3.5.1",
+    "version": "3.5.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "f83d54cf0bfdfca47bc38440bda542028b5f5f25129f11701bb533a2185b4eb5",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "sha256": "0cc50d20fc4bb8d5a625106496f1337c138ff346949ff55679c02f0cad556bb9",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   },
   "LagMonitor": {
-    "version": "3.5.1",
+    "version": "3.5.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "a4620e381bc35e78a24e668591995368cc004258863e1c52cffc8000cf6cd616",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "sha256": "b406dc5b284dc20368636dd4df8df2c5f7431d339427ba6e86a5ba709f084a72",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.5.1",
-    "sha256": "40b0abeeb534077fae536494a4ef8cdde51d23049ac19a8673b5ca41f3bed21b",
-    "notes": "Verlauf ruckelt nicht mehr, Daten bleiben über Updates erhalten, Taskleisten-Verhalten ruhiger"
+    "version": "3.5.2",
+    "sha256": "e4a036ac07594d9571a8fdcab7cc33d0015d458f2451b2be67f6b83246fe0131",
+    "notes": "Toolbox rutscht bei ausgeblendeter Taskleiste immer nach unten"
   }
 }
