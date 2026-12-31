@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.1.0",
+    "version": "4.1.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "678a218d4d5055b1ee6104bda9946c550303ce8fd0b5ce0815d6f34b744f862a",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "sha256": "21b7d2534ed1785b6e4df8e279cb54fdc1d6ef975287085f71de84a97bc0073f",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   },
   "Startseite": {
-    "version": "4.1.0",
+    "version": "4.1.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "9e880080ab00b98467cfc59c7fb064a35ef1cafe8352301657796289c96c69c6",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "sha256": "0dd6b9cd07a3bde943605aa70cb272e06d971b55ceeb40c26f3afd2960ab33a5",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   },
   "CloudSync": {
-    "version": "4.1.0",
+    "version": "4.1.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "a5d7b10b5a61dc339c2c1649a7163c42f7bd57df0f62e28998cebce279926d3f",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "sha256": "3174f7023096f6a23810b4932646e64bb7770c9d0403b78236cd45df6cedfd05",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   },
   "AudioPrio": {
-    "version": "4.1.0",
+    "version": "4.1.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "28f15c1d0c8c6791339b4bc25a51157aede9151775f0737f3741066fbef84b45",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "sha256": "032a95b20e194813f0e8d347f7e2298c343d4275b75b1850e9d3036e3aa8b5f0",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   },
   "Aufgaben": {
-    "version": "4.1.0",
+    "version": "4.1.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "0c0c4790b712785c7acf933130597ad40385ac95ce2a7015df423c3395b63b8f",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "sha256": "6e1ee0ac5a23719ded8a128997f9d7b9f9f9c9da6a088e6b04b0ba99b13bc373",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   },
   "LagMonitor": {
-    "version": "4.1.0",
+    "version": "4.1.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "0b9ef6032485ebd9da6b2265b3cfcf97b501572b7c0a673069759235c96ba1d7",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "sha256": "3679b4e27530d7c784eff570a5f6210e958e7dac3dc8a42dfc2a0f74a30a8b34",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.1.0",
-    "sha256": "5004d07fbd0b76a8eb1839901ef27af42ee63955c73e91773cafeec996db5181",
-    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
+    "version": "4.1.1",
+    "sha256": "92ea11b143e38e2cc3f2e1762f1283809a24e313d5fbdf15a6630b8dce664d4a",
+    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
   }
 }
