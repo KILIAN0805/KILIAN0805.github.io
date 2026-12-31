@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.8.0",
+    "version": "4.0.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "dbcd3078c6e0c11bef27b106a4379d5142f6c97fc73ebe7a7090cb4792f865e3",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "sha256": "17b3b890fbc3196a832db7e7c1083973fdc350a57abe64a414f48eed00d86709",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   },
   "Startseite": {
-    "version": "3.8.0",
+    "version": "4.0.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "803722e5a5cf12e7290060b69feca9b9c608ab357a5b89e3d5e04fc07073ed27",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "sha256": "113271b96ec417caa29c3b1bcf291e573da38df2188260a5de3d5f6ff2884900",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   },
   "CloudSync": {
-    "version": "3.8.0",
+    "version": "4.0.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "ea4efb4a789b2324317434c869aaeebb955890ea21d4659a67e08112e47285f3",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "sha256": "4070b6733361e7365e7b592caf5c5c372832f3d7a5b5192304bd196be0e4733a",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   },
   "AudioPrio": {
-    "version": "3.8.0",
+    "version": "4.0.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "31a5ca82c339e378fcaf821aac36056a88839497e4d84ec19280f5afc1786261",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "sha256": "84be3ed762ceb42901cc0481e9adfd604a76ca5e6f919ba1122691a1bf71827b",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   },
   "Aufgaben": {
-    "version": "3.8.0",
+    "version": "4.0.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "2a7f48ff95b7c2e548ea3f77740b8b67903c0de8e01bba510a05803377a70c24",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "sha256": "ca0bdef607e77016c217ecbf31cd1f62d71a247cd6fe830f02f1f9a82d41e3c8",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   },
   "LagMonitor": {
-    "version": "3.8.0",
+    "version": "4.0.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "b2efc5fe152d53d75ba4bd90e1c4c7699f03ca6d66d0abc27aedcea688398032",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "sha256": "fc6ff7fef9a3667ee80391fd06723867fd218d75623941365a876391e773f2a4",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.8.0",
-    "sha256": "2c1e5694813c3afb1ff95013a2d00f693d69ffc42b693e30c7beb4082af9bc7a",
-    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
+    "version": "4.0.0",
+    "sha256": "1fbb473ca072080072c5cac4a8486d72f7edc88053b2aa3cc6c03261d0f48828",
+    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
   }
 }
