@@ -86,7 +86,13 @@ enum Site {
 
 /// Ein Eintrag in der Suchleiste: Seite oder Befehl (Audio wechseln, Aufgabe anlegen …).
 struct PaletteItem: Identifiable {
-    let id = UUID(); let name: String; let symbol: String; var hint = ""; var link: SiteLink? = nil; let run: () -> Void
+    let id = UUID(); let name: String; let symbol: String; var hint = ""; var link: SiteLink? = nil
+    /// fester Schlüssel für die Knöpfe oben (Name kann sich ändern)
+    var key = ""
+    /// statt sofort auszuführen: Suchfeld wird zur Eingabe (z. B. neue Aufgabe)
+    var ask: String? = nil
+    let run: () -> Void
+    var pinKey: String { key.isEmpty ? name : key }
 }
 
 enum Palette {
@@ -98,9 +104,10 @@ enum Palette {
                 if d.hasOutput, a.defaultOut != d.uid { c.append((PaletteItem(name: a.name(d.uid, d.name), symbol: "speaker.wave.2", hint: "Ton hierauf") { a.setDefault(d.uid, output: true) }, "audio ton lautsprecher kopfhörer wechseln", false)) }
                 if d.hasInput, a.defaultIn != d.uid { c.append((PaletteItem(name: a.name(d.uid, d.name), symbol: "mic", hint: "Mikro hierauf") { a.setDefault(d.uid, output: false) }, "audio mikro mikrofon wechseln", false)) }
             }
-            c.append((PaletteItem(name: a.micMuted ? "Mikro einschalten" : "Mikro stumm", symbol: "mic.slash") { a.toggleMicWithHUD() }, "mute mikrofon stumm", false))
+            c.append((PaletteItem(name: a.micMuted ? "Mikro einschalten" : "Mikro stumm", symbol: "mic.slash", key: "mic") { a.toggleMicWithHUD() }, "mute mikrofon stumm", false))
         }
         if AppConfig.has(.tasks) {
+            c.append((PaletteItem(name: "Aufgabe hinzufügen", symbol: "plus.circle", key: "add-task", ask: "Aufgabe, z. B. Mathe S. 24 morgen") {}, "neu aufgabe todo hausaufgabe", false))
             let t = q.trimmingCharacters(in: .whitespaces)
             if t.count > 1 {
                 let r = QuickParse.parse(t, cats: TasksModel.shared.cats)
@@ -113,6 +120,9 @@ enum Palette {
             c.append((PaletteItem(name: "Lag-Verlauf", symbol: "waveform.path.ecg") { LagWindows.history() }, "lag ping internet protokoll verlauf", false))
             c.append((PaletteItem(name: "Räume verwalten", symbol: "house") { LagWindows.rooms() }, "lag räume orte wlan zimmer", false))
             c.append((PaletteItem(name: "Speedtest", symbol: "speedometer") { LagWindows.speed() }, "lag internet geschwindigkeit speed test", false))
+            c.append((PaletteItem(name: "WLAN-Details", symbol: "wifi") { LagWindows.wifi() }, "wlan wifi band 2,4 5 ghz kanal", false))
+            c.append((PaletteItem(name: "Geräte-Einfluss", symbol: "cable.connector") { LagWindows.wifi(2) }, "usb bluetooth dongle empfänger störung lag", false))
+            c.append((PaletteItem(name: "Lag-Bericht teilen", symbol: "square.and.arrow.up") { LagReport.share(nil) }, "bericht teilen senden lag", false))
         }
         if AppConfig.has(.desktop) { c.append((PaletteItem(name: "Widgets aus/ein", symbol: "rectangle.on.rectangle") { DesktopModel.shared.toggleAll() }, "desktop widgets ausblenden", false)) }
         c.append((PaletteItem(name: "Putzmodus starten", symbol: "lock.fill") { CleanMode.shared.start() }, "putzen sperren tastatur trackpad reinigen", false))
@@ -120,13 +130,21 @@ enum Palette {
         return c
     }
 
+    static let defaultPins = ["add-task", "Speedtest", "WLAN-Details", "Lag-Verlauf"]
+    static var pins: [String] {
+        get { let p = UserDefaults.standard.stringArray(forKey: "palettePins") ?? []; return p.count == 4 ? p : defaultPins }
+        set { UserDefaults.standard.set(newValue, forKey: "palettePins") }
+    }
+    /// alle Befehle ohne die, die eine Eingabe brauchen (z. B. „Aufgabe: …“)
+    static func all() -> [PaletteItem] { commands("").filter { !$0.always }.map { $0.item } }
+
     static func items(_ q: String) -> [PaletteItem] {
         let t = q.trimmingCharacters(in: .whitespaces).lowercased()
         let links = Site.results(q).map { l in PaletteItem(name: l.name, symbol: l.symbol, link: l) { Site.open(l.url) } }
         guard !t.isEmpty else { return links }
         let cmds = commands(q)
-        let hits = cmds.filter { !$0.always && ($0.item.name.lowercased().contains(t) || $0.words.contains(t)) }.prefix(6).map(\.item)
-        let adds = cmds.filter(\.always).map(\.item)
+        let hits = cmds.filter { !$0.always && ($0.item.name.lowercased().contains(t) || $0.words.contains(t)) }.prefix(6).map { $0.item }
+        let adds = cmds.filter { $0.always }.map { $0.item }
         // Seiten, dann „Aufgabe anlegen“, dann Websuche (die steht bei Site.results ganz hinten)
         let pages = links.filter { $0.link?.symbol != "magnifyingglass" }, web = links.filter { $0.link?.symbol == "magnifyingglass" }
         return Array(hits) + pages + adds + web
@@ -145,9 +163,17 @@ final class DoubleControl {
         if let g = NSEvent.addGlobalMonitorForEvents(matching: [.flagsChanged, .keyDown], handler: h) { monitors.append(g) }
         if let l = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown], handler: { h($0); return $0 }) { monitors.append(l) }
     }
+    /// 0 aus, 1 ⌃, 2 ⌥, 3 ⇧
+    static var key: Int {
+        get { UserDefaults.standard.object(forKey: "searchTap") as? Int ?? 1 }
+        set { UserDefaults.standard.set(newValue, forKey: "searchTap") }
+    }
     private func handle(_ e: NSEvent) {
         if e.type == .keyDown { dirty = true; lastUp = .distantPast; return }
-        let ctrl = e.modifierFlags.intersection(.deviceIndependentFlagsMask) == .control
+        let k = Self.key
+        guard k != 0 else { return }
+        let flag: NSEvent.ModifierFlags = k == 2 ? .option : k == 3 ? .shift : .control
+        let ctrl = e.modifierFlags.intersection(.deviceIndependentFlagsMask) == flag
         let none = e.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty
         if ctrl && !down {
             down = true
@@ -161,6 +187,7 @@ final class DoubleControl {
 
 struct LinksView: View {
     @State private var q = ""
+    @State private var tap = DoubleControl.key
     @ObservedObject private var store = SiteStore.shared
     var body: some View {
         VStack(spacing: 10) {
@@ -178,7 +205,11 @@ struct LinksView: View {
                     }.buttonStyle(.plain)
                 }
             }
-            Text("Suche überall: ⌃ zweimal drücken oder ⌃⌥S").font(.caption).foregroundStyle(.secondary)
+            Picker("Suche öffnen mit", selection: $tap) {
+                Text("⌃ 2×").tag(1); Text("⌥ 2×").tag(2); Text("⇧ 2×").tag(3); Text("nur ⌃⌥S").tag(0)
+            }
+            .pickerStyle(.segmented).controlSize(.small)
+            .onChange(of: tap) { _, v in DoubleControl.key = v; if v != 0 { if CleanMode.shared.trusted { DoubleControl.shared.start() } } }
         }
         .onAppear { store.refresh() }
     }
@@ -236,7 +267,7 @@ final class Hotkey {
     }
 
     private func makePanel() -> NSPanel {
-        let p = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 560, height: 380), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        let p = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 560, height: 440), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         p.isOpaque = false; p.backgroundColor = .clear; p.level = .floating; p.hasShadow = true
         p.hidesOnDeactivate = true
         return p
@@ -249,21 +280,74 @@ struct SpotlightView: View {
     var close: () -> Void
     @State private var q = ""
     @State private var sel = 0
+    @State private var mode = 0          // 0 normal, 1 alle Befehle, 2 Eingabe für einen Befehl
+    @State private var askPrompt = ""
+    @State private var pins = Palette.pins
     @FocusState private var focus: Bool
+
+    var prompt: String { mode == 2 ? askPrompt : mode == 1 ? "Befehl suchen" : "Suchen, Befehl oder Aufgabe" }
+
+    var items: [PaletteItem] {
+        let t = q.trimmingCharacters(in: .whitespaces).lowercased()
+        switch mode {
+        case 2: return t.isEmpty ? [] : Palette.commands(q).filter { $0.always }.map { $0.item }
+        case 1: return Palette.commands("").filter { !$0.always && (t.isEmpty || $0.item.name.lowercased().contains(t) || $0.words.contains(t)) }.map { $0.item }
+        default:
+            if t.isEmpty { return [PaletteItem(name: "Alle Befehle", symbol: "list.bullet", hint: "\(Palette.all().count)", key: "all") {}] + Palette.items(q) }
+            return Palette.items(q)
+        }
+    }
+
+    func perform(_ it: PaletteItem) {
+        if it.key == "all" { mode = 1; q = ""; sel = 0; return }
+        if let a = it.ask { askPrompt = a; mode = 2; q = ""; sel = 0; return }
+        close(); it.run()
+    }
+
+    func back() { mode = 0; q = ""; sel = 0 }
+
+    func setPin(_ slot: Int, _ key: String) { var p = pins; p[slot] = key; pins = p; Palette.pins = p }
+
     var body: some View {
-        let items = Palette.items(q)
+        let list = items
+        let all = Palette.all()
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Image(systemName: "magnifyingglass").font(.title2).foregroundStyle(.secondary)
-                TextField("Suchen, Befehl oder Aufgabe", text: $q).textFieldStyle(.plain).font(.title2).focused($focus)
-                    .onSubmit { if items.indices.contains(sel) { close(); items[sel].run() } }
+                if mode != 0 {
+                    Button { back() } label: { Image(systemName: "chevron.left").font(.title3) }.buttonStyle(.plain).foregroundStyle(.secondary)
+                } else {
+                    Image(systemName: "magnifyingglass").font(.title2).foregroundStyle(.secondary)
+                }
+                TextField(prompt, text: $q).textFieldStyle(.plain).font(.title2).focused($focus)
+                    .onSubmit { if list.indices.contains(sel) { perform(list[sel]) } }
                     .onChange(of: q) { _, _ in sel = 0 }
             }
             .padding(16)
             Divider()
+            if mode == 0 && q.isEmpty && !all.isEmpty {
+                HStack(spacing: 8) {
+                    ForEach(0..<4, id: \.self) { slot in
+                        let it = all.first { $0.pinKey == pins[slot] }
+                        Button { if let it = it { perform(it) } } label: {
+                            VStack(spacing: 6) {
+                                Image(systemName: it?.symbol ?? "plus").font(.title2).foregroundStyle(it == nil ? Color.secondary : Color.accentColor)
+                                Text(it?.name ?? "Belegen").font(.caption).lineLimit(2).multilineTextAlignment(.center).foregroundStyle(it == nil ? .secondary : .primary)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 66)
+                            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            ForEach(all) { c in Button(c.name) { setPin(slot, c.pinKey) } }
+                        }
+                    }
+                }
+                .padding(.horizontal, 12).padding(.top, 10)
+            }
             ScrollView {
                 VStack(spacing: 2) {
-                    ForEach(Array(items.enumerated()), id: \.element.id) { i, l in
+                    ForEach(Array(list.enumerated()), id: \.element.id) { i, l in
                         HStack(spacing: 10) {
                             if let link = l.link, link.symbol == "globe" { SiteIcon(link: link, size: 22) }
                             else { Image(systemName: l.symbol).frame(width: 22).foregroundStyle(i == sel ? .white : .accentColor) }
@@ -275,16 +359,21 @@ struct SpotlightView: View {
                         .foregroundStyle(i == sel ? .white : .primary)
                         .background(i == sel ? Color.accentColor : .clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .contentShape(Rectangle())
-                        .onTapGesture { close(); l.run() }
+                        .onTapGesture { perform(l) }
+                        .contextMenu {
+                            if l.link == nil && l.key != "all" && !l.name.hasPrefix("Aufgabe: ") {
+                                ForEach(0..<4, id: \.self) { slot in Button("Als Knopf \(slot + 1)") { setPin(slot, l.pinKey) } }
+                            }
+                        }
                     }
                 }.padding(8)
             }
         }
-        .frame(width: 560, height: 380)
+        .frame(width: 560, height: 440)
         .modifier(PanelBackground(radius: 22))
         .onAppear { focus = true }
-        .onExitCommand { close() }
-        .onKeyPress(.downArrow) { sel = min(sel + 1, items.count - 1); return .handled }
+        .onExitCommand { if mode != 0 { back() } else { close() } }
+        .onKeyPress(.downArrow) { sel = min(sel + 1, max(0, items.count - 1)); return .handled }
         .onKeyPress(.upArrow) { sel = max(sel - 1, 0); return .handled }
     }
 }

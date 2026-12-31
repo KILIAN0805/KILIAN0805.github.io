@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreWLAN
 import AppKit
 
 /// Fenster des Lag-Monitors: Verlauf, Räume, Speedtest.
@@ -20,6 +21,10 @@ enum LagWindows {
     static func history() { show("history", "Lag-Verlauf", resizable: true, LagHistoryView()) }
     static func rooms() { show("rooms", "Räume", LagRoomsView()) }
     static func speed() { show("speed", "Speedtest", SpeedView()) }
+    static func wifi(_ tab: Int = 0) {
+        LagWifiState.shared.tab = tab
+        show("wifi", "WLAN-Details", resizable: true, LagWifiView())
+    }
 
     static func ask(_ title: String, _ value: String) -> String? {
         let a = NSAlert(); a.messageText = title
@@ -190,7 +195,7 @@ struct LagHistoryView: View {
             for q in 0..<96 {
                 let a = d.addingTimeInterval(Double(q) * 900), b = a.addingTimeInterval(900)
                 let ms = mins.filter { $0.t >= a && $0.t < b }
-                let c = ms.isEmpty ? "transparent" : ms.filter(\.offline).count * 2 > ms.count ? "#7b3ca0" : incs.contains { $0.start >= a && $0.start < b } ? "#e8505b" : ms.contains { $0.maxMs > m.threshold } ? "#f08a24" : "#3fb37f"
+                let c = LagReport.slotColor(ms, incs, a, b, m.threshold)
                 h += "<i style=\"background:\(c)\"></i>"
             }
             h += "</div>"
@@ -269,7 +274,7 @@ struct LagTimeline: View {
 
 // MARK: - Speedtest
 
-struct SpeedRecord { var t: Date; var down: Double; var up: Double; var ping: Int; var place: String }
+struct SpeedRecord { var t: Date; var down: Double; var up: Double; var ping: Int; var place: String; var band = "" }
 
 enum SpeedStore {
     static var file: URL { LagFiles.dir.appendingPathComponent("speed.txt") }
@@ -278,11 +283,11 @@ enum SpeedStore {
         return text.split(separator: "\n").compactMap { l in
             let p = l.split(separator: ";", omittingEmptySubsequences: false).map(String.init)
             guard p.count >= 5, let t = Double(p[0]) else { return nil }
-            return SpeedRecord(t: Date(timeIntervalSince1970: t), down: Double(p[1]) ?? 0, up: Double(p[2]) ?? 0, ping: Int(p[3]) ?? -1, place: p[4])
+            return SpeedRecord(t: Date(timeIntervalSince1970: t), down: Double(p[1]) ?? 0, up: Double(p[2]) ?? 0, ping: Int(p[3]) ?? -1, place: p[4], band: p.count > 5 ? p[5] : "")
         }
     }
     static func save(_ r: SpeedRecord) {
-        LagFiles.append(file, "\(r.t.timeIntervalSince1970);\(String(format: "%.1f", r.down));\(String(format: "%.1f", r.up));\(r.ping);\(r.place)\n")
+        LagFiles.append(file, "\(r.t.timeIntervalSince1970);\(String(format: "%.1f", r.down));\(String(format: "%.1f", r.up));\(r.ping);\(r.place);\(r.band)\n")
     }
 }
 
@@ -297,7 +302,7 @@ final class SpeedRunner: ObservableObject {
     func start() {
         if running { task?.cancel(); running = false; phase = "Abgebrochen"; return }
         running = true; result = nil
-        let place = LagModel.shared.placeKey
+        let place = LagModel.shared.placeKey, band = LagModel.shared.band
         task = Task { @MainActor in
             let ping = await Self.ping()
             phase = "Download"
@@ -306,7 +311,7 @@ final class SpeedRunner: ObservableObject {
             phase = "Upload"
             let up = await measure { await Self.upload() }
             if Task.isCancelled { return }
-            let r = SpeedRecord(t: Date(), down: down, up: up, ping: ping, place: place)
+            let r = SpeedRecord(t: Date(), down: down, up: up, ping: ping, place: place, band: band)
             SpeedStore.save(r)
             result = r; running = false; phase = "Fertig"
         }
@@ -354,12 +359,29 @@ actor ByteCounter {
 struct SpeedView: View {
     @StateObject private var r = SpeedRunner()
     @ObservedObject var m = LagModel.shared
+    @State private var switching = false
+    @State private var bandMsg = ""
+    func switchBand(_ b: CWChannelBand) {
+        switching = true; bandMsg = "Wechsle …"
+        Task {
+            let err = await MacBand.switchTo(b)
+            switching = false
+            bandMsg = err ?? "Verbunden"
+        }
+    }
     var body: some View {
         let key = m.placeKey
         let name = key.isEmpty ? "unbekanntem Ort" : m.placeName(key)
         let mine = SpeedStore.all().filter { !key.isEmpty && m.placeName($0.place) == name }.sorted { $0.t > $1.t }.prefix(4)
         VStack(alignment: .leading, spacing: 12) {
-            Text("Messung in: \(name)").foregroundStyle(.secondary)
+            Text("Messung in: \(name)" + (m.band.isEmpty ? "" : " · gerade " + m.band)).foregroundStyle(.secondary)
+            if m.ssid != nil {
+                HStack {
+                    Button("Auf 2,4 GHz") { switchBand(.band2GHz) }.disabled(switching || m.band == "2,4 GHz")
+                    Button("Auf 5 GHz") { switchBand(.band5GHz) }.disabled(switching || m.band == "5 GHz")
+                    if !bandMsg.isEmpty { Text(bandMsg).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
+                }.controlSize(.small).disabled(r.running)
+            }
             if let res = r.result {
                 Text("↓ \(Int(res.down))  ↑ \(Int(res.up))").font(.system(size: 40, weight: .bold, design: .rounded))
                 Text("Mbit/s · Ping \(res.ping) ms").foregroundStyle(.secondary)
@@ -370,7 +392,7 @@ struct SpeedView: View {
             Divider()
             if mine.isEmpty { Text("Hier wurde noch nicht gemessen.").font(.callout).foregroundStyle(.secondary) }
             ForEach(Array(mine.enumerated()), id: \.offset) { _, s in
-                Text("\(s.t.formatted(date: .numeric, time: .shortened))   ↓ \(String(format: "%.1f", s.down))   ↑ \(String(format: "%.1f", s.up)) Mbit/s   Ping \(s.ping) ms").font(.callout).monospacedDigit()
+                Text("\(s.t.formatted(date: .numeric, time: .shortened))   ↓ \(String(format: "%.1f", s.down))   ↑ \(String(format: "%.1f", s.up)) Mbit/s   Ping \(s.ping) ms" + (s.band.isEmpty ? "" : "   " + s.band)).font(.callout).monospacedDigit()
             }
             HStack { Spacer(); Button(r.running ? "Abbrechen" : (r.result == nil ? "Starten" : "Nochmal")) { r.start() }.buttonStyle(.borderedProminent) }
         }

@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.6.0",
+    "version": "3.7.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "6fb2eb832cb86d70032634759106734335d2f873cfd7c33240faaa2a4ae9519d",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "sha256": "a96942313644dd59f514ac14f90a4fedbf9f7e1ffc942fe4756def326fa92baa",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   },
   "Startseite": {
-    "version": "3.6.0",
+    "version": "3.7.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "83a44706475fd8fe29372fa9a57f5104f2941b4e8c02472147df7dde81958d3e",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "sha256": "0e9537949a5596978ccb23c0f84479100662ee61c60c410fe7d811b9f8ca8424",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   },
   "CloudSync": {
-    "version": "3.6.0",
+    "version": "3.7.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "5af563739a831b23800caff5ec61e982ff192b4d25f9a7ef9051884897bdf971",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "sha256": "93d668bf2284ed88f1f28c06e8783ca36b99e36aafc230232b492f511b8e20ba",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   },
   "AudioPrio": {
-    "version": "3.6.0",
+    "version": "3.7.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "b9476d4e9f97b44a1a6722a36912f6f6d31df58977f708f82b6c09c7dde1def6",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "sha256": "db6b42ae89d8abf0e5b939a4ae24fdf3360776b72c5913f74a05d6839ba7e41f",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   },
   "Aufgaben": {
-    "version": "3.6.0",
+    "version": "3.7.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "3e5eb006c42d8d6d2bd19779c08365ea24337be21a7096ab3f244cf793b47858",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "sha256": "0250f4939855736cc93a8d49edb2e4c73b279b771344cb32528b19eadb5133d9",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   },
   "LagMonitor": {
-    "version": "3.6.0",
+    "version": "3.7.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "c99ab9404220df4966f49dcaec4ba345f2deb8717bd51ba85bf75895d9e98948",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "sha256": "ae7845dcfadd07c79caad1227b54c850d853272bce82af1a4c8e1b7f6fb0f9da",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.6.0",
-    "sha256": "30c35fc7634e4b95550e914bb5d2875916d3de5a7173a510e7aed8192cbfebfb",
-    "notes": "Suche mit Strg 2× und Befehlen, Lag-Ursachen genau, Speedtest pro Raum"
+    "version": "3.7.0",
+    "sha256": "07e9068b09eddfec8870247a5934f58ca28392599237a3c322d2de72abb76005",
+    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
   }
 }

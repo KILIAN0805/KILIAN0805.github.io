@@ -14,13 +14,19 @@ struct LagIncident: Identifiable {
     var samples = 0, apSamples = 0, apBad = 0, gwBad = 0, netBad = 0, signal = -1, crowd = -1
     var apKnown = false, direct = false, wired = false, roamed = false, onBattery = false
     var traffic = 0.0
+    var band = ""
     var diag: String? = nil, tip: String? = nil
     var cause: String { diag ?? (router ? "Router/WLAN" : "Internet") }
     var seconds: Double { max(1, end.timeIntervalSince(start)) }
 }
 
 /// Eine Minute im Verlauf. Fehlt eine Minute, lief die Messung nicht.
-struct LagMinute { var t: Date; var avg = -1, maxMs = 0, lost = 0, count = 0; var offline = false; var place = "" }
+struct LagMinute {
+    var t: Date; var avg = -1, maxMs = 0, lost = 0, count = 0; var offline = false; var place = ""
+    var band = ""
+    /// nil = damals noch nicht erfasst
+    var devices: Set<String>? = nil
+}
 
 enum LagFiles {
     static var dir: URL {
@@ -42,8 +48,8 @@ enum LagFiles {
     static func clean(_ s: String?) -> String { (s ?? "").replacingOccurrences(of: ";", with: ",").replacingOccurrences(of: "\n", with: " ") }
 
     static func save(_ i: LagIncident) {
-        if !FileManager.default.fileExists(atPath: csv.path) { append(csv, "Start;Ende;Sekunden;Max ms;Verloren;Ursache;WLAN %;Ort;Diagnose;Tipp\n") }
-        append(csv, "\(stamp.string(from: i.start));\(stamp.string(from: i.end));\(Int(i.seconds));\(i.maxMs);\(i.lost);\(i.router ? "Router / WLAN" : "Internet");\(i.signal >= 0 ? String(i.signal) : "");\(i.place);\(clean(i.diag));\(clean(i.tip))\n")
+        if !FileManager.default.fileExists(atPath: csv.path) { append(csv, "Start;Ende;Sekunden;Max ms;Verloren;Ursache;WLAN %;Ort;Diagnose;Tipp;Band\n") }
+        append(csv, "\(stamp.string(from: i.start));\(stamp.string(from: i.end));\(Int(i.seconds));\(i.maxMs);\(i.lost);\(i.router ? "Router / WLAN" : "Internet");\(i.signal >= 0 ? String(i.signal) : "");\(i.place);\(clean(i.diag));\(clean(i.tip));\(i.band)\n")
     }
 
     static func loadAll() -> [LagIncident] {
@@ -58,6 +64,7 @@ enum LagFiles {
             if p.count > 7 { i.place = p[7] }
             if p.count > 8, !p[8].isEmpty { i.diag = p[8] }
             if p.count > 9, !p[9].isEmpty { i.tip = p[9] }
+            if p.count > 10 { i.band = p[10] }
             res.append(i)
         }
         return res
@@ -71,7 +78,10 @@ enum LagFiles {
                 for line in text.split(separator: "\n") {
                     let p = line.split(separator: ";", omittingEmptySubsequences: false).map(String.init)
                     guard p.count >= 6, let t = minute.date(from: p[0]), t >= from, t < to else { continue }
-                    res.append(LagMinute(t: t, avg: Int(p[1]) ?? -1, maxMs: Int(p[2]) ?? 0, lost: Int(p[3]) ?? 0, count: Int(p[4]) ?? 0, offline: p[5] == "1", place: p.count > 6 ? p[6] : ""))
+                    var r = LagMinute(t: t, avg: Int(p[1]) ?? -1, maxMs: Int(p[2]) ?? 0, lost: Int(p[3]) ?? 0, count: Int(p[4]) ?? 0, offline: p[5] == "1", place: p.count > 6 ? p[6] : "")
+                    if p.count > 7 { r.band = p[7] }
+                    if p.count > 8, p[8] != "?" { r.devices = Set(p[8].split(separator: "|").map(String.init)) }
+                    res.append(r)
                 }
             }
             m = Calendar.current.date(byAdding: .month, value: 1, to: m)!
@@ -96,6 +106,8 @@ final class LagModel: ObservableObject {
     @Published var bssid: String?
     @Published var ssid: String?
     @Published var signal = -1
+    /// "2,4 GHz", "5 GHz", "6 GHz" oder leer
+    @Published var band = ""
     @Published var placeNames: [String: String] = UserDefaults.standard.dictionary(forKey: "lagPlaces") as? [String: String] ?? [:] { didSet { UserDefaults.standard.set(placeNames, forKey: "lagPlaces") } }
     var placeSeconds: [String: Double] = UserDefaults.standard.dictionary(forKey: "lagPlaceTime") as? [String: Double] ?? [:]
     var placeReset: [String: Double] = UserDefaults.standard.dictionary(forKey: "lagPlaceReset") as? [String: Double] ?? [:]
@@ -134,9 +146,18 @@ final class LagModel: ObservableObject {
         let b = i?.bssid()?.lowercased(), s = i?.ssid()
         // RSSI (dBm) grob in Prozent wie bei Windows: -100 dBm = 0 %, -50 dBm = 100 %
         let sig = i.map { max(0, min(100, 2 * ($0.rssiValue() + 100))) } ?? -1
-        DispatchQueue.main.async { self.bssid = b; self.ssid = s; self.signal = s == nil ? -1 : sig }
+        let bd = s == nil ? "" : Self.bandName(i?.wlanChannel()?.channelBand)
+        DispatchQueue.main.async { self.bssid = b; self.ssid = s; self.signal = s == nil ? -1 : sig; self.band = bd }
     }
     func askLocation() { loc.requestWhenInUseAuthorization() }
+    static func bandName(_ b: CWChannelBand?) -> String {
+        switch b {
+        case .some(.band2GHz): return "2,4 GHz"
+        case .some(.band5GHz): return "5 GHz"
+        case .some(.band6GHz): return "6 GHz"
+        default: return ""
+        }
+    }
 
     /// Lags pro Stunde je Raum (Räume mit mind. 10 Min. Messzeit)
     var placeStats: [(name: String, perHour: Double, count: Int)] {
@@ -144,6 +165,7 @@ final class LagModel: ObservableObject {
     }
 
     func start() {
+        MacDevices.shared.start()
         q.async { self.loop() }
     }
 
@@ -191,7 +213,7 @@ final class LagModel: ObservableObject {
             good = 0
             if open == nil {
                 open = LagIncident(start: s.t, end: s.t, place: key)
-                open!.apKnown = apIP != nil; open!.direct = apIsGateway; open!.wired = ssid == nil && gateway != nil; open!.signal = signal
+                open!.apKnown = apIP != nil; open!.direct = apIsGateway; open!.wired = ssid == nil && gateway != nil; open!.signal = signal; open!.band = band
             }
             open!.end = s.t.addingTimeInterval(1)
             open!.samples += 1
@@ -220,7 +242,7 @@ final class LagModel: ObservableObject {
     // ---------- Verlauf: pro Minute eine Zeile
     private var minStart = Date.distantPast
     private var mCount = 0, mSum = 0, mOk = 0, mMax = 0, mLost = 0, mOff = 0
-    private var mPlace = ""
+    private var mPlace = "", mBand = "", mDevices = ""
     private func minute(_ s: LagSample, _ key: String) {
         let m = Date(timeIntervalSince1970: floor(s.t.timeIntervalSince1970 / 60) * 60)
         if m != minStart {
@@ -229,11 +251,11 @@ final class LagModel: ObservableObject {
         }
         mCount += 1
         if s.net == -1 && gateway == nil { mOff += 1 } else if s.net < 0 { mLost += 1 } else { mSum += s.net; mOk += 1; mMax = max(mMax, s.net) }
-        mPlace = key
+        mPlace = key; mBand = band; mDevices = MacDevices.shared.currentKeys
     }
     func flushMinute() {
         guard mCount > 0 else { return }
-        LagFiles.append(LagFiles.history(minStart), "\(LagFiles.minute.string(from: minStart));\(mOk > 0 ? mSum / mOk : -1);\(mMax);\(mLost);\(mCount);\(mOff * 2 > mCount ? 1 : 0);\(mPlace)\n")
+        LagFiles.append(LagFiles.history(minStart), "\(LagFiles.minute.string(from: minStart));\(mOk > 0 ? mSum / mOk : -1);\(mMax);\(mLost);\(mCount);\(mOff * 2 > mCount ? 1 : 0);\(mPlace);\(mBand);\(mDevices)\n")
         mCount = 0
     }
 
@@ -357,7 +379,15 @@ final class LagModel: ObservableObject {
 
 /// Woran lag der Lag? Gleiche Regeln wie unter Windows.
 enum LagDiagnosis {
-    static func apply(_ i: inout LagIncident) { let (d, t) = find(i); i.diag = d; i.tip = t }
+    static func apply(_ i: inout LagIncident) {
+        var (d, t) = find(i)
+        // Funk-Empfänger und Bluetooth funken auch auf 2,4 GHz
+        let radios = MacDevices.shared.current.filter(\.radio).map(\.name)
+        if i.band == "2,4 GHz", !radios.isEmpty, d.contains("WLAN") || d.contains("Kanal") || d.contains("Störung") {
+            t += " Gerade verbunden und ebenfalls auf 2,4 GHz: " + radios.joined(separator: ", ") + "."
+        }
+        i.diag = d; i.tip = t
+    }
 
     static func find(_ i: LagIncident) -> (String, String) {
         let n = Double(max(1, i.samples))
@@ -433,7 +463,7 @@ struct LagView: View {
                     Row(last: i == min(4, m.incidents.count - 1)) {
                         Circle().fill(x.router ? AppleColor.orange : AppleColor.blue).frame(width: 8, height: 8)
                         Text(x.start.formatted(date: .omitted, time: .standard)).monospacedDigit()
-                        Text("\(Int(x.seconds)) s" + (x.maxMs > 0 ? " · max \(x.maxMs) ms" : "") + (x.place.isEmpty ? "" : " · " + m.placeName(x.place))).foregroundStyle(.secondary).lineLimit(1)
+                        Text("\(Int(x.seconds)) s" + (x.maxMs > 0 ? " · max \(x.maxMs) ms" : "") + (x.place.isEmpty ? "" : " · " + m.placeName(x.place)) + (x.band.isEmpty ? "" : " · " + x.band)).foregroundStyle(.secondary).lineLimit(1)
                         Spacer()
                         Text(x.cause).font(.caption.weight(.semibold)).foregroundStyle(x.router ? AppleColor.orange : .primary).lineLimit(1)
                     }
@@ -455,7 +485,7 @@ struct LagView: View {
             HStack {
                 if let b = m.bssid {
                     Image(systemName: "wifi").foregroundStyle(.secondary)
-                    Text(m.placeName(b)).lineLimit(1)
+                    Text(m.placeName(b) + (m.band.isEmpty ? "" : " · " + m.band)).lineLimit(1)
                     Menu("Ort") {
                         Button("Benennen…") { namePlace(b) }
                         ForEach(m.rooms().filter { !$0.keys.contains(b) && !$0.name.hasPrefix("Sender ") && $0.name != "Kabel" }) { r in
@@ -472,6 +502,7 @@ struct LagView: View {
                 Button("Verlauf") { LagWindows.history() }
                 Button("Speedtest") { LagWindows.speed() }
                 Button("Räume") { LagWindows.rooms() }
+                Button("WLAN") { LagWindows.wifi() }
                 Spacer()
             }.controlSize(.small)
             Picker("Lag ab", selection: $m.threshold) {
