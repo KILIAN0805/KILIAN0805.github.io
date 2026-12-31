@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.4.7",
+    "version": "3.5.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "37f154333c6737c60f9e10f9cda0922f7bb62144c1200e2b6e60695146c402ee",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "sha256": "3796b1a3dbd0ac4aecc5b3318089213a41ec954744f4ff053ba3473ce79ec169",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   },
   "Startseite": {
-    "version": "3.4.7",
+    "version": "3.5.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "ea41692fca6814bf32204ce8886679dda9effd54bde4fcd7c28c9474a75f6355",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "sha256": "08880f0e073b6569504c4849b5639895d000ec22bb665bf5008d110e59b10fa5",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   },
   "CloudSync": {
-    "version": "3.4.7",
+    "version": "3.5.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "1e4a8257a9ae52713cec01417f76500c18c318b689d6264a0b5cffb4b82bf3e8",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "sha256": "fc029c7794afac466330b16bab0635908167efcd04ceac3a47f37cb60bd7dd7c",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   },
   "AudioPrio": {
-    "version": "3.4.7",
+    "version": "3.5.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "ebb2692ea6672e6b2a874aa21a6e1ab7741716a91ab99ac3e80f57c92cb87e16",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "sha256": "3e88aff9ea4defb951669a4ddad173a45be139f5c3891f91c8cc7be6513e01c0",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   },
   "Aufgaben": {
-    "version": "3.4.7",
+    "version": "3.5.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "aed0f3dfb549f57c4fc2d0910d46ca1681e0c4f7b78edd09db41b65446608fcf",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "sha256": "c9a9e086ec98d39565ffcf8ae928eddb7a74974ff22a4ce26788567694e108ca",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   },
   "LagMonitor": {
-    "version": "3.4.7",
+    "version": "3.5.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "c62a65f7699fc0a66585441b8c261e70ade4b3c47148d9da9e83689b1ec86a9d",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "sha256": "6bab031ee3836fca37ba94fb032c1bee60b34f36423c83bc19a642c8449a34a3",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.4.7",
-    "sha256": "37bae4697c90835e6f5843bca536c1ff4e9c6ad8982c83408d6e93922217abb3",
-    "notes": "Links kommen automatisch von der Startseite (mit Icons), kurze Tabs stehen unten"
+    "version": "3.5.0",
+    "sha256": "040349090f9a54a6698595bb04391641c542e6ffdb8723c7f17329ccecfa6ad5",
+    "notes": "Lag-Monitor: Räume verwalten und großer Verlauf mit Bericht"
   }
 }
