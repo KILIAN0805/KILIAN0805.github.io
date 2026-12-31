@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a96942313644dd59f514ac14f90a4fedbf9f7e1ffc942fe4756def326fa92baa",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "sha256": "dbcd3078c6e0c11bef27b106a4379d5142f6c97fc73ebe7a7090cb4792f865e3",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   },
   "Startseite": {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "0e9537949a5596978ccb23c0f84479100662ee61c60c410fe7d811b9f8ca8424",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "sha256": "803722e5a5cf12e7290060b69feca9b9c608ab357a5b89e3d5e04fc07073ed27",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   },
   "CloudSync": {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "93d668bf2284ed88f1f28c06e8783ca36b99e36aafc230232b492f511b8e20ba",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "sha256": "ea4efb4a789b2324317434c869aaeebb955890ea21d4659a67e08112e47285f3",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   },
   "AudioPrio": {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "db6b42ae89d8abf0e5b939a4ae24fdf3360776b72c5913f74a05d6839ba7e41f",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "sha256": "31a5ca82c339e378fcaf821aac36056a88839497e4d84ec19280f5afc1786261",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   },
   "Aufgaben": {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "0250f4939855736cc93a8d49edb2e4c73b279b771344cb32528b19eadb5133d9",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "sha256": "2a7f48ff95b7c2e548ea3f77740b8b67903c0de8e01bba510a05803377a70c24",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   },
   "LagMonitor": {
-    "version": "3.7.0",
+    "version": "3.8.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "ae7845dcfadd07c79caad1227b54c850d853272bce82af1a4c8e1b7f6fb0f9da",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "sha256": "b2efc5fe152d53d75ba4bd90e1c4c7699f03ca6d66d0abc27aedcea688398032",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "3.7.0",
-    "sha256": "07e9068b09eddfec8870247a5934f58ca28392599237a3c322d2de72abb76005",
-    "notes": "Suche mit 4 Knöpfen, WLAN-Details und Band-Wechsel, Geräte-Einfluss auf Lags, Bericht teilen"
+    "version": "3.8.0",
+    "sha256": "2c1e5694813c3afb1ff95013a2d00f693d69ffc42b693e30c7beb4082af9bc7a",
+    "notes": "Stör-Test, Familien-Netz, Gaming-Modus, Heatmap, USB-Buchsen, Adminrechte nur einmal"
   }
 }
