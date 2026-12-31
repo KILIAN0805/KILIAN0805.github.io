@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.1.1",
+    "version": "4.1.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "21b7d2534ed1785b6e4df8e279cb54fdc1d6ef975287085f71de84a97bc0073f",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "sha256": "74d582340a51b94620e71c15ad4db8be3204eefbce4b67e5641b9e8c36e03c53",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   },
   "Startseite": {
-    "version": "4.1.1",
+    "version": "4.1.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "0dd6b9cd07a3bde943605aa70cb272e06d971b55ceeb40c26f3afd2960ab33a5",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "sha256": "d0b9e38ffdb1fdaf3e8a7aa8ab739bf5352bb70de3a2ab3badcaa229946d9f0b",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   },
   "CloudSync": {
-    "version": "4.1.1",
+    "version": "4.1.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "3174f7023096f6a23810b4932646e64bb7770c9d0403b78236cd45df6cedfd05",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "sha256": "f51502195bb6cd5510d2c0f3c4dace94d390f5f17f1ec10d8ee31ec515fbc07b",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   },
   "AudioPrio": {
-    "version": "4.1.1",
+    "version": "4.1.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "032a95b20e194813f0e8d347f7e2298c343d4275b75b1850e9d3036e3aa8b5f0",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "sha256": "e523ba52684e3faf6ca0631c9925c43a7daf7bcc56374819b4d094a4d8f704a2",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   },
   "Aufgaben": {
-    "version": "4.1.1",
+    "version": "4.1.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "6e1ee0ac5a23719ded8a128997f9d7b9f9f9c9da6a088e6b04b0ba99b13bc373",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "sha256": "9213aecb187de2f650b87fd96e948210c437024434905d07f4c4bac74fd6840b",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   },
   "LagMonitor": {
-    "version": "4.1.1",
+    "version": "4.1.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "3679b4e27530d7c784eff570a5f6210e958e7dac3dc8a42dfc2a0f74a30a8b34",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "sha256": "aa5e573e233697a1dd97674ec4df44626306a83d216c48813a64158370b2975c",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.1.1",
-    "sha256": "92ea11b143e38e2cc3f2e1762f1283809a24e313d5fbdf15a6630b8dce664d4a",
-    "notes": "Großes Fenster nutzt die Breite: Live-Ansicht und Einstellungen links, Kacheln rechts"
+    "version": "4.1.2",
+    "sha256": "063cd84dd9178c70fd42df50e8935c4b0c88bf331b4eb5d19930678be1e75875",
+    "notes": "FRITZ!Box-Hinweis: Berechtigung heißt „Einstellungen“"
   }
 }
