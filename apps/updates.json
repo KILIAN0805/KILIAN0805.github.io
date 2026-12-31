@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.0.0",
+    "version": "4.1.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "17b3b890fbc3196a832db7e7c1083973fdc350a57abe64a414f48eed00d86709",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "sha256": "678a218d4d5055b1ee6104bda9946c550303ce8fd0b5ce0815d6f34b744f862a",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   },
   "Startseite": {
-    "version": "4.0.0",
+    "version": "4.1.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "113271b96ec417caa29c3b1bcf291e573da38df2188260a5de3d5f6ff2884900",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "sha256": "9e880080ab00b98467cfc59c7fb064a35ef1cafe8352301657796289c96c69c6",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   },
   "CloudSync": {
-    "version": "4.0.0",
+    "version": "4.1.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "4070b6733361e7365e7b592caf5c5c372832f3d7a5b5192304bd196be0e4733a",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "sha256": "a5d7b10b5a61dc339c2c1649a7163c42f7bd57df0f62e28998cebce279926d3f",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   },
   "AudioPrio": {
-    "version": "4.0.0",
+    "version": "4.1.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "84be3ed762ceb42901cc0481e9adfd604a76ca5e6f919ba1122691a1bf71827b",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "sha256": "28f15c1d0c8c6791339b4bc25a51157aede9151775f0737f3741066fbef84b45",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   },
   "Aufgaben": {
-    "version": "4.0.0",
+    "version": "4.1.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "ca0bdef607e77016c217ecbf31cd1f62d71a247cd6fe830f02f1f9a82d41e3c8",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "sha256": "0c0c4790b712785c7acf933130597ad40385ac95ce2a7015df423c3395b63b8f",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   },
   "LagMonitor": {
-    "version": "4.0.0",
+    "version": "4.1.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "fc6ff7fef9a3667ee80391fd06723867fd218d75623941365a876391e773f2a4",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "sha256": "0b9ef6032485ebd9da6b2265b3cfcf97b501572b7c0a673069759235c96ba1d7",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.0.0",
-    "sha256": "1fbb473ca072080072c5cac4a8486d72f7edc88053b2aa3cc6c03261d0f48828",
-    "notes": "Neues Fenster mit allen Funktionen, FRITZ!Box, Auto-Fix, Stundenplan, Profile, Rechnen in der Suche"
+    "version": "4.1.0",
+    "sha256": "5004d07fbd0b76a8eb1839901ef27af42ee63955c73e91773cafeec996db5181",
+    "notes": "Großes Fenster zeigt jetzt alles: Live-Ansicht, alle Funktionen und alle Einstellungen pro App"
   }
 }
