@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.3.3",
+    "version": "4.3.4",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "2f92530fd23761cb2109118b5ccabb64877e927cc0e5a17e782b5ca4ac28d3e6",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "sha256": "f1b735c66279ba5b988913cc67a0dfaf6e64abccd7e8ff31dd2086a26b98b49d",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   },
   "Startseite": {
-    "version": "4.3.3",
+    "version": "4.3.4",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "2aa033bc3d46af9e2f7f522bad22f6a59704723d4e814c0c1026a2dd20e4158b",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "sha256": "54ba9d657d8275b3a26561853a2d1daba23197bf3a30235ba58bc68b398e1935",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   },
   "CloudSync": {
-    "version": "4.3.3",
+    "version": "4.3.4",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "99fd70cba818679db74cadbacd36255704a62de66771d3adc144734875ca8199",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "sha256": "222f04b0925ffc2187a55ad320c3c0f01f74e9b64be9076a83954e129238bcbb",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   },
   "AudioPrio": {
-    "version": "4.3.3",
+    "version": "4.3.4",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "5ce143fa13d55611ab09b7001955a01ab8bc7b34d662e4c29c0383770c25ec0e",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "sha256": "960f24d72f0da5c62465e95ce542afd248e6daa0ce6a0aa073fae9242325873e",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   },
   "Aufgaben": {
-    "version": "4.3.3",
+    "version": "4.3.4",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "94c001a149f0042077b65950dda35eeab0979b090bdc0d486b43470350152151",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "sha256": "b05acfee4e1d4950c53f367f4fb8b0071247a5550f65e5013aeb587c175f6bb7",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   },
   "LagMonitor": {
-    "version": "4.3.3",
+    "version": "4.3.4",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "5fb17563b0c74a4de6bf54b5e9dedc0aef2dd2c9bf6c07e5e7c566f1be8e35bc",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "sha256": "b204c9215b919735821f9efb5c543ed386dc357086b3149662109e597d89d29b",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.3.3",
-    "sha256": "27d5ca73a577bcdf91dc7aebdcabb3978b2144e6f4920722f8251a16acf96420",
-    "notes": "FRITZ!Box-Anmeldung repariert, FRITZ!Box-Werte übers Familien-Netz, Auge bei Passwörtern"
+    "version": "4.3.4",
+    "sha256": "2019b22067bd26197fb1cffad2cf2e13668d85efcdca2971fa8277bf395bf5a7",
+    "notes": "FRITZ!Box-Anmeldung: Benutzer aus der Box zum Auswählen"
   }
 }
