@@ -221,23 +221,43 @@ struct ZOwnIcons: View {
 
 struct ZLinksPage: View {
     @ObservedObject private var m = SiteStore.shared
+    @ObservedObject private var ic = SiteIcons.shared
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             ZHeader(title: "Links", status: "\(m.links.count) Seiten von kilian0805.github.io")
             Section2(title: "Seiten") {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 170), spacing: 10)], spacing: 10) {
                     ForEach(m.links) { l in
-                        Button { if let u = URL(string: l.url) { NSWorkspace.shared.open(u) } } label: {
-                            Text(l.name).frame(maxWidth: .infinity, minHeight: 40).contentShape(Rectangle())
+                        HStack(spacing: 4) {
+                            Button { if let u = URL(string: l.url) { NSWorkspace.shared.open(u) } } label: {
+                                HStack(spacing: 10) { SiteIcon(link: l, size: 30); Text(l.name).lineLimit(2); Spacer(minLength: 0) }
+                                    .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            Menu { SiteIconMenu(link: l) } label: { Image(systemName: "chevron.down") }
+                                .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().help("Symbol nur für diese Seite")
                         }
-                        .buttonStyle(.bordered)
+                        .padding(.horizontal, 10)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
+                        .contextMenu { SiteIconMenu(link: l) }
                     }
                 }
                 .padding(12)
             }
+            Section2(title: "Symbole") {
+                Picker("Stil für alle Seiten", selection: Binding(get: { ic.globalStyle }, set: { ic.setGlobal($0) })) {
+                    ForEach(Array(SiteIcons.styles.enumerated()), id: \.offset) { i, st in Text(SiteIcons.names[i]).tag(st) }
+                }
+                .pickerStyle(.segmented).padding(12)
+                Text("Rechtsklick oder der Pfeil neben einer Seite: eigener Stil oder eigenes Bild nur für diese Seite. Hat eine Seite den Stil nicht, bleibt ihr Original.")
+                    .font(.caption).foregroundStyle(.secondary).padding([.horizontal, .bottom], 12)
+            }
+            Section2(title: "Suche") {
+                ZComboRow(title: "Kürzel (geht immer)", key: "hk.search") { MacCombo.search }
+            }
             Section2(title: "Website") {
                 ZAction(symbol: "safari", title: "kilian0805.github.io öffnen") { NSWorkspace.shared.open(URL(string: "https://kilian0805.github.io/")!) }
-                ZAction(symbol: "arrow.clockwise", title: "Liste neu laden", last: true) { m.refresh(force: true) }
+                ZAction(symbol: "arrow.clockwise", title: "Liste neu laden", last: true) { m.refresh(force: true); SiteIcons.shared.reloadAll() }
             }
         }
     }
@@ -306,7 +326,8 @@ struct ZAudioPage: View {
                     ZToggle(title: "Beim Trennen automatisch wechseln", on: $m.fallback, last: true)
                 }
                 Section2(title: "Mikro") {
-                    ZToggle(title: "Mikro stumm", on: Binding(get: { m.micMuted }, set: { v in if v != m.micMuted { m.toggleMic() } }), last: true)
+                    ZToggle(title: "Mikro stumm", on: Binding(get: { m.micMuted }, set: { v in if v != m.micMuted { m.toggleMic() } }))
+                    ZComboRow(title: "Kürzel Mikro stumm/an", key: "hk.mic") { MacCombo.mic }
                 }
                 ZProfilesSection()
             }

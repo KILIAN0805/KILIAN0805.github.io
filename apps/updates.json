@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.6.0",
+    "version": "4.7.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "e1340dd9231ab7f4203e977b72f1a709f0acc9425120578da3920b019a35307a",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "sha256": "cd7625eabe256e088664bbc745fe1bd6a873fa5dc9a67148e6ed4828fd39d6ce",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   },
   "Startseite": {
-    "version": "4.6.0",
+    "version": "4.7.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "f5aa54a298bd06ee0c338d7b188dfa463b5efdb1ad8977a2092dc404eae969a9",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "sha256": "c39f6f836ad34b2211977b9bd57434223068cb7ca206f14d58a657f8c9c9208c",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   },
   "CloudSync": {
-    "version": "4.6.0",
+    "version": "4.7.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "75d7e5c12d26cca6be7baf832ae8ae27adf4d1d9b98b9903b395fbab2f9510e2",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "sha256": "095dfd5375404eb44a7411ecff107b28fc99f3091d29f9faace7f251efd50008",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   },
   "AudioPrio": {
-    "version": "4.6.0",
+    "version": "4.7.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "a2394d7193b4117ff34e36cc9b64cd56b2f28f0a4fdd870b593a94ab31589f13",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "sha256": "652f804b67cec3bccf461b613b252a89d5468e92e9cbae427d4da01fb373b6bb",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   },
   "Aufgaben": {
-    "version": "4.6.0",
+    "version": "4.7.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "53f0fa85697dfd549fdda4d3fb29da15d42693ca84ce8fab8811753f1cd4fef2",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "sha256": "3b88245dc2048ad39040bfa4d3cc7279b792fed1d94aff7f53ef095811869677",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   },
   "LagMonitor": {
-    "version": "4.6.0",
+    "version": "4.7.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "9878a0988a26216a353d8b93e55dc4f042eb5611df836e858ca3787a42ccb427",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "sha256": "a5821be555ff48e1cebe6ca0dd1a1b9b3b4ac5edc5d208f092f515eaaebe1f1d",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.6.0",
-    "sha256": "a75dcdd90bd723ee831416f2a0373a863611a17fc0672a5aab596f3e50113a16",
-    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
+    "version": "4.7.0",
+    "sha256": "9638ba92f4c45a2fd180f8437fb1b1f70ab72413d3bdd0807ccf56a7bec11c96",
+    "notes": "Symbole der Seiten: Original, Hell, Dunkel oder Transparent für alle oder pro Seite, auch eigenes Bild. Tastenkürzel: überall „neu aufnehmen“ (Tasten drücken, Übernehmen), Suche und Schnell-Eingabe jetzt änderbar. Doppelte Dateien: auf Wunsch auch Dateien prüfen, die nur in der Cloud liegen. Behoben: Absturz in CloudSync bei Konflikten, Fehler beim Update im Lag-Monitor, Wetter-Widget, Uhr-Widget mit Cascadia-Schrift, volle Protokolle."
   }
 }

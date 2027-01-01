@@ -52,13 +52,15 @@ final class SiteStore: ObservableObject {
     }
 }
 
-/// Icon der Seite (dasselbe, das das iPad für die Web-App nimmt), sonst ein Symbol.
+/// Icon der Seite im gewählten Stil (Original = das Web-App-Icon der Seite), sonst ein Symbol.
 struct SiteIcon: View {
     let link: SiteLink
     var size: CGFloat = 18
+    @ObservedObject private var ic = SiteIcons.shared
     var body: some View {
-        if link.symbol == "globe", let u = URL(string: (link.url.hasSuffix("/") ? link.url : link.url + "/") + "apple-touch-icon.png") {
-            AsyncImage(url: u) { img in img.resizable().scaledToFit() } placeholder: { Image(systemName: "globe").foregroundStyle(Color.accentColor) }
+        let _ = ic.version
+        if link.symbol == "globe", let img = ic.image(link.url) {
+            Image(nsImage: img).resizable().scaledToFit()
                 .frame(width: size, height: size).clipShape(RoundedRectangle(cornerRadius: size * 0.22))
         } else {
             Image(systemName: link.symbol).frame(width: size).foregroundStyle(Color.accentColor)
@@ -209,7 +211,7 @@ struct LinksView: View {
                 }
             }
             Picker("Suche öffnen mit", selection: $tap) {
-                Text("⌃ 2×").tag(1); Text("⌥ 2×").tag(2); Text("⇧ 2×").tag(3); Text("nur ⌃⌥S").tag(0)
+                Text("⌃ 2×").tag(1); Text("⌥ 2×").tag(2); Text("⇧ 2×").tag(3); Text("nur " + MacCombo.search.text).tag(0)
             }
             .pickerStyle(.segmented).controlSize(.small)
             .onChange(of: tap) { _, v in DoubleControl.key = v; if v != 0 { if CleanMode.shared.trusted { DoubleControl.shared.start() } } }
@@ -232,7 +234,7 @@ struct SearchField: View {
     }
 }
 
-/// Globale Tastenkombination ⌃⌥S öffnet eine Suchleiste in der Bildschirmmitte.
+/// Globale Tastenkombination (Standard ⌃⌥S, änderbar) öffnet eine Suchleiste in der Bildschirmmitte.
 final class Hotkey {
     static let shared = Hotkey()
     private var ref: EventHotKeyRef?
@@ -248,13 +250,28 @@ final class Hotkey {
             DispatchQueue.main.async { if which == 2 { AudioModel.shared.toggleMicWithHUD() } else { Hotkey.shared.toggle() } }
             return noErr
         }, 1, &spec, nil, nil)
-        if AppConfig.has(.links) {
-            RegisterEventHotKey(UInt32(kVK_ANSI_S), UInt32(controlKey | optionKey), EventHotKeyID(signature: OSType(0x6B303835), id: 1), GetApplicationEventTarget(), 0, &ref)
-        }
+        reregister()
         if AppConfig.has(.links), AXIsProcessTrusted() { DoubleControl.shared.start() }
-        if AppConfig.has(.audio) {
-            RegisterEventHotKey(UInt32(kVK_ANSI_M), UInt32(controlKey | optionKey), EventHotKeyID(signature: OSType(0x6B303835), id: 2), GetApplicationEventTarget(), 0, &micRef)
+    }
+
+    /// Kürzel aus den Einstellungen (neu) anmelden, z. B. nach „Neu aufnehmen“.
+    func reregister() {
+        if let r = ref { UnregisterEventHotKey(r); ref = nil }
+        if let r = micRef { UnregisterEventHotKey(r); micRef = nil }
+        if AppConfig.has(.links), MacCombo.search.isSet {
+            RegisterEventHotKey(MacCombo.search.keyCode, MacCombo.search.mods, EventHotKeyID(signature: OSType(0x6B303835), id: 1), GetApplicationEventTarget(), 0, &ref)
         }
+        if AppConfig.has(.audio), MacCombo.mic.isSet {
+            RegisterEventHotKey(MacCombo.mic.keyCode, MacCombo.mic.mods, EventHotKeyID(signature: OSType(0x6B303835), id: 2), GetApplicationEventTarget(), 0, &micRef)
+        }
+    }
+
+    /// Kurz ausprobieren, ob das Kürzel frei ist.
+    static func isFree(_ c: MacCombo) -> Bool {
+        var r: EventHotKeyRef?
+        let st = RegisterEventHotKey(c.keyCode, c.mods, EventHotKeyID(signature: OSType(0x6B303835), id: 99), GetApplicationEventTarget(), 0, &r)
+        if let r { UnregisterEventHotKey(r) }
+        return st == noErr
     }
 
     func toggle() {
