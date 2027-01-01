@@ -28,20 +28,20 @@ Target dependency graph (2 targets)
 0%: Discovering version info for clang
 0%: Discovering version info for swiftc
 0%: Discovering version info for ld
-Build description signature: 629a1c15bf7f53d0eb7bf6e662334922
+Build description signature: f3dba82715b956610a6ac2eb85627070
 
-Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/XCBuildData/629a1c15bf7f53d0eb7bf6e662334922.xcbuilddata
+Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/XCBuildData/f3dba82715b956610a6ac2eb85627070.xcbuilddata
 
 0%: Create build directory $(TARGET_BUILD_DIR)
 0%: Create build directory $(OBJROOT)
 0%: Build stat cache for /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk
+0%: Create build directory $(TARGET_BUILD_DIR)/Release
 0%: Create build directory $(OBJROOT)/SwiftExplicitPrecompiledModules
 0%: Create build directory $(OBJROOT)/ExplicitPrecompiledModules
-0%: Create build directory $(TARGET_BUILD_DIR)/Release
-0%: Create build directory $(OBJROOT)/EagerLinkingTBDs/Release
 0%: Create build directory $(TARGET_BUILD_DIR)/Release/PackageFrameworks
-0%: Write Toolbox.DependencyMetadataFileList
+0%: Create build directory $(OBJROOT)/EagerLinkingTBDs/Release
 0%: Write Toolbox.DependencyStaticMetadataFileList
+0%: Write Toolbox.DependencyMetadataFileList
 0%: Write Toolbox_const_extract_protocols.json (x86_64)
 0%: Write Toolbox.SwiftFileList (x86_64)
 0%: Write Toolbox.LinkFileList (x86_64)
@@ -53,163 +53,164 @@ Build description path: /Users/runner/work/KILIAN0805.github.io/KILIAN0805.githu
 51%: Planning Swift module Toolbox (x86_64)
 51%: Planning Swift module Toolbox (arm64)
 53%: Compile Toolbox (x86_64)
-53%: Compiling Clang module DeveloperToolsSupport
-53%: Compiling Clang module ptrauth
 53%: Compiling Clang module _SwiftConcurrencyShims
-13%: Compiling Clang module _Builtin_float
-13%: Compiling Clang module _Builtin_stdbool
-13%: Compiling Clang module _SwiftConcurrencyShims
-13%: Compiling Clang module ptrauth
-13%: Compiling Clang module _Builtin_stdbool
-13%: Compiling Clang module _Builtin_stdarg
-13%: Compiling Clang module _AvailabilityInternal
-16%: Compiling Clang module _Builtin_float
-16%: Compiling Clang module _Builtin_stddef
-16%: Compiling Clang module DeveloperToolsSupport
-16%: Compiling Clang module ptrcheck
-16%: Compiling Clang module SwiftShims
-16%: Compiling Clang module _Builtin_stdarg
+53%: Compiling Clang module ptrauth
+53%: Compiling Clang module _Builtin_stdarg
+15%: Compiling Clang module _Builtin_stdarg
+15%: Compiling Clang module _AvailabilityInternal
+15%: Compiling Clang module SwiftShims
+15%: Compiling Clang module ptrcheck
+14%: Compiling Clang module DeveloperToolsSupport
+14%: Compiling Clang module _SwiftConcurrencyShims
+14%: Compiling Clang module SwiftShims
+14%: Compiling Clang module _Builtin_float
+14%: Compiling Clang module ptrcheck
+14%: Compiling Clang module _Builtin_stddef
+14%: Compiling Clang module ptrauth
+14%: Compiling Clang module _Builtin_float
 19%: Compiling Clang module _DarwinFoundation1
+19%: Compiling Clang module DeveloperToolsSupport
+19%: Compiling Clang module _Builtin_stdbool
 19%: Compiling Clang module _Builtin_stddef
-19%: Compiling Clang module ptrcheck
+19%: Compiling Clang module _Builtin_stdbool
+19%: Compiling Clang module _Builtin_limits
 19%: Compiling Clang module _AvailabilityInternal
-19%: Compiling Clang module SwiftShims
-19%: Compile Toolbox (arm64)
 22%: Compiling Clang module _DarwinFoundation2
-22%: Compiling Clang module _Builtin_limits
+22%: Compile Toolbox (arm64)
 22%: Compiling Clang module _DarwinFoundation1
-24%: Compiling Clang module _DarwinFoundation2
-24%: Compiling Clang module _Builtin_limits
-24%: Compiling Clang module _Builtin_tgmath
 24%: Compiling Clang module _Builtin_stdint
+24%: Compiling Clang module _Builtin_tgmath
 24%: Compiling Clang module sys_types
-27%: Compiling Clang module sys_types
-27%: Compiling Clang module _Builtin_stdint
-27%: Compiling Clang module _Builtin_stdatomic
-27%: Compiling Clang module libDER
-27%: Compiling Clang module _Builtin_intrinsics
-27%: Compiling Clang module _Builtin_stdatomic
-27%: Compiling Clang module OpenGL
-30%: Compiling Clang module _DarwinFoundation3
-30%: Compiling Clang module OpenGL
-32%: Compiling Clang module _Builtin_tgmath
-32%: Compiling Clang module _Builtin_inttypes
-32%: Compiling Clang module simd
-32%: Compiling Clang module _DarwinFoundation3
-34%: Compiling Clang module libDER
+24%: Compiling Clang module _DarwinFoundation2
+24%: Compiling Clang module libDER
+24%: Compiling Clang module OpenGL
+24%: Compiling Clang module _Builtin_intrinsics
+28%: Compiling Clang module _Builtin_limits
+28%: Compiling Clang module sys_types
+28%: Compiling Clang module _Builtin_tgmath
+29%: Compiling Clang module _Builtin_stdatomic
+29%: Compiling Clang module _Builtin_stdint
+29%: Compiling Clang module _DarwinFoundation3
+31%: Compiling Clang module simd
+31%: Compiling Clang module _Builtin_stdatomic
+31%: Compiling Clang module OpenGL
+31%: Compiling Clang module libDER
+31%: Compiling Clang module _Builtin_inttypes
+31%: Compiling Clang module _DarwinFoundation3
 34%: Compiling Clang module Darwin
 34%: Compiling Clang module _Builtin_inttypes
 34%: Compiling Clang module _Builtin_intrinsics
 36%: Compiling Clang module Darwin
 36%: Compiling Clang module Spatial
 37%: Compiling Clang module CUPS
-37%: Compiling Clang module simd
+37%: Compiling Clang module libkern
 38%: Compiling Clang module MachO
+38%: Compiling Clang module simd
 38%: Compiling Clang module launch
-39%: Compiling Clang module libkern
-39%: Compiling Clang module MachO
-39%: Compiling Clang module CUPS
-39%: Compiling Clang module launch
-41%: Compiling Clang module ObjectiveC
-41%: Compiling Clang module libkern
-41%: Compiling Clang module ObjectiveC
-43%: Compiling Clang module Spatial
-43%: Compiling Clang module os_object
-43%: Compiling Clang module os_object
-43%: Compiling Clang module os_workgroup
-45%: Compiling Clang module os_workgroup
-45%: Compiling Clang module Dispatch
-45%: Compiling Clang module Dispatch
-45%: Compiling Clang module CoreFoundation
-47%: Compiling Clang module XPC
-47%: Compiling Clang module CoreFoundation
-47%: Compiling Clang module XPC
-47%: Compiling Clang module os
-49%: Compiling Clang module CFNetwork
-49%: Compiling Clang module os
-49%: Compiling Clang module CoreAudioTypes
-49%: Compiling Clang module Security
-49%: Compiling Clang module ColorSync
-52%: Compiling Clang module ColorSync
-52%: Compiling Clang module CoreAudioTypes
-52%: Compiling Clang module CFNetwork
-52%: Compiling Clang module IOKit
-54%: Compiling Clang module Security
-54%: Compiling Clang module IOKit
-55%: Compiling Clang module CoreGraphics
-55%: Compiling Clang module DiskArbitration
-57%: Compiling Clang module CoreServices
-57%: Compiling Clang module ImageIO
-57%: Compiling Clang module CoreText
-58%: Compiling Clang module DiskArbitration
-58%: Compiling Clang module CoreGraphics
-58%: Compiling Clang module CoreServices
-60%: Compiling Clang module Foundation
-60%: Compiling Clang module CoreText
+38%: Compiling Clang module MachO
+40%: Compiling Clang module ObjectiveC
+40%: Compiling Clang module launch
+40%: Compiling Clang module CUPS
+40%: Compiling Clang module os_object
+42%: Compiling Clang module ObjectiveC
+42%: Compiling Clang module libkern
+42%: Compiling Clang module os_workgroup
+44%: Compiling Clang module os_object
+44%: Compiling Clang module os_workgroup
+44%: Compiling Clang module Dispatch
+44%: Compiling Clang module Spatial
+46%: Compiling Clang module Dispatch
+46%: Compiling Clang module CoreFoundation
+46%: Compiling Clang module XPC
+46%: Compiling Clang module XPC
+48%: Compiling Clang module CoreFoundation
+48%: Compiling Clang module CFNetwork
+48%: Compiling Clang module ColorSync
+48%: Compiling Clang module IOKit
+50%: Compiling Clang module os
+50%: Compiling Clang module Security
+50%: Compiling Clang module IOKit
+50%: Compiling Clang module Security
+53%: Compiling Clang module CFNetwork
+53%: Compiling Clang module CoreGraphics
+54%: Compiling Clang module DiskArbitration
+54%: Compiling Clang module DiskArbitration
+54%: Compiling Clang module CoreAudioTypes
+55%: Compiling Clang module CoreServices
+55%: Compiling Clang module ColorSync
+55%: Compiling Clang module CoreServices
+55%: Compiling Clang module CoreText
+57%: Compiling Clang module CoreGraphics
+58%: Compiling Clang module os
+59%: Compiling Clang module Foundation
+59%: Compiling Clang module CoreText
+59%: Compiling Clang module Foundation
 60%: Compiling Clang module ImageIO
-61%: Compiling Clang module Foundation
+60%: Compiling Clang module CoreAudioTypes
+61%: Compiling Clang module ImageIO
 62%: Compiling Clang module CoreWLAN
-62%: Compiling Clang module UniformTypeIdentifiers
 62%: Compiling Clang module LocalAuthentication
-62%: Compiling Clang module ServiceManagement
-62%: Compiling Clang module _LocationEssentials
-64%: Compiling Clang module CoreAudio
-64%: Compiling Clang module DataDetection
-64%: Compiling Clang module CoreLocation
-64%: Compiling Clang module ApplicationServices
-67%: Compiling Clang module CoreData
-67%: Compiling Clang module Accessibility
-67%: Compiling Clang module _LocationEssentials
-68%: Compiling Clang module EventKit
-68%: Compiling Clang module CoreAudio
-68%: Compiling Clang module LocalAuthentication
-68%: Compiling Clang module ServiceManagement
-68%: Compiling Clang module DataDetection
-68%: Compiling Clang module CoreLocation
-72%: Compiling Clang module CoreData
-72%: Compiling Clang module CoreWLAN
-72%: Compiling Clang module Carbon
-72%: Compiling Clang module IOSurface
-72%: Compiling Clang module ApplicationServices
-74%: Compiling Clang module Symbols
-74%: Compiling Clang module Metal
-74%: Compiling Clang module EventKit
-76%: Compiling Clang module Carbon
-76%: Compiling Clang module OSLog
-77%: Compiling Clang module OSLog
-77%: Compiling Clang module IOSurface
+62%: Compiling Clang module ApplicationServices
+63%: Compiling Clang module OSLog
+63%: Compiling Clang module DataDetection
+63%: Compiling Clang module CoreTransferable
+63%: Compiling Clang module ServiceManagement
+63%: Compiling Clang module ServiceManagement
+66%: Compiling Clang module Symbols
+66%: Compiling Clang module IOSurface
+66%: Compiling Clang module Carbon
+66%: Compiling Clang module DataDetection
+66%: Compiling Clang module Symbols
+66%: Compiling Clang module Metal
+69%: Compiling Clang module CoreTransferable
+69%: Compiling Clang module OSLog
+69%: Compiling Clang module CoreAudio
+71%: Compiling Clang module UniformTypeIdentifiers
+71%: Compiling Clang module CoreAudio
+71%: Compiling Clang module Accessibility
+71%: Compiling Clang module UniformTypeIdentifiers
+71%: Compiling Clang module _LocationEssentials
+74%: Compiling Clang module CoreWLAN
+74%: Compiling Clang module LocalAuthentication
+74%: Compiling Clang module IOSurface
+74%: Compiling Clang module CoreLocation
+76%: Compiling Clang module CoreMIDI
+76%: Compiling Clang module ApplicationServices
+76%: Compiling Clang module Metal
+76%: Compiling Clang module EventKit
+78%: Compiling Clang module AudioToolbox
 78%: Compiling Clang module CoreVideo
-78%: Compiling Clang module CoreMIDI
-78%: Compiling Clang module CoreTransferable
-78%: Compiling Clang module UniformTypeIdentifiers
-80%: Compiling Clang module CoreMIDI
+78%: Compiling Clang module Carbon
+80%: Compiling Clang module QuartzCore
 80%: Compiling Clang module CoreImage
-80%: Compiling Clang module AudioToolbox
-82%: Compiling Clang module QuartzCore
-82%: Compiling Clang module AudioToolbox
-83%: Compiling Clang module Accessibility
-83%: Compiling Clang module Metal
-84%: Compiling Clang module AppKit
-84%: Compiling Clang module SwiftUICore
-85%: Compiling Clang module CoreTransferable
-85%: Compiling Clang module Symbols
-85%: Compiling Clang module CoreVideo
-87%: Compiling Clang module QuartzCore
-87%: Compiling Clang module CoreImage
-88%: Compiling Clang module SwiftUICore
+80%: Compiling Clang module Accessibility
+81%: Compiling Clang module CoreVideo
+81%: Compiling Clang module _LocationEssentials
+81%: Compiling Clang module SwiftUICore
+81%: Compiling Clang module CoreMIDI
+83%: Compiling Clang module CoreLocation
+83%: Compiling Clang module QuartzCore
+83%: Compiling Clang module CoreImage
+83%: Compiling Clang module AudioToolbox
+83%: Compiling Clang module EventKit
+86%: Compiling Clang module SwiftUICore
+86%: Compiling Clang module CoreData
+86%: Compiling Clang module CoreData
 88%: Compiling Clang module AppKit
+89%: Compiling Clang module AppKit
 89%: Compiling Clang module SwiftUI
-89%: Compiling App.swift, Appearance.swift, AppleCal.swift, Audio.swift, Changes.swift, CleanMode.swift, Desktop.swift, Duplicates.swift, Family.swift, Fritz.swift, FritzView.swift, HUD.swift, HideButton.swift, ImageSync.swift, Lag.swift, LagWifi.swift, LagWindows.swift, Links.swift, MacBackup.swift, Profiles.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, TaskEdit.swift, TaskFiles.swift, Tasks.swift, Timetable.swift, Updater.swift, Zentrale.swift
-89%: Compile 30 Swift source files (arm64)
-90%: Compiling Clang module SwiftUI
-90%: Compiling App.swift, Appearance.swift, AppleCal.swift, Audio.swift, Changes.swift, CleanMode.swift, Desktop.swift, Duplicates.swift, Family.swift, Fritz.swift, FritzView.swift, HUD.swift, HideButton.swift, ImageSync.swift, Lag.swift, LagWifi.swift, LagWindows.swift, Links.swift, MacBackup.swift, Profiles.swift, Reminders.swift, Settings.swift, Style.swift, Sync.swift, TaskEdit.swift, TaskFiles.swift, Tasks.swift, Timetable.swift, Updater.swift, Zentrale.swift
-90%: Compile 30 Swift source files (x86_64)
+89%: Compiling Clang module SwiftUI
+89%: Compiling App.swift, Appearance.swift, AppleCal.swift, Audio.swift, Changes.swift, CleanMode.swift, Desktop.swift, Duplicates.swift, Family.swift, Fritz.swift, FritzView.swift, HUD.swift, HideButton.swift, ImageSync.swift, KeyRecorder.swift, Lag.swift, LagWifi.swift, LagWindows.swift, Links.swift, MacBackup.swift, Profiles.swift, Reminders.swift, Settings.swift, SiteIcons.swift, Style.swift, Sync.swift, TaskEdit.swift, TaskFiles.swift, Tasks.swift, Timetable.swift, Updater.swift, Zentrale.swift
+89%: Compile 32 Swift source files (x86_64)
+91%: Compiling App.swift, Appearance.swift, AppleCal.swift, Audio.swift, Changes.swift, CleanMode.swift, Desktop.swift, Duplicates.swift, Family.swift, Fritz.swift, FritzView.swift, HUD.swift, HideButton.swift, ImageSync.swift, KeyRecorder.swift, Lag.swift, LagWifi.swift, LagWindows.swift, Links.swift, MacBackup.swift, Profiles.swift, Reminders.swift, Settings.swift, SiteIcons.swift, Style.swift, Sync.swift, TaskEdit.swift, TaskFiles.swift, Tasks.swift, Timetable.swift, Updater.swift, Zentrale.swift
+91%: Compile 32 Swift source files (arm64)
 property wrapper can only apply to a single variable
 property wrapper can only apply to a single variable
 reference to captured var 'good' in concurrently-executing code; this is an error in the Swift 6 language mode
 reference to captured var 'st' in concurrently-executing code; this is an error in the Swift 6 language mode
 reference to captured var 'err' in concurrently-executing code; this is an error in the Swift 6 language mode
 concurrently-executed local function 'n' must be marked as '@Sendable'; this is an error in the Swift 6 language mode
+assuming you mean 'Optional<MacCombo>.none'; did you mean 'MacCombo.none' instead?
 'if' must have an unconditional 'else' to be used as expression
 cannot convert value of type '[SyncPair]' to expected argument type 'Binding<C>'
 generic parameter 'C' could not be inferred
@@ -233,19 +234,38 @@ initializer 'init(_:)' requires that 'Binding<Subject>' conform to 'StringProtoc
         func n(_ x: [String: Any], _ k: String) -> Int64 { (x[k] as? NSNumber)?.int64Value ?? -1 }
              ^
         @Sendable 
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/KeyRecorder.swift:71:47: warning: assuming you mean 'Optional<MacCombo>.none'; did you mean 'MacCombo.none' instead?
+                Button("Entfernen") { finish(.none) }
+                                              ^
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/KeyRecorder.swift:71:46: note: explicitly specify 'Optional' to silence this warning
+                Button("Entfernen") { finish(.none) }
+                                             ^
+                                             Optional
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/KeyRecorder.swift:71:46: note: use 'MacCombo.none' instead
+                Button("Entfernen") { finish(.none) }
+                                             ^
+                                             MacCombo
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/KeyRecorder.swift:71:46: note: explicitly specify 'Optional' to silence this warning
+                Button("Entfernen") { finish(.none) }
+                                             ^
+                                             Optional
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/KeyRecorder.swift:71:46: note: use 'MacCombo.none' instead
+                Button("Entfernen") { finish(.none) }
+                                             ^
+                                             MacCombo
 /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Settings.swift:70:9: error: 'if' must have an unconditional 'else' to be used as expression
         if let w = win { NSApp.activate(ignoringOtherApps: true); w.makeKeyAndOrderFront(nil); return }
         ^
-/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift:255:31: error: cannot convert value of type '[SyncPair]' to expected argument type 'Binding<C>'
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift:275:31: error: cannot convert value of type '[SyncPair]' to expected argument type 'Binding<C>'
                     ForEach(m.pairs) { p in
                               ^
-/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift:255:21: error: generic parameter 'C' could not be inferred
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift:275:21: error: generic parameter 'C' could not be inferred
                     ForEach(m.pairs) { p in
                     ^
 SwiftUI.ForEach.init:2:8: note: in call to initializer
 public init<C>(_ data: Binding<C>, @ViewBuilder content: @escaping (Binding<C.Element>) -> Content) where Data == LazyMapSequence<C.Indices, (C.Index, ID)>, ID == C.Element.ID, C : MutableCollection, C : RandomAccessCollection, C.Element : Identifiable, C.Index : Hashable}
        ^
-/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift:259:33: error: initializer 'init(_:)' requires that 'Binding<Subject>' conform to 'StringProtocol'
+/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift:279:33: error: initializer 'init(_:)' requires that 'Binding<Subject>' conform to 'StringProtocol'
                                 Text(p.name)
                                 ^
 SwiftUI.Text.init:2:8: note: where 'S' = 'Binding<Subject>'
@@ -254,7 +274,7 @@ public init<S>(_ content: S) where S : StringProtocol}
 
 Failed frontend command:
 
-/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/App.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Appearance.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/AppleCal.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Audio.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Changes.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/CleanMode.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Desktop.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Duplicates.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Family.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Fritz.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/FritzView.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/HUD.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/HideButton.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/ImageSync.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Lag.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/LagWifi.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/LagWindows.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Links.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/MacBackup.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Profiles.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Reminders.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Settings.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Style.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Sync.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/TaskEdit.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/TaskFiles.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Tasks.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Timetable.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Updater.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift -supplementary-output-file-map /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/supplementaryOutputs-2 -emit-localized-strings -emit-localized-strings-path /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64 -target x86_64-apple-macos14.0 -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Toolbox-dependencies-2.json -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -I /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Products/Release -Isystem /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks -F /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Products/Release -F /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -enforce-exclusivity\=checked -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Toolbox_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac -file-compilation-dir /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac -Xcc -ivfsstatcache -Xcc /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/SDKStatCaches.noindex/macosx26.2-25C58-b071e878c302115b23c30324f82ea9f7.sdkstatcache -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Products/Release/include -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name Toolbox -package-name mac -frontend-parseable-output -disable-clang-spi -target-sdk-version 26.2 -target-sdk-name macosx26.2 -clang-target x86_64-apple-macos26.2 -in-process-plugin-server-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/App.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Appearance.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/AppleCal.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Audio.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Changes.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/CleanMode.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Desktop.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Duplicates.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Family.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Fritz.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/FritzView.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HUD.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HideButton.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/ImageSync.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Lag.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWifi.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWindows.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Links.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/MacBackup.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Profiles.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Reminders.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Settings.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Style.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Sync.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskEdit.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskFiles.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Tasks.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Timetable.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Updater.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Zentrale.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/App.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Appearance.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/AppleCal.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Audio.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Changes.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/CleanMode.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Desktop.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Duplicates.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Family.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Fritz.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/FritzView.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HUD.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HideButton.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/ImageSync.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Lag.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWifi.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWindows.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Links.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/MacBackup.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Profiles.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Reminders.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Settings.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Style.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Sync.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskEdit.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskFiles.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Tasks.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Timetable.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Updater.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Zentrale.o
+/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/App.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Appearance.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/AppleCal.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Audio.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Changes.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/CleanMode.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Desktop.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Duplicates.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Family.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Fritz.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/FritzView.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/HUD.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/HideButton.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/ImageSync.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/KeyRecorder.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Lag.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/LagWifi.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/LagWindows.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Links.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/MacBackup.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Profiles.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Reminders.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Settings.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/SiteIcons.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Style.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Sync.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/TaskEdit.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/TaskFiles.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Tasks.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Timetable.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Updater.swift /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/Sources/Toolbox/Zentrale.swift -supplementary-output-file-map /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/supplementaryOutputs-1 -emit-localized-strings -emit-localized-strings-path /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64 -target x86_64-apple-macos14.0 -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Toolbox-dependencies-1.json -enable-objc-interop -stack-check -sdk /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -I /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Products/Release -Isystem /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks -F /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Products/Release -F /Applications/Xcode_26.3.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -no-color-diagnostics -Xcc -fno-color-diagnostics -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -enforce-exclusivity\=checked -O -D SWIFT_PACKAGE -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -serialize-debugging-options -const-gather-protocols-file /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Toolbox_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac -file-compilation-dir /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac -Xcc -ivfsstatcache -Xcc /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/SDKStatCaches.noindex/macosx26.2-25C58-b071e878c302115b23c30324f82ea9f7.sdkstatcache -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Products/Release/include -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/DerivedSources -Xcc -DSWIFT_PACKAGE -no-auto-bridging-header-chaining -module-name Toolbox -package-name mac -frontend-parseable-output -disable-clang-spi -target-sdk-version 26.2 -target-sdk-name macosx26.2 -clang-target x86_64-apple-macos26.2 -in-process-plugin-server-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -enable-default-cmo -num-threads 3 -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/App.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Appearance.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/AppleCal.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Audio.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Changes.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/CleanMode.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Desktop.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Duplicates.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Family.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Fritz.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/FritzView.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HUD.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HideButton.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/ImageSync.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/KeyRecorder.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Lag.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWifi.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWindows.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Links.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/MacBackup.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Profiles.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Reminders.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Settings.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/SiteIcons.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Style.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Sync.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskEdit.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskFiles.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Tasks.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Timetable.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Updater.o -o /Users/runner/work/KILIAN0805.github.io/KILIAN0805.github.io/mac/.build/apple/Intermediates.noindex/Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Zentrale.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/App.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Appearance.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/AppleCal.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Audio.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Changes.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/CleanMode.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Desktop.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Duplicates.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Family.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Fritz.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/FritzView.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HUD.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/HideButton.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/ImageSync.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/KeyRecorder.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Lag.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWifi.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/LagWindows.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Links.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/MacBackup.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Profiles.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Reminders.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Settings.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/SiteIcons.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Style.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Sync.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskEdit.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/TaskFiles.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Tasks.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Timetable.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Updater.o -index-unit-output-path /Toolbox.build/Release/Toolbox.build/Objects-normal/x86_64/Zentrale.o
 
 Build failed
-FEHLER Fri Jan  1 17:22:06 UTC 2027
+FEHLER Fri Jan  1 17:48:43 UTC 2027
