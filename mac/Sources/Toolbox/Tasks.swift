@@ -116,10 +116,14 @@ enum QuickParse {
         } }
         take(#"\s#(\S+)"#) { g in r.cat = cats.first { $0.lowercased() == g[1].lowercased() } ?? g[1]; return true }
         var rest = s.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        // Fächer aus dem Stundenplan zählen auch als Kategorie
+        let known = cats + Timetable.shared.subjects.filter { s in !cats.contains { $0.lowercased() == s.lowercased() } }
         if r.cat.isEmpty, let first = rest.split(separator: " ").first, rest.contains(" "),
-           let hit = cats.first(where: { $0.lowercased() == first.lowercased() }) {
+           let hit = known.first(where: { $0.lowercased() == first.lowercased() }) {
             r.cat = hit; rest = String(rest.dropFirst(first.count)).trimmingCharacters(in: .whitespaces)
         }
+        // ohne Datum: bis zur nächsten Stunde dieses Fachs
+        if r.due == nil, r.hour == nil, !r.cat.isEmpty, let next = Timetable.shared.nextLesson(r.cat) { r.due = next }
         if r.hour != nil && r.due == nil {
             let c = Calendar.current.dateComponents([.hour, .minute], from: Date())
             r.due = (c.hour! * 60 + c.minute! < r.hour! * 60 + r.minute) ? add(0) : add(1)
@@ -222,6 +226,7 @@ final class TasksModel: ObservableObject {
         return t
     }
 
+    var uidPublic: String { uid }
     var root: String { dbUrl.trimmingCharacters(in: CharacterSet(charactersIn: "/ ")) + "/aufgaben/\(uid)" }
     private var base: String { root + "/tasks" }
 

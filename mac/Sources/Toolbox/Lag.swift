@@ -386,6 +386,20 @@ enum LagDiagnosis {
         if i.band == "2,4 GHz", !radios.isEmpty, d.contains("WLAN") || d.contains("Kanal") || d.contains("Störung") {
             t += " Gerade verbunden und ebenfalls auf 2,4 GHz: " + radios.joined(separator: ", ") + "."
         }
+        // Was die FRITZ!Box selbst gesehen hat, ist genauer als jede Vermutung von außen
+        let fz = Fritz.shared
+        let ev = fz.near(i.start, i.end)
+        if ev.contains(where: { $0.text.hasPrefix("Internet neu verbunden") || $0.text.hasPrefix("DSL-Leitung weg") }) {
+            d = "Internet neu verbunden (FRITZ!Box)"; t = "Die FRITZ!Box hat die Internetverbindung verloren und neu aufgebaut. Passiert das öfter, beim Anbieter eine Leitungsprüfung anfragen."
+        } else if ev.contains(where: { $0.text.hasPrefix("Leitung neu synchronisiert") || $0.text.hasPrefix("Viele Leitungsfehler") }) {
+            d = "Störung auf der DSL-Leitung"; t = "Die FRITZ!Box hat gleichzeitig Leitungsfehler gesehen. Das liegt an der Leitung, nicht an deinem WLAN."
+        } else if let s = fz.last, Date().timeIntervalSince(s.t) < 40, s.usePct >= 85 || s.usePctUp >= 85, i.traffic <= 15, d.hasPrefix("Internet") {
+            let pct = Int(s.usePct >= 85 ? s.usePct : s.usePctUp)
+            d = "Leitung voll ausgelastet"; t = "Das ganze Haus hat gerade \(pct) % der Leitung genutzt, also lädt oder streamt jemand anderes viel."
+        }
+        if let w = fz.weakLink(), d.contains("Powerline") || d.contains("Sender") || d.contains("WLAN") || d.contains("Verbindung") {
+            t += " Laut FRITZ!Box schafft die \(w.kind)-Strecke \(w.a) ↔ \(w.b) gerade nur \(w.down) Mbit/s" + (w.maxDown > 0 ? " (möglich wären \(w.maxDown))." : ".")
+        }
         i.diag = d; i.tip = t
     }
 

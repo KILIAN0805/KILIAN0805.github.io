@@ -9,25 +9,31 @@ final class DupModel: ObservableObject {
     @Published var groups: [Group] = []
     @Published var status = "Ordner wählen"
     @Published var busy = false
-    var folder: URL?
+    @Published var folders: [URL] = []
 
+    /// Finder-Auswahl, auch mehrere Ordner auf einmal (⌘-Klick).
     func choose() {
-        let o = NSOpenPanel(); o.canChooseDirectories = true; o.canChooseFiles = false
+        let o = NSOpenPanel(); o.canChooseDirectories = true; o.canChooseFiles = false; o.allowsMultipleSelection = true
+        o.prompt = "Hinzufügen"
         NSApp.activate(ignoringOtherApps: true)
-        guard o.runModal() == .OK, let u = o.url else { return }
-        folder = u; scan()
+        guard o.runModal() == .OK else { return }
+        for u in o.urls where !folders.contains(u) { folders.append(u) }
+        status = "\(folders.count) Ordner – „Suche starten“ drücken"
     }
 
     func scan() {
-        guard let folder else { return }
+        let roots = folders
+        guard !roots.isEmpty else { status = "Erst einen Ordner hinzufügen"; return }
         busy = true; groups = []; status = "Suche…"
         DispatchQueue.global(qos: .userInitiated).async {
             var bySize: [Int64: [URL]] = [:]
             let keys: [URLResourceKey] = [.fileSizeKey, .isRegularFileKey]
-            if let en = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles, .skipsPackageDescendants]) {
+            var seen = Set<String>()
+            for folder in roots {
+                guard let en = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { continue }
                 for case let u as URL in en {
                     guard let v = try? u.resourceValues(forKeys: Set(keys)), v.isRegularFile == true, let s = v.fileSize, s >= 1024 else { continue }
-                    if u.pathExtension == "icloud" { continue }
+                    if u.pathExtension == "icloud" || !seen.insert(u.standardizedFileURL.path).inserted { continue }
                     bySize[Int64(s), default: []].append(u)
                 }
             }
@@ -56,8 +62,9 @@ final class DupModel: ObservableObject {
         for g in groups where g.items.contains(where: { !$0.check }) {
             for it in g.items where it.check { if (try? FileManager.default.trashItem(at: it.url, resultingItemURL: nil)) != nil { n += 1 } }
         }
-        status = "\(n) in den Papierkorb"
+        let msg = "\(n) in den Papierkorb"
         scan()
+        status = msg
     }
 }
 
@@ -66,10 +73,17 @@ struct DupView: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack {
-                GlassButton(title: m.folder?.lastPathComponent ?? "Ordner wählen", symbol: "folder") { m.choose() }
+                ForEach(m.folders, id: \.self) { f in
+                    Button { m.folders.removeAll { $0 == f } } label: { Label(f.lastPathComponent, systemImage: "xmark.circle.fill") }.buttonStyle(.bordered).help(f.path)
+                }
+                GlassButton(title: "Ordner hinzufügen", symbol: "folder.badge.plus") { m.choose() }
                 Spacer()
+            }
+            HStack {
+                GlassButton(title: m.busy ? "Sucht …" : "Suche starten", symbol: "magnifyingglass", prominent: true) { m.scan() }.disabled(m.busy || m.folders.isEmpty)
                 if m.busy { ProgressView().controlSize(.small) }
                 Text(m.status).foregroundStyle(.secondary).font(.callout)
+                Spacer()
             }
             List {
                 ForEach($m.groups) { $g in

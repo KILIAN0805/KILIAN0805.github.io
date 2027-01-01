@@ -40,10 +40,12 @@ enum AppConfig {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if AppConfig.has(.audio) { AudioModel.shared.start() }
+        MacBackup.applyPending()
+        if AppConfig.has(.audio) { AudioModel.shared.start(); AudioProfiles.shared.start() }
         if AppConfig.has(.sync) { SyncModel.shared.start() }
         if AppConfig.has(.tasks) { TasksModel.shared.start() }
-        if AppConfig.has(.lag) { LagModel.shared.start() }
+        if AppConfig.has(.lag) { LagModel.shared.start(); Family.shared.start(); Fritz.shared.start() }
+        if AppConfig.has(.tasks) { MacBackup.shared.start(); Task { @MainActor in try? await Task.sleep(for: .seconds(20)); await Timetable.shared.pull() } }
         if AppConfig.has(.links) || AppConfig.has(.audio) { Hotkey.shared.register() }
         if AppConfig.has(.desktop) { DesktopModel.shared.start() }
         MacUpdater.shared.start()
@@ -101,17 +103,14 @@ struct RootView: View {
             if AppConfig.modules.count > 1 && fixed == nil {
                 HStack(spacing: 6) {
                     TabBar(selection: $tab)
-                    Button { CleanWindow.open() } label: { Image(systemName: "lock.fill").font(.system(size: 14)) }
-                        .buttonStyle(.borderless).help("Putzmodus: Tastatur und Trackpad sperren")
-                    Button { SettingsWindow.open() } label: { Image(systemName: "gearshape").font(.system(size: 15)) }
-                        .buttonStyle(.borderless).help("Einstellungen")
+                    Button { ZentraleWindow.open(current.rawValue) } label: { Image(systemName: "house").font(.system(size: 15)) }
+                        .buttonStyle(.borderless).help("Großes Fenster mit allen Einstellungen")
                 }
             } else {
                 HStack {
                     Text(fixed?.title ?? AppConfig.name).font(.title3.weight(.semibold))
                     Spacer()
-                    Button { CleanWindow.open() } label: { Image(systemName: "lock.fill") }.buttonStyle(.borderless).help("Putzmodus")
-                    Button { SettingsWindow.open() } label: { Image(systemName: "gearshape") }.buttonStyle(.borderless).help("Einstellungen")
+                    Button { ZentraleWindow.open(current.rawValue) } label: { Image(systemName: "house") }.buttonStyle(.borderless).help("Großes Fenster mit allen Einstellungen")
                 }
             }
             Group {

@@ -252,6 +252,8 @@ final class AudioModel: ObservableObject {
 
     func offerSwitch(_ uid: String, output: Bool) {
         guard let d = dev(uid) else { return }
+        // ein aktives Profil (z. B. Headset beim Zocken) gewinnt
+        if AudioProfiles.shared.holds(output: output) { return }
         if !ask { setDefault(uid, output: output); return }
         let a = NSAlert()
         a.messageText = "Zu „\(name(uid, d.name))“ wechseln?"

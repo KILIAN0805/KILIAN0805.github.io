@@ -118,6 +118,9 @@ enum Palette {
         if AppConfig.has(.sync) { c.append((PaletteItem(name: "Jetzt synchronisieren", symbol: "arrow.triangle.2.circlepath") { SyncModel.shared.runAll() }, "sync icloud onedrive", false)) }
         if AppConfig.has(.lag) {
             c.append((PaletteItem(name: "Lag-Verlauf", symbol: "waveform.path.ecg") { LagWindows.history() }, "lag ping internet protokoll verlauf", false))
+            c.append((PaletteItem(name: "Vorher-Nachher", symbol: "arrow.left.arrow.right") { LagWindows.show("changes", "Vorher-Nachher", resizable: true, ChangesView()) }, "vorher nachher geändert änderung vergleich", false))
+            c.append((PaletteItem(name: "Familien-Netz", symbol: "person.3") { FamilyWindow.open() }, "familie bruder andere geräte vergleich netz code", false))
+            if Family.shared.visible { c.append((PaletteItem(name: "FRITZ!Box", symbol: "router") { FritzWindow.open() }, "fritzbox router dsl leitung wlan mesh", false)) }
             c.append((PaletteItem(name: "Räume verwalten", symbol: "house") { LagWindows.rooms() }, "lag räume orte wlan zimmer", false))
             c.append((PaletteItem(name: "Speedtest", symbol: "speedometer") { LagWindows.speed() }, "lag internet geschwindigkeit speed test", false))
             c.append((PaletteItem(name: "WLAN-Details", symbol: "wifi") { LagWindows.wifi() }, "wlan wifi band 2,4 5 ghz kanal", false))
@@ -126,7 +129,7 @@ enum Palette {
         }
         if AppConfig.has(.desktop) { c.append((PaletteItem(name: "Widgets aus/ein", symbol: "rectangle.on.rectangle") { DesktopModel.shared.toggleAll() }, "desktop widgets ausblenden", false)) }
         c.append((PaletteItem(name: "Putzmodus starten", symbol: "lock.fill") { CleanMode.shared.start() }, "putzen sperren tastatur trackpad reinigen", false))
-        c.append((PaletteItem(name: "Einstellungen", symbol: "gearshape") { SettingsWindow.open() }, "einstellungen optionen", false))
+        c.append((PaletteItem(name: "Einstellungen", symbol: "house") { ZentraleWindow.open() }, "einstellungen optionen großes fenster", false))
         return c
     }
 
