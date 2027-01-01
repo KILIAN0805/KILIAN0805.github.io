@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.4.1",
+    "version": "4.5.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "e736ed92b8c18b5be43bdfdeebaf980e994f5037ee844eb42deb13c750064f0d",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "sha256": "3cfe28a2cbc88ef039a3e83e17511097a07570dc45b17701c32b0a0ca06670a9",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   },
   "Startseite": {
-    "version": "4.4.1",
+    "version": "4.5.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "7fdc47cc27e6aee3d18949d7ee5b46e11a65faeaa7f79789bfe150ad2c78e834",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "sha256": "66162800ccbd138166fcf0a07d6d82aaad69d8e1eb2d79f502ff56903d9dc640",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   },
   "CloudSync": {
-    "version": "4.4.1",
+    "version": "4.5.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "1a2fe0a615e32295e408252efcd1686aa788692ffe3b437587b1c671b5128c3b",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "sha256": "f5b97a7b02aaa81e4e6ea29fcb2d5cfa15123779cb195abb36f7dfe7da1f2f82",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   },
   "AudioPrio": {
-    "version": "4.4.1",
+    "version": "4.5.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "e30b687dde6f86aecdf68ccf3a454813041078b3888c53d02705180bd9077565",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "sha256": "f1cbcafbeb535a6dc40e3fb0dfc085300a11db8fe645be945b3977b8f3dbe491",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   },
   "Aufgaben": {
-    "version": "4.4.1",
+    "version": "4.5.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "1052e09f142da879a104705611f8a336c3aaae013c6a6ab685b103ecf2ab93cf",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "sha256": "4a43950005cac343d42d2dbeb23be3f5e18a1fb8fbf22dc59c0fb497d757bc28",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   },
   "LagMonitor": {
-    "version": "4.4.1",
+    "version": "4.5.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "ddd5ca56c7e64e2aa7a5f48c99dc49c09992ae24dfe4865e71ed8aaa7481c116",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "sha256": "a170b8c9b95385d5880fad01640e15bfbe2bb602ca60d27c7552d2cbc54917c1",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.4.1",
-    "sha256": "5273aa8ac5be22b736d026eac6b5876dfed2b0c90a474806424344987a3e55a0",
-    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
+    "version": "4.5.0",
+    "sha256": "3a021b4d3bbc32583a96b5728e90672ba6b83c6a9cccc3363075919ed6d8cb4f",
+    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
   }
 }
