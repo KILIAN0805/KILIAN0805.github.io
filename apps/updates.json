@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "09af696bed4397fc837e2b21a2c1d01720405430cdbdfd13e54ffaa8e4e0b9a0",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "sha256": "cd3a19530116d50c1f4914fa48fcf1828f1778a9e079294fbe4683007ce5d28c",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   },
   "Startseite": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "e36e364377da8ea9a3c1d7ed249413b80d2e72918f0798c95d6201468a4a5a67",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "sha256": "760a9480e63da0ed2ed445240756ce2858d2c00afb13464037af0701938f0b1f",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   },
   "CloudSync": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "9d3a4095d15274ae3b2465e7362d3e20a81996619707822cd4c75791425dfef2",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "sha256": "8cef38571d0a57f9a0dcd36d57339547ff19be783e7f6c5a55f340b75a6d457e",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   },
   "AudioPrio": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "f5f8003696999ff93628e793f6b5ee54efec6fcf0f5e019bf42b48eb364e6fcf",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "sha256": "c776370fb2b17704f3e70cec386e291f54ca5e0b3f94ff3d21702db05cef0d9f",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   },
   "Aufgaben": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "460ffc6f229cd6e3d04ffdd3955156f601ecd0aa599ca18fb8e60e2644e16775",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "sha256": "875a3fd1eecae6d25e8d5de2f8ce04032c2c121ffae5888980e78b2cb2ad56a4",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   },
   "LagMonitor": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "615a224ba571c3915163cc8fd96ea687c6e8a1416c2875907ebf306419cd6c77",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "sha256": "9a7bcc9730a2f0c1a65503a0642f06a87c63a6f0eea837b475fb3170afd1295e",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.2.0",
-    "sha256": "2270d9a58a05d8463ff9aa40dfa8ce3ff1028d4d31b6a7f9d4f6afa250c0a8b1",
-    "notes": "Neues großes Fenster, Rechtsklick nur noch Öffnen/Update/Beenden, FRITZ!Box nach Firmware-Update"
+    "version": "4.3.0",
+    "sha256": "5f651998162ddac24809c73fe43037690fbc44325a3240ce0927804be9c2f252",
+    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
   }
 }
