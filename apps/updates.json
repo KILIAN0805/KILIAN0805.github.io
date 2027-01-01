@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.3.0",
+    "version": "4.3.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "cd3a19530116d50c1f4914fa48fcf1828f1778a9e079294fbe4683007ce5d28c",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "sha256": "359bca63f8b8e80744e6f5506facefec91f03a35b50775d6fb81d29995e6cbfd",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   },
   "Startseite": {
-    "version": "4.3.0",
+    "version": "4.3.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "760a9480e63da0ed2ed445240756ce2858d2c00afb13464037af0701938f0b1f",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "sha256": "e14ede019f8a1525a9ebdd4343bb0f27e6a38d55ca6827fb606d1c8f9fdfc31e",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   },
   "CloudSync": {
-    "version": "4.3.0",
+    "version": "4.3.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "8cef38571d0a57f9a0dcd36d57339547ff19be783e7f6c5a55f340b75a6d457e",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "sha256": "c7accb066c2b16789cf268b8155511040afd3cb332b95b5119f9388bd5b4f167",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   },
   "AudioPrio": {
-    "version": "4.3.0",
+    "version": "4.3.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "c776370fb2b17704f3e70cec386e291f54ca5e0b3f94ff3d21702db05cef0d9f",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "sha256": "391d4ec0dda43687afb6480d872f371b7a141f66db819c9d06a672634ee285cc",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   },
   "Aufgaben": {
-    "version": "4.3.0",
+    "version": "4.3.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "875a3fd1eecae6d25e8d5de2f8ce04032c2c121ffae5888980e78b2cb2ad56a4",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "sha256": "b99a10f0aea504cc804a125fa23605b74796722b27dbee064aca8c973a337053",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   },
   "LagMonitor": {
-    "version": "4.3.0",
+    "version": "4.3.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "9a7bcc9730a2f0c1a65503a0642f06a87c63a6f0eea837b475fb3170afd1295e",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "sha256": "d9268b9370202ab0deda02458f7eadd41898b2b3a4b58bb036b09be9055f27c7",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.3.0",
-    "sha256": "5f651998162ddac24809c73fe43037690fbc44325a3240ce0927804be9c2f252",
-    "notes": "Großes Fenster: alle Einstellungen und Funktionen jeder App direkt drin, nur noch ein Einstellungs-Knopf"
+    "version": "4.3.1",
+    "sha256": "e78b6de3d38b3bef033a93a796e2f7dab88edeb754ea9d133701a6f39db65ad0",
+    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
   }
 }
