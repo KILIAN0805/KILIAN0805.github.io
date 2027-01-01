@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.4.0",
+    "version": "4.4.1",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "a340f6bebe0ae321257581062ea0ea1abcad0d809ccd7d2a061b6d9b0bcf37b5",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "sha256": "e736ed92b8c18b5be43bdfdeebaf980e994f5037ee844eb42deb13c750064f0d",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   },
   "Startseite": {
-    "version": "4.4.0",
+    "version": "4.4.1",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "1f66e0a9ca05f3d9ce918931f1a0c15b18f9a9b130579a25b45c1fc546093411",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "sha256": "7fdc47cc27e6aee3d18949d7ee5b46e11a65faeaa7f79789bfe150ad2c78e834",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   },
   "CloudSync": {
-    "version": "4.4.0",
+    "version": "4.4.1",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "69e0345addb2d51fa1725560fe3759a9b3be3cda7025d9dfb4b618d975201f67",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "sha256": "1a2fe0a615e32295e408252efcd1686aa788692ffe3b437587b1c671b5128c3b",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   },
   "AudioPrio": {
-    "version": "4.4.0",
+    "version": "4.4.1",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "8e7cd0ebb8617d9fbca923ed64e347cdaa9ba36044b4df84a617bbd4d692d646",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "sha256": "e30b687dde6f86aecdf68ccf3a454813041078b3888c53d02705180bd9077565",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   },
   "Aufgaben": {
-    "version": "4.4.0",
+    "version": "4.4.1",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "816b26d7b11be75ff6acfa029402817737c5e0d31dfc7ca9be4c2a56f95b9e75",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "sha256": "1052e09f142da879a104705611f8a336c3aaae013c6a6ab685b103ecf2ab93cf",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   },
   "LagMonitor": {
-    "version": "4.4.0",
+    "version": "4.4.1",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "cd404656a9e14f26e8b2dc048d4bb3f14b252a2666a19ce455c500cf23a34042",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "sha256": "ddd5ca56c7e64e2aa7a5f48c99dc49c09992ae24dfe4865e71ed8aaa7481c116",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.4.0",
-    "sha256": "9de4f1c7bdb61f282a05804a3a122d181737c18ba142be5d568f956572b53d0d",
-    "notes": "FRITZ!Box: WLAN, Mesh/Powerline, Geräte umbenennen/sperren, Neustart; Haus-Knopf im Seitenfenster"
+    "version": "4.4.1",
+    "sha256": "5273aa8ac5be22b736d026eac6b5876dfed2b0c90a474806424344987a3e55a0",
+    "notes": "FRITZ!Box: zeigt, mit welchem Benutzer du angemeldet bist"
   }
 }
