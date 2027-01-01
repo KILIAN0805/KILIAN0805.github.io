@@ -25,7 +25,8 @@ final class Fritz: NSObject, ObservableObject, URLSessionDelegate, URLSessionTas
     @Published var wlans: [Wlan] = []
     @Published var mesh: [MeshLink] = []
     @Published var events: [Event] = []
-    @Published var model = "", firmware = ""
+    @Published var model = ""
+    @Published var firmware = ""
     @Published var boxUptime: Int64 = -1
     @Published var users: [String] = []
     @Published var lastUser = ""

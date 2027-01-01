@@ -66,7 +66,11 @@ enum SettingsWindow {
     static var win: NSWindow?
     static func open() {
         // die Einstellungen stehen jetzt im großen Fenster
-        ZentraleWindow.open("toolbox"); return
+        ZentraleWindow.open("toolbox")
+    }
+
+    /// Altes kleines Einstellungsfenster, falls es doch noch gebraucht wird
+    static func openClassic() {
         if let w = win { NSApp.activate(ignoringOtherApps: true); w.makeKeyAndOrderFront(nil); return }
         let w = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
         w.title = AppConfig.name + " – Einstellungen"; w.isReleasedWhenClosed = false

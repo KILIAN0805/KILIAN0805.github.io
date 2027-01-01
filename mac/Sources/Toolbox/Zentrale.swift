@@ -276,7 +276,7 @@ struct ZSyncPage: View {
                         Row {
                             Image(systemName: "folder").foregroundStyle(Color.accentColor).frame(width: 22)
                             VStack(alignment: .leading, spacing: 1) {
-                                Text(p.name)
+                                Text((p.left as NSString).lastPathComponent + " ↔ " + (p.right as NSString).lastPathComponent).lineLimit(1)
                                 Text(m.status[p.id] ?? "").font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
