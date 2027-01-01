@@ -1,15 +1,15 @@
-{"version": "4.5.0", "apps": {
-"AudioPrio": {"url": "https://kilian0805.github.io/apps/mac/AudioPrio-Mac.zip", "sha256": "2238273d8f350ca951ed10d96a0d4c77d31cf045ad2e6767fb19f7ba2bd5ee80"}
+{"version": "4.7.0", "apps": {
+"AudioPrio": {"url": "https://kilian0805.github.io/apps/mac/AudioPrio-Mac.zip", "sha256": "fd5e6afefb66b02cf17cc64f4022fd4448c843c07c5e0a1424e8bda11beda6d7"}
 ,
-"Aufgaben": {"url": "https://kilian0805.github.io/apps/mac/Aufgaben-Mac.zip", "sha256": "6d4cee27162c54e89eee7dd1df1dfecca9ac38c107c1ad918c28c592496c9a81"}
+"Aufgaben": {"url": "https://kilian0805.github.io/apps/mac/Aufgaben-Mac.zip", "sha256": "49d8682228414fc08f3d501e3f1d2e8b0bd86b91314ec11874627262128a4d1f"}
 ,
-"CloudSync": {"url": "https://kilian0805.github.io/apps/mac/CloudSync-Mac.zip", "sha256": "6ee9d261750dfef8d40bcc27886261dc44cde321b2375358405aa2e061c1ee54"}
+"CloudSync": {"url": "https://kilian0805.github.io/apps/mac/CloudSync-Mac.zip", "sha256": "572a26cef2b6481040776d7f879a71996eda22fc1170383f566b13d0e7ee8330"}
 ,
-"Desktop": {"url": "https://kilian0805.github.io/apps/mac/Desktop-Mac.zip", "sha256": "7594fa1081f5abb40869e877f4e86ffedbb36b3202bfc6129c5e9dd3baac3144"}
+"Desktop": {"url": "https://kilian0805.github.io/apps/mac/Desktop-Mac.zip", "sha256": "07e8f7c3bc8ae84f993325db04550d85cb870f8810e848842b4c90f7813c61cd"}
 ,
-"LagMonitor": {"url": "https://kilian0805.github.io/apps/mac/LagMonitor-Mac.zip", "sha256": "6086eb68900f1cbeadac1e834a628a9f12a506fd95050d38098fe3a497e69bb5"}
+"LagMonitor": {"url": "https://kilian0805.github.io/apps/mac/LagMonitor-Mac.zip", "sha256": "c2369030585c2d0be9b62bec6e960067581de3bf54a4f68a43917ba251da65eb"}
 ,
-"Startseite": {"url": "https://kilian0805.github.io/apps/mac/Startseite-Mac.zip", "sha256": "cc4c20065e03e2bdb8efce52a4be014ec2f019cf91e3cdd16453b6155795a8d0"}
+"Startseite": {"url": "https://kilian0805.github.io/apps/mac/Startseite-Mac.zip", "sha256": "0490d553aa5bd2cae2599f250777e84bc28aae9b829f94e7cd4e4d5223bf054d"}
 ,
-"Toolbox": {"url": "https://kilian0805.github.io/apps/mac/Toolbox-Mac.zip", "sha256": "3ce4d63c9169f1f06d975590f2ee2ae5e5405eb5dd98e388c017e1b0e6d9a32e"}
+"Toolbox": {"url": "https://kilian0805.github.io/apps/mac/Toolbox-Mac.zip", "sha256": "0f88822ea71f0fb33bbf50081a2d23c93d6d37a59a2a69a247cc7cd79c16ea9d"}
 }}
