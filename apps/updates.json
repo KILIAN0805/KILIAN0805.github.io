@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.5.0",
+    "version": "4.6.0",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "3cfe28a2cbc88ef039a3e83e17511097a07570dc45b17701c32b0a0ca06670a9",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "sha256": "e1340dd9231ab7f4203e977b72f1a709f0acc9425120578da3920b019a35307a",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   },
   "Startseite": {
-    "version": "4.5.0",
+    "version": "4.6.0",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "66162800ccbd138166fcf0a07d6d82aaad69d8e1eb2d79f502ff56903d9dc640",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "sha256": "f5aa54a298bd06ee0c338d7b188dfa463b5efdb1ad8977a2092dc404eae969a9",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   },
   "CloudSync": {
-    "version": "4.5.0",
+    "version": "4.6.0",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "f5b97a7b02aaa81e4e6ea29fcb2d5cfa15123779cb195abb36f7dfe7da1f2f82",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "sha256": "75d7e5c12d26cca6be7baf832ae8ae27adf4d1d9b98b9903b395fbab2f9510e2",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   },
   "AudioPrio": {
-    "version": "4.5.0",
+    "version": "4.6.0",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "f1cbcafbeb535a6dc40e3fb0dfc085300a11db8fe645be945b3977b8f3dbe491",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "sha256": "a2394d7193b4117ff34e36cc9b64cd56b2f28f0a4fdd870b593a94ab31589f13",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   },
   "Aufgaben": {
-    "version": "4.5.0",
+    "version": "4.6.0",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "4a43950005cac343d42d2dbeb23be3f5e18a1fb8fbf22dc59c0fb497d757bc28",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "sha256": "53f0fa85697dfd549fdda4d3fb29da15d42693ca84ce8fab8811753f1cd4fef2",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   },
   "LagMonitor": {
-    "version": "4.5.0",
+    "version": "4.6.0",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "a170b8c9b95385d5880fad01640e15bfbe2bb602ca60d27c7552d2cbc54917c1",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "sha256": "9878a0988a26216a353d8b93e55dc4f042eb5611df836e858ca3787a42ccb427",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.5.0",
-    "sha256": "3a021b4d3bbc32583a96b5728e90672ba6b83c6a9cccc3363075919ed6d8cb4f",
-    "notes": "Vorher-Nachher-Test, Einstellungen in der Cloud, viele Fehler behoben (Sync-Sicherheit, Speichern, Meldungen)"
+    "version": "4.6.0",
+    "sha256": "a75dcdd90bd723ee831416f2a0373a863611a17fc0672a5aab596f3e50113a16",
+    "notes": "Doppelte Dateien: Ordner wie im Explorer wählen, mehrere auf einmal, Suche starten und in den Papierkorb. Putzmodus: F4–F6 und andere Tasten wirken nicht mehr und werden nach „Fertig“ nicht nachgeholt. Protokolle in allen Apps, „Fehlerbericht erstellen“ sammelt alles in eine Datei. Beitrittscode: Strich kommt von selbst, alte Codes werden gelöscht. Mac-Sicherungen tauchen unter Windows nicht mehr auf."
   }
 }
