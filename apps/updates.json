@@ -1,44 +1,44 @@
 {
   "Toolbox": {
-    "version": "4.3.1",
+    "version": "4.3.2",
     "url": "https://kilian0805.github.io/apps/Toolbox.exe",
-    "sha256": "359bca63f8b8e80744e6f5506facefec91f03a35b50775d6fb81d29995e6cbfd",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "sha256": "f3ca2db6ccb5c1bc2316d494f72a2804982a277f9a1a0585b7e0899acf9474ee",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   },
   "Startseite": {
-    "version": "4.3.1",
+    "version": "4.3.2",
     "url": "https://kilian0805.github.io/apps/Startseite.exe",
-    "sha256": "e14ede019f8a1525a9ebdd4343bb0f27e6a38d55ca6827fb606d1c8f9fdfc31e",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "sha256": "b984f354e4bb0d9ebceeab5cc0d7ccfc83a4dd7c8adffc217417dd07d92bbd2c",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   },
   "CloudSync": {
-    "version": "4.3.1",
+    "version": "4.3.2",
     "url": "https://kilian0805.github.io/apps/CloudSync.exe",
-    "sha256": "c7accb066c2b16789cf268b8155511040afd3cb332b95b5119f9388bd5b4f167",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "sha256": "c2187eec3827dcfbcdced587d30f426c2c6449db39b0a9173b445c9d1bbce764",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   },
   "AudioPrio": {
-    "version": "4.3.1",
+    "version": "4.3.2",
     "url": "https://kilian0805.github.io/apps/AudioPrio.exe",
-    "sha256": "391d4ec0dda43687afb6480d872f371b7a141f66db819c9d06a672634ee285cc",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "sha256": "ae3ffc2c6c055c6ede2eba6a4032580fc960573e9372f9a6c2475550182eb080",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   },
   "Aufgaben": {
-    "version": "4.3.1",
+    "version": "4.3.2",
     "url": "https://kilian0805.github.io/apps/Aufgaben.exe",
-    "sha256": "b99a10f0aea504cc804a125fa23605b74796722b27dbee064aca8c973a337053",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "sha256": "48d4d4959c7dbc1765b0e3c267a81173ca4b860546f81b4622887a58a9867a0b",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   },
   "LagMonitor": {
-    "version": "4.3.1",
+    "version": "4.3.2",
     "url": "https://kilian0805.github.io/apps/LagMonitor.exe",
-    "sha256": "d9268b9370202ab0deda02458f7eadd41898b2b3a4b58bb036b09be9055f27c7",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "sha256": "7e401545f56ad63cc866a94061df3b4fb465592e926a2994c8da6d87cb946b7c",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   },
   "Desktop": {
     "url": "https://kilian0805.github.io/apps/Desktop.exe",
-    "version": "4.3.1",
-    "sha256": "e78b6de3d38b3bef033a93a796e2f7dab88edeb754ea9d133701a6f39db65ad0",
-    "notes": "FRITZ!Box: findet die Box auch ohne fritz.box, Anmeldung nur mit Passwort, klare Fehlermeldungen"
+    "version": "4.3.2",
+    "sha256": "19ac7f71a8e8117d09daa5959e1c2dcd56368af7c0a1f6b958299aaaaba069b9",
+    "notes": "Familien-Netz: Beitreten mit Code statt Konto, Anmeldefenster springt nicht mehr weg"
   }
 }
